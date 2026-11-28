@@ -1,26 +1,37 @@
-GHOSTTUNE - INSTALL IN FL STUDIO
-================================
+GHOST PLUGINS - INSTALL IN FL STUDIO
+====================================
+This download has two plugins:
+  GhostTune  - autotune + vocal FX
+  GhostMix   - channel strip: put it on every mixer track and pick what's on it
 
 WINDOWS
-1. Copy the folder "GhostTune.vst3" into:
+1. Copy "GhostTune.vst3" and "GhostMix.vst3" into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
-3. Find GhostTune in the list and click the star next to it to add it to your favorites.
-4. On your vocal's mixer insert, open an empty slot and pick GhostTune.
-(GhostTune.exe is a standalone version you can use with a mic, without FL.)
+3. Click the stars next to GhostTune and GhostMix to add them to your favorites.
+(GhostTune.exe and GhostMix.exe are standalone versions you can run without FL.)
 
 MAC
-1. Copy "GhostTune.vst3" into:        /Library/Audio/Plug-Ins/VST3
-   Copy "GhostTune.component" into:  /Library/Audio/Plug-Ins/Components
-2. These files aren't signed by Apple, so macOS may block them the first time.
-   Open Terminal and paste:
-      sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/GhostTune.vst3 /Library/Audio/Plug-Ins/Components/GhostTune.component
-3. Open FL Studio > Options > Manage plugins > click "Find installed plugins", then add GhostTune to a mixer insert.
+1. Copy the .vst3 files into:        /Library/Audio/Plug-Ins/VST3
+   Copy the .component files into:  /Library/Audio/Plug-Ins/Components
+2. These files aren't signed by Apple, so macOS may block them the first time. Open Terminal and paste:
+      sudo chmod -R +x /Library/Audio/Plug-Ins/VST3/Ghost*.vst3 /Library/Audio/Plug-Ins/Components/Ghost*.component
+      sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/Ghost*.vst3 /Library/Audio/Plug-Ins/Components/Ghost*.component
+3. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
 
-QUICK START
-- Set KEY and SCALE to match your song. This is the most important step: the wrong key gives you wrong notes.
-  If you don't know the key, use Scale = Chromatic.
-- T-Pain sound: pick the "Hard Tune (T-Pain style)" preset
-  (Retune 0 ms, Humanize 0 %, Flex 0 %, Amount 100 %).
-- Natural sound: pick the "Natural" preset
-  (Retune 60 ms, Humanize 50 %, Flex 30 %, Amount 90 %).
+GHOSTTUNE QUICK START
+- Set KEY and SCALE to match your song. This is the most important step. If you don't know the key, use Chromatic.
+- T-Pain sound: the "Hard Tune (T-Pain style)" preset. Natural sound: the "Natural" preset.
+
+GHOSTMIX QUICK START
+1. Put GhostMix in the first slot of a mixer track (on vocals, put GhostTune first, then GhostMix).
+2. Under "ON THIS CHANNEL", pick what's on the track: Kick, 808, Lead Vocal, Piano / Keys, and so on.
+3. Play the loudest part of the song and press AUTO LEVEL. It listens for about 9 seconds and sets the gain staging.
+4. Shape the sound with the 7 big knobs. The center position is the preset; double-click a knob to reset it.
+5. Use A/B COMPARE to hear the untouched track at the same loudness.
+6. On the Master track, pick "Master". Auto Level there pushes the limiter to your loudness target (default -11 LUFS).
+
+808 / BASS SIDECHAIN (the kick ducks the 808)
+- In FL's mixer, select the KICK track. Right-click the small arrow at the bottom of the 808 track and choose "Sidechain to this track".
+- Open GhostMix on the 808, click the gear icon (plugin wrapper settings) and, under Processing, set GhostMix's sidechain input
+  to the kick's sidechain send. The OUTPUT tab shows "sidechain connected" once it's receiving the kick.

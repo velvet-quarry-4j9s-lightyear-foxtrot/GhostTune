@@ -63,3 +63,6 @@ target_link_libraries(GhostTune
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+# GhostMix channel strip
+add_subdirectory(GhostMix)
