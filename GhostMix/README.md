@@ -10,6 +10,11 @@ One plugin for every mixer channel. Add it, open it, pick what's on the channel,
   - **Vocals:** Lead Vocal, Backing Vocals, Ad-libs, Vocal Bus.
   - **Music:** Piano / Keys, Synth Lead, Pad, Bells / Pluck, Guitar, Strings, Full Beat (2-track), FX / Risers, Music Bus.
   - **Master:** Master, plus Blank (everything off).
+- **ARTIST SOUND:** 19 artist-style sounds, the same list as GhostTune, sorted into Rap & Trap, Melodic & Emo, Hyperpop & Alt, and R&B & Pop.
+  - **Vocal channels:** on Lead Vocal, Backing Vocals and Ad-libs, it sets the whole effects chain the way that artist's vocals are usually treated: EQ, compression, de-essing, saturation, reverb, delay and width.
+  - **Other channels:** only the vibe carries over (saturation, reverb, delay and top-end tone), scaled down so the beat doesn't drown.
+  - **The pitch side:** pair it with the same-named GhostTune preset for pitch, formant and harmonies.
+  - Artist names describe a vibe. The artists aren't affiliated with GhostMix.
 - **STYLE:** PTOWN GHOST (your template), Clean, Bright & Modern, or Dark & Heavy.
 - **AUTO LEVEL:** play the loudest part, then press the button.
   - **Step 1:** measures the input and sets the trim, so every preset's compressor sees about -20 LUFS.

@@ -415,6 +415,7 @@ void MixPage::paint (juce::Graphics& g)
     // chain summary
     const auto p = proc.effectiveParams();
     juce::StringArray chain;
+    if (proc.getArtist() > 0) chain.add ("Sound: " + String (gmpresets::artists()[(size_t) proc.getArtist()].name).upToFirstOccurrenceOf (" (", false, false));
     if (p.trimDb != 0) chain.add ("Trim " + String (p.trimDb, 1) + " dB");
     if (p.mono) chain.add ("Mono");
     if (p.gateOn) chain.add ("Gate");
@@ -490,7 +491,18 @@ GhostMixEditor::GhostMixEditor (GhostMixProcessor& p) : AudioProcessorEditor (&p
     instrument.onChange = [this] { const int id = instrument.getSelectedId(); if (id > 0 && id - 1 != proc.getRole()) proc.loadRole (id - 1, proc.getStyle(), true); };
     for (int i = 0; i < 4; ++i) style.addItem (gmpresets::styleNames[i], i + 1);
     style.onChange = [this] { const int id = style.getSelectedId(); if (id > 0 && id - 1 != proc.getStyle()) proc.loadRole (proc.getRole(), id - 1, false); };
-    addAndMakeVisible (instrument); addAndMakeVisible (style);
+    {
+        String cat;
+        const auto& arts = gmpresets::artists();
+        for (size_t i = 0; i < arts.size(); ++i)
+        {
+            if (String (arts[i].category).isNotEmpty() && cat != arts[i].category) { cat = arts[i].category; artistBox.addSectionHeading (cat); }
+            artistBox.addItem (arts[i].name, (int) i + 1);
+        }
+    }
+    artistBox.setTooltip ("Artist sound: sets the effects the way that artist's vocals are usually treated. Use the same-named GhostTune preset for the pitch side.");
+    artistBox.onChange = [this] { const int id = artistBox.getSelectedId(); if (id > 0 && id - 1 != proc.getArtist()) proc.setArtist (id - 1); };
+    addAndMakeVisible (instrument); addAndMakeVisible (style); addAndMakeVisible (artistBox);
     compare.setButtonText ("A/B COMPARE");
     compare.setClickingTogglesState (true);
     compare.setTooltip ("Hear the untouched track at the same loudness, to judge the processing honestly.");
@@ -556,6 +568,7 @@ void GhostMixEditor::timerCallback()
 {
     if (proc.getRole() != shownRole) { shownRole = proc.getRole(); instrument.setSelectedId (shownRole + 1, juce::dontSendNotification); }
     if (proc.getStyle() != shownStyle) { shownStyle = proc.getStyle(); style.setSelectedId (shownStyle + 1, juce::dontSendNotification); }
+    if (proc.getArtist() != shownArtist) { shownArtist = proc.getArtist(); artistBox.setSelectedId (shownArtist + 1, juce::dontSendNotification); }
     // sidechain status on the duck section
     if (duckSection != nullptr)
     {
@@ -568,14 +581,16 @@ void GhostMixEditor::timerCallback()
 void GhostMixEditor::paint (juce::Graphics& g)
 {
     g.fillAll (bg);
-    auto top = getLocalBounds().removeFromTop (70).reduced (18, 12);
+    auto top = getLocalBounds().removeFromTop (70).reduced (18, 10);
+    auto logo = top.removeFromLeft (240);
     g.setFont (font (28.0f, true));
-    g.setGradientFill (juce::ColourGradient (accent2, (float) top.getX(), 0, accent, (float) top.getX() + 190, 0, false));
-    g.drawText ("GHOSTMIX", top.removeFromLeft (170), juce::Justification::centredLeft);
+    g.setGradientFill (juce::ColourGradient (accent2, (float) logo.getX(), 0, accent, (float) logo.getX() + 190, 0, false));
+    g.drawText ("GHOSTMIX", logo.removeFromTop (34), juce::Justification::centredLeft);
     g.setColour (dimText); g.setFont (font (11.0f));
-    g.drawText ("channel strip  by ptwn.ghst.", top.removeFromLeft (170).withTrimmedTop (18), juce::Justification::centredLeft);
+    g.drawText ("channel strip  by ptwn.ghst.", logo, juce::Justification::topLeft);
     g.setColour (dimText); g.setFont (font (10.5f, true));
     g.drawText ("ON THIS CHANNEL", instrument.getBounds().translated (0, -15).withHeight (14), juce::Justification::centredLeft);
+    g.drawText ("ARTIST SOUND", artistBox.getBounds().translated (0, -15).withHeight (14), juce::Justification::centredLeft);
     g.drawText ("STYLE", style.getBounds().translated (0, -15).withHeight (14), juce::Justification::centredLeft);
 }
 
@@ -583,11 +598,10 @@ void GhostMixEditor::resized()
 {
     auto b = getLocalBounds();
     auto head = b.removeFromTop (70).reduced (18, 12);
-    head.removeFromLeft (350);
-    compare.setBounds (head.removeFromRight (150).withSizeKeepingCentre (150, 38).translated (0, 6));
-    head.removeFromRight (14);
-    style.setBounds (head.removeFromRight (220).withSizeKeepingCentre (220, 34).translated (0, 8));
-    head.removeFromRight (14);
-    instrument.setBounds (head.withSizeKeepingCentre (juce::jmin (300, head.getWidth()), 34).translated (0, 8));
+    head.removeFromLeft (240);
+    auto place = [&head] (juce::Component& c, int w, int h) { c.setBounds (head.removeFromLeft (w).withSizeKeepingCentre (w, h).translated (0, 8)); head.removeFromLeft (12); };
+    const int avail = head.getWidth() - 36;
+    const int wi = (int) (avail * 0.29f), wa = (int) (avail * 0.33f), ws = (int) (avail * 0.23f), wc = avail - wi - wa - ws;
+    place (instrument, wi, 34); place (artistBox, wa, 34); place (style, ws, 34); place (compare, wc, 38);
     tabs.setBounds (b.reduced (6, 0).withTrimmedBottom (6));
 }

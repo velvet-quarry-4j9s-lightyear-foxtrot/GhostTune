@@ -95,6 +95,24 @@ int main()
         std::printf ("Sidechain duck (808, depth 4 dB): level during kick hits is %.1f dB below the gaps; sidechain seen: %s\n", dip, rig.p.meters.sidechainActive.load() ? "yes" : "no");
         ok &= dip > 2.0 && rig.p.meters.sidechainActive.load();
     }
+    // ---------------------------------------------------------------- 4) every artist sound on a vocal and a kick
+    {
+        const auto& arts = gmpresets::artists();
+        int bad = 0;
+        for (const char* roleName : { "Lead Vocal", "Kick", "Piano / Keys" })
+            for (size_t a = 0; a < arts.size(); ++a)
+            {
+                Rig rig; rig.p.loadRole (roleIndex (roleName), 0, true); rig.p.setArtist ((int) a); rig.pump();
+                double tp = 0;
+                const double l = rig.run (3, [&rig] (double t, float& l, float& r, float& sl, float& sr) {
+                    const float v = 0.2f * (float) std::sin (2 * MathConstants<double>::pi * 220 * t) * (0.6f + 0.4f * (float) std::sin (6.0 * t)) + 0.02f * (rig.rnd.nextFloat() * 2 - 1);
+                    l = r = v; sl = sr = 0; }, &tp);
+                const bool fine = std::isfinite (l) && l > -45 && l < -3 && tp < 6;
+                if (! fine) { ++bad; std::printf ("  BAD: %s + %s -> %.1f LUFS, %.1f dBTP\n", roleName, arts[a].name, l, tp); }
+            }
+        std::printf ("Artist sounds: %d artists x 3 instruments rendered, %d problems\n", (int) arts.size(), bad);
+        ok &= bad == 0;
+    }
     std::printf ("%s\n", ok ? "PASS" : "FAIL");
     return ok ? 0 : 1;
 }

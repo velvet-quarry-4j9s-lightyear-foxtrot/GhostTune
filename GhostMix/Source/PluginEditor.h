@@ -140,11 +140,11 @@ private:
     void fillInstrumentBox();
     GhostMixProcessor& proc;
     gmui::LookAndFeel lnf;
-    juce::ComboBox instrument, style;
+    juce::ComboBox instrument, style, artistBox;
     juce::TextButton compare;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> compareA;
     juce::TabbedComponent tabs { juce::TabbedButtonBar::TabsAtTop };
-    int shownRole = -1, shownStyle = -1;
+    int shownRole = -1, shownStyle = -1, shownArtist = -1;
     gmui::Section* duckSection = nullptr;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GhostMixEditor)
 };

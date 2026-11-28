@@ -34,6 +34,8 @@ public:
     juce::AudioProcessorValueTreeState apvts;
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     void loadRole (int roleIndex, int styleIndex, bool resetMacrosAndGain);
+    void setArtist (int artistIndex);
+    int getArtist() const { return artist; }
     int getRole() const { return role; }
     int getStyle() const { return style; }
     float getRoleTarget() const;
@@ -63,7 +65,7 @@ private:
     gm::Delay dryDelay[2];
     float matchGain = 1.0f;
     double currentSr = 48000;
-    int role = 0, style = 0;
+    int role = 0, style = 0, artist = 0;
 
     std::atomic<bool> learnRequest { false }, learnCancel { false };
     double phaseSeconds = 0; int settle = 0;

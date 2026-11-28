@@ -26,6 +26,8 @@ GHOSTTUNE QUICK START
 GHOSTMIX QUICK START
 1. Put GhostMix in the first slot of a mixer track (on vocals, put GhostTune first, then GhostMix).
 2. Under "ON THIS CHANNEL", pick what's on the track: Kick, 808, Lead Vocal, Piano / Keys, and so on.
+   Optional: under "ARTIST SOUND", pick a vibe (Travis, Drake, Lil Peep, brakence and more). On vocals, use the same-named
+   GhostTune preset in the slot before GhostMix for the full sound.
 3. Play the loudest part of the song and press AUTO LEVEL. It listens for about 9 seconds and sets the gain staging.
 4. Shape the sound with the 7 big knobs. The center position is the preset; double-click a knob to reset it.
 5. Use A/B COMPARE to hear the untouched track at the same loudness.

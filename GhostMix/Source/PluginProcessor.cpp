@@ -151,8 +151,65 @@ void GhostMixProcessor::loadRole (int r, int s, bool resetMacrosAndGain)
         if (has ("sat_on")) v["sat_drive"] += 4; else if (! master) { v["sat_on"] = 1; v["sat_drive"] = 6; v["sat_mix"] = 20; }
         if (has ("clip_on")) v["clip_amt"] += 1;
     }
+    // artist sound on top
+    const auto& arts = gmpresets::artists();
+    if (isPositiveAndBelow (artist, (int) arts.size()) && artist > 0)
+    {
+        const String cat = list[(size_t) r].category, nm = list[(size_t) r].name;
+        const bool vocal = cat == "Vocals" && nm != "Vocal Bus";
+        const bool isBlank = nm.startsWith ("Blank");
+        std::map<String, float> a;
+        for (const auto& [id, val] : arts[(size_t) artist].values) a[id] = val;
+        if (vocal)
+        {
+            for (const auto& [id, val] : a)
+            {
+                if (id == "mono" && nm == "Backing Vocals") continue;          // backing stacks stay wide
+                v[id] = val;
+            }
+            if (a.count ("hp_freq")) v["hp_on"] = 1;
+            if (a.count ("b1_g") || a.count ("b2_g") || a.count ("hs_g")) v["eq_on"] = 1;
+            if (a.count ("b1_g")) { v["b1_f"] = 300; v["b1_q"] = 1.4f; }
+            if (a.count ("hs_g") && ! a.count ("hs_f")) v["hs_f"] = 10000;
+        }
+        else if (! master && ! isBlank)
+        {
+            // just the vibe, scaled so the beat doesn't drown
+            if (a.count ("sat_on") && a["sat_on"] > 0.5f)
+            {
+                v["sat_on"] = 1; v["sat_type"] = a["sat_type"];
+                v["sat_drive"] = std::max (v["sat_drive"], a["sat_drive"] * 0.6f);
+                v["sat_mix"] = std::max (v["sat_mix"], a["sat_mix"] * 0.7f);
+            }
+            if (a.count ("rev_on") && a["rev_on"] > 0.5f)
+            {
+                v["rev_on"] = 1; v["rev_type"] = a["rev_type"];
+                v["rev_mix"] = std::max (v["rev_mix"], a["rev_mix"] * 0.6f);
+                if (a.count ("rev_tone")) v["rev_tone"] = a["rev_tone"];
+                if (a.count ("rev_pre")) v["rev_pre"] = a["rev_pre"];
+            }
+            if (a.count ("dly_on") && a["dly_on"] > 0.5f && v["dly_on"] > 0.5f)
+            {
+                v["dly_time"] = a["dly_time"]; v["dly_mix"] = std::max (v["dly_mix"], a["dly_mix"] * 0.5f);
+            }
+            if (a.count ("hs_g") && std::abs (a["hs_g"]) > 0.01f)
+            {
+                v["eq_on"] = 1; if (std::abs (v["hs_g"]) < 0.01f) v["hs_f"] = 10000;
+                v["hs_g"] += a["hs_g"] * 0.5f;
+            }
+            if (a.count ("lp_freq") && v["lp_on"] > 0.5f) v["lp_freq"] = std::min (v["lp_freq"], a["lp_freq"] * 1.2f);
+        }
+        else if (master && a.count ("hs_g")) v["hs_g"] += a["hs_g"] * 0.3f;
+    }
     for (const auto& [id, val] : v) setParam (id.toRawUTF8(), val);
     updateHostDisplay (ChangeDetails().withProgramChanged (true));
+}
+
+void GhostMixProcessor::setArtist (int a)
+{
+    artist = jlimit (0, (int) gmpresets::artists().size() - 1, a);
+    apvts.state.setProperty ("artist", artist, nullptr);
+    loadRole (role, style, false);
 }
 
 gm::StripParams GhostMixProcessor::effectiveParams()
@@ -366,6 +423,7 @@ void GhostMixProcessor::getStateInformation (MemoryBlock& dest)
     auto state = apvts.copyState();
     state.setProperty ("role", role, nullptr);
     state.setProperty ("style", style, nullptr);
+    state.setProperty ("artist", artist, nullptr);
     if (auto xml = state.createXml()) copyXmlToBinary (*xml, dest);
 }
 
@@ -377,6 +435,7 @@ void GhostMixProcessor::setStateInformation (const void* data, int size)
             auto tree = ValueTree::fromXml (*xml);
             role = jlimit (0, getNumPrograms() - 1, (int) tree.getProperty ("role", 0));
             style = jlimit (0, 3, (int) tree.getProperty ("style", 0));
+            artist = jlimit (0, (int) gmpresets::artists().size() - 1, (int) tree.getProperty ("artist", 0));
             apvts.replaceState (tree);
         }
 }

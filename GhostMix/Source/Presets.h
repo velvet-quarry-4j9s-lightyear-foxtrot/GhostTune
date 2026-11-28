@@ -124,5 +124,90 @@ inline const std::vector<Role>& roles()
     return r;
 }
 
+
+/** Artist sounds: applied on top of the instrument preset.
+    On vocal channels (Lead Vocal, Backing Vocals, Ad-libs) every value below is used.
+    On other channels only the vibe carries over, scaled down: saturation, reverb, delay and top-end tilt.
+    Artist names describe the general vibe and aren't affiliated with the artists. Pair each one with the same-named GhostTune preset for the pitch side. */
+struct Artist
+{
+    const char* category;
+    const char* name;
+    std::vector<std::pair<const char*, float>> values;
+};
+
+#define GM_VOX_COMP(t, r, a, rl, m) { "c_on", 1 }, { "c_thr", t }, { "c_ratio", r }, { "c_att", a }, { "c_rel", rl }, { "c_makeup", m }
+inline const std::vector<Artist>& artists()
+{
+    static const std::vector<Artist> a = {
+        { "", "None (instrument default)", {} },
+        // ---------------------------------------------------------------- Rap & Trap
+        { "Rap & Trap", "Astro Hard (Travis Scott-style)", { { "hp_freq", 120 }, { "b1_g", -3 }, { "b2_f", 3500 }, { "b2_g", 2 }, { "hs_f", 10000 }, { "hs_g", 2 },
+            GM_VOX_COMP (-22, 4, 8, 100, 4), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 8 }, { "sat_mix", 40 },
+            { "dly_on", 1 }, { "dly_time", 7 }, { "dly_fb", 35 }, { "dly_mix", 22 }, { "dly_tone", 4000 }, { "dly_ping", 1 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 30 }, { "rev_pre", 30 }, { "rev_tone", 6000 } } },
+        { "Rap & Trap", "Dark Mumble (Future-style)", { { "hp_freq", 110 }, { "b1_g", -2 }, { "b2_g", 1 }, { "hs_g", 0 }, { "lp_on", 1 }, { "lp_freq", 9000 },
+            GM_VOX_COMP (-24, 4, 8, 100, 4), { "sat_on", 1 }, { "sat_type", 1 }, { "sat_drive", 12 }, { "sat_mix", 50 },
+            { "dly_on", 1 }, { "dly_time", 4 }, { "dly_fb", 25 }, { "dly_mix", 15 }, { "dly_tone", 3500 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 18 }, { "rev_pre", 20 }, { "rev_tone", 4000 } } },
+        { "Rap & Trap", "Baby Voice (Carti-style)", { { "hp_freq", 200 }, { "b2_g", 3 }, { "hs_g", 3 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 2 }, { "sat_drive", 18 }, { "sat_mix", 35 },
+            { "dly_on", 1 }, { "dly_time", 3 }, { "dly_fb", 20 }, { "dly_mix", 10 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 15 } } },
+        { "Rap & Trap", "Rage Distort (Yeat-style)", { { "hp_freq", 150 }, { "b2_g", 3 }, { "hs_g", 1 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 3 }, { "sat_drive", 22 }, { "sat_mix", 60 }, { "clip_on", 1 }, { "clip_amt", 2 },
+            { "dly_on", 1 }, { "dly_time", 6 }, { "dly_fb", 30 }, { "dly_mix", 18 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 25 } } },
+        { "Rap & Trap", "Smooth Late Night (Drake-style)", { { "hp_freq", 100 }, { "b1_g", -2 }, { "b2_g", 1.5f }, { "hs_g", 1 }, { "lp_on", 1 }, { "lp_freq", 14000 },
+            GM_VOX_COMP (-24, 3, 10, 120, 4), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 4 }, { "sat_mix", 25 },
+            { "dly_on", 1 }, { "dly_time", 6 }, { "dly_fb", 20 }, { "dly_mix", 10 }, { "dly_tone", 3000 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 14 }, { "rev_pre", 25 }, { "rev_tone", 5000 } } },
+        { "Rap & Trap", "Melodic Rap (Juice WRLD-style)", { { "hp_freq", 100 }, { "b1_g", -2 }, { "b2_g", 1.5f }, { "hs_g", 2 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 6 }, { "sat_mix", 35 },
+            { "dly_on", 1 }, { "dly_time", 6 }, { "dly_fb", 30 }, { "dly_mix", 18 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 22 }, { "rev_pre", 25 } } },
+        { "Rap & Trap", "Heartbreak Robot (808s-era Kanye-style)", { { "hs_g", 1 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 1 }, { "sat_drive", 6 }, { "sat_mix", 40 },
+            { "dly_on", 1 }, { "dly_time", 6 }, { "dly_fb", 25 }, { "dly_mix", 15 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 30 }, { "rev_tone", 8000 } } },
+        // ------------------------------------------------------------- Melodic & Emo
+        { "Melodic & Emo", "Emo Lo-fi (Lil Peep-style)", { { "hp_freq", 140 }, { "b1_g", -2 }, { "b2_g", 1 }, { "hs_g", 0 }, { "lp_on", 1 }, { "lp_freq", 9000 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 10 }, { "sat_mix", 45 },
+            { "dly_on", 1 }, { "dly_time", 6 }, { "dly_fb", 35 }, { "dly_mix", 22 }, { "dly_tone", 3500 },
+            { "rev_on", 1 }, { "rev_type", 3 }, { "rev_mix", 35 }, { "rev_pre", 20 }, { "rev_tone", 5000 } } },
+        { "Melodic & Emo", "Ethereal Haunt (Quadeca-style)", { { "hp_freq", 100 }, { "b1_g", -1 }, { "hs_g", 3 }, { "lp_on", 1 }, { "lp_freq", 15000 },
+            GM_VOX_COMP (-24, 3, 10, 120, 3), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 4 }, { "sat_mix", 25 },
+            { "dly_on", 1 }, { "dly_time", 7 }, { "dly_fb", 40 }, { "dly_mix", 22 }, { "dly_tone", 4500 }, { "dly_ping", 1 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 40 }, { "rev_pre", 40 }, { "rev_tone", 8000 } } },
+        { "Melodic & Emo", "Quadeca Rap (dry + present)", { { "hp_freq", 90 }, { "b2_g", 2 }, { "hs_g", 1 },
+            GM_VOX_COMP (-22, 3, 8, 100, 3), { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 5 }, { "sat_mix", 30 },
+            { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 10 } } },
+        { "Melodic & Emo", "Indie Choir Stack (Bon Iver-style)", { { "mono", 0 }, { "width", 140 }, { "hs_g", 1 },
+            GM_VOX_COMP (-22, 3, 10, 120, 3), { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 30 }, { "rev_pre", 30 } } },
+        { "Melodic & Emo", "Hum Layers (Kid Cudi-style)", { { "mono", 0 }, { "width", 130 }, { "hp_freq", 90 }, { "lp_on", 1 }, { "lp_freq", 10000 },
+            GM_VOX_COMP (-22, 3, 10, 120, 3), { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 30 }, { "rev_tone", 5000 } } },
+        { "Melodic & Emo", "Night Drive (The Weeknd-style)", { { "hp_freq", 100 }, { "b1_g", -2 }, { "b2_g", 1.5f }, { "hs_g", 2 },
+            GM_VOX_COMP (-22, 3, 8, 100, 3), { "dly_on", 1 }, { "dly_time", 4 }, { "dly_fb", 35 }, { "dly_mix", 20 }, { "dly_ping", 1 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 30 }, { "rev_pre", 30 }, { "rev_tone", 7000 } } },
+        { "Melodic & Emo", "Drain Angel (Bladee-style)", { { "mono", 0 }, { "width", 150 }, { "hp_freq", 200 }, { "b2_g", 2 }, { "hs_g", 4 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "dly_on", 1 }, { "dly_time", 3 }, { "dly_fb", 25 }, { "dly_mix", 15 },
+            { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 35 }, { "rev_tone", 9000 } } },
+        // ------------------------------------------------------------- Hyperpop & Alt
+        { "Hyperpop & Alt", "Glitch Pop (brakence-style)", { { "mono", 0 }, { "width", 140 }, { "hp_freq", 160 }, { "b2_g", 3 }, { "hs_g", 3 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 3 }, { "sat_drive", 14 }, { "sat_mix", 45 },
+            { "dly_on", 1 }, { "dly_time", 1 }, { "dly_fb", 20 }, { "dly_mix", 12 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 15 } } },
+        { "Hyperpop & Alt", "Blown-out Crunch (brakence-style)", { { "hp_freq", 180 }, { "b2_g", 2 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 2 }, { "sat_drive", 24 }, { "sat_mix", 55 }, { "clip_on", 1 }, { "clip_amt", 2 },
+            { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 12 } } },
+        { "Hyperpop & Alt", "Chipmunk Chaos (100 gecs-style)", { { "hs_g", 2 },
+            GM_VOX_COMP (-22, 4, 5, 80, 4), { "sat_on", 1 }, { "sat_type", 2 }, { "sat_drive", 20 }, { "sat_mix", 50 }, { "clip_on", 1 }, { "clip_amt", 3 },
+            { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 15 } } },
+        // ----------------------------------------------------------------- R&B & Pop
+        { "R&B & Pop", "Whisper Close (Billie Eilish-style)", { { "hp_freq", 90 }, { "b1_g", -1 }, { "b2_g", 1 }, { "hs_g", 2 }, { "lp_on", 1 }, { "lp_freq", 12000 },
+            GM_VOX_COMP (-30, 5, 5, 80, 7), { "ds_on", 1 }, { "ds_amt", 70 },
+            { "sat_on", 0 }, { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 1 }, { "rev_mix", 10 }, { "rev_tone", 5000 } } },
+        { "R&B & Pop", "Pitched Hook (Frank Ocean-style)", { { "sat_on", 1 }, { "sat_type", 0 }, { "sat_drive", 5 }, { "sat_mix", 30 },
+            { "dly_on", 0 }, { "rev_on", 1 }, { "rev_type", 2 }, { "rev_mix", 20 } } },
+    };
+    return a;
+}
+#undef GM_VOX_COMP
+
 inline const char* const styleNames[] = { "PTOWN GHOST (your template)", "Clean", "Bright & Modern", "Dark & Heavy" };
 } // namespace gmpresets
