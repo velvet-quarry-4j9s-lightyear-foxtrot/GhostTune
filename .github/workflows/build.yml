@@ -14,12 +14,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev libxrandr-dev \
-            libxinerama-dev libxcursor-dev libxext-dev libxi-dev libxcomposite-dev libxrender-dev libgl1-mesa-dev
+            libxinerama-dev libxcursor-dev libxext-dev libxi-dev libxcomposite-dev libxrender-dev libgl1-mesa-dev xvfb
           pip install pedalboard scipy numpy pyloudnorm soundfile
-      - name: Build VST3s + GhostMix test harness
+      - name: Build VST3s + test harnesses
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON
-          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest --parallel 4
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON -DGC_TESTS=ON
+          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest GhostChords_VST3 GhostChordsTest --parallel 4
       - name: GhostTune pitch-correction tests
         run: python tests/test_plugin.py build/GhostTune_artefacts/Release/VST3/GhostTune.vst3
       - name: GhostMix preset / limiter / latency tests
@@ -28,6 +28,8 @@ jobs:
           python GhostMix/tests/test_strip.py build/GhostMix/GhostMix_artefacts/Release/VST3/GhostMix.vst3 /tmp/stems
       - name: GhostMix Auto Level + sidechain tests
         run: build/GhostMix/GhostMixTest_artefacts/Release/GhostMixTest
+      - name: GhostChords theory / generator / MIDI / synth tests
+        run: xvfb-run -a build/GhostChords/GhostChordsTest_artefacts/Release/GhostChordsTest
 
   build:
     name: Build (${{ matrix.name }})
@@ -66,6 +68,10 @@ jobs:
           cp -R "$M/VST3/GhostMix.vst3" dist/
           cp -R "$M/AU/GhostMix.component" dist/
           cp -R "$M/Standalone/GhostMix.app" dist/
+          C=build/GhostChords/GhostChords_artefacts/Release
+          cp -R "$C/VST3/GhostChords.vst3" dist/
+          cp -R "$C/AU/GhostChords.component" dist/
+          cp -R "$C/Standalone/GhostChords.app" dist/
           for f in dist/*; do codesign --force --deep --sign - "$f"; done
           cp INSTALL.txt dist/
 
@@ -80,6 +86,9 @@ jobs:
           M=build/GhostMix/GhostMix_artefacts/Release
           cp -r "$M/VST3/GhostMix.vst3" dist/
           cp "$M/Standalone/GhostMix.exe" dist/
+          C=build/GhostChords/GhostChords_artefacts/Release
+          cp -r "$C/VST3/GhostChords.vst3" dist/
+          cp "$C/Standalone/GhostChords.exe" dist/
           cp INSTALL.txt dist/
 
       - uses: actions/upload-artifact@v4

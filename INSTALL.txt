@@ -1,15 +1,16 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has two plugins:
-  GhostTune  - autotune + vocal FX
-  GhostMix   - channel strip: put it on every mixer track and pick what's on it
+This download has three plugins:
+  GhostTune    - autotune + vocal FX
+  GhostMix     - channel strip: put it on every mixer track and pick what's on it
+  GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
 
 WINDOWS
-1. Copy "GhostTune.vst3" and "GhostMix.vst3" into:
+1. Copy "GhostTune.vst3", "GhostMix.vst3" and "GhostChords.vst3" into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
-3. Click the stars next to GhostTune and GhostMix to add them to your favorites.
-(GhostTune.exe and GhostMix.exe are standalone versions you can run without FL.)
+3. Click the stars next to GhostTune, GhostMix and GhostChords to add them to your favorites.
+(The .exe files are standalone versions you can run without FL.)
 
 MAC
 1. Copy the .vst3 files into:        /Library/Audio/Plug-Ins/VST3
@@ -37,3 +38,20 @@ GHOSTMIX QUICK START
 - In FL's mixer, select the KICK track. Right-click the small arrow at the bottom of the 808 track and choose "Sidechain to this track".
 - Open GhostMix on the 808, click the gear icon (plugin wrapper settings) and, under Processing, set GhostMix's sidechain input
   to the kick's sidechain send. The OUTPUT tab shows "sidechain connected" once it's receiving the kick.
+
+GHOSTCHORDS QUICK START
+GhostChords is an instrument, so load it in the Channel Rack (click + > GhostChords), not in a mixer slot.
+1. Set KEY at the top. Every chord moves with it.
+2. Click a mood (SAD, HOPEFUL, ANGRY, HYPER, DARK, DREAMY, CHILL, ROMANTIC, EPIC, MYSTERIOUS, NOSTALGIC, EMO) or ALL CHORDS.
+3. Press and hold a chord to hear it. Let go to add it to the progression.
+4. "GOES WELL AFTER" shows the chords that sound good next, colored by how safe they are:
+      green SAFE = in the key   orange COLOR = borrowed / jazzier   pink SURPRISE = bold, cinematic moves
+   Click one to add it after the selected slot. Right-click any chord to REPLACE the selected slot instead.
+5. Or hit GENERATE for a fresh progression in that mood, or load a signature progression from the drop-down.
+6. Pick a CHORD RHYTHM (sustain, stabs, bounce, arps...) and VOICING. Turn on TOP LINE and/or BASS LINE if you want them.
+   NEW MELODY rolls a new top line over the same chords.
+7. Press PLAY (or just play FL with "Play with FL" ticked; it loops in sync with your beat).
+8. DRAG INTO FL: click-and-drag CHORDS, BASS, TOP LINE or ALL straight onto FL's piano roll.
+   If your FL version doesn't take the drop on the piano roll, drop it on the Playlist or the Channel Rack instead.
+   SAVE .MID FILES writes them all to a folder if you'd rather import by hand.
+Tip: put each part on its own instrument. Drag CHORDS onto a keys/pad channel, BASS onto your 808, TOP LINE onto a lead.

@@ -66,3 +66,6 @@ target_link_libraries(GhostTune
 
 # GhostMix channel strip
 add_subdirectory(GhostMix)
+
+# GhostChords chord generator
+add_subdirectory(GhostChords)
