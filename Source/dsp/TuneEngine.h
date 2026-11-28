@@ -23,7 +23,15 @@ struct TuneSettings
     float minHz = 80.0f, maxHz = 800.0f;
     bool midiActive = false;      // when true, `midiAllowed` replaces the scale
     std::array<bool, 12> midiAllowed {};
+
+    // harmony / octave voices (resynthesised from the same pitch marks)
+    struct Harm { float interval = 0.0f; float level = 0.0f; };
+    std::array<Harm, 2> harm {};
+    bool harmDiatonic = false;    // true = interval counts scale steps, false = semitones
+    float harmFormant = 0.0f;     // semitones
 };
+
+struct TuneOutput { float wet = 0, h1 = 0, h2 = 0, dry = 0; };
 
 /** Pitch display data, written by the audio thread, read by the editor. */
 struct PitchHistory
@@ -54,9 +62,9 @@ public:
         sr = sampleRate;
         const double k = sr / 48000.0;
         hop = std::max (32, (int) std::lround (128.0 * k));
-        int w = 2048;
-        while (w < (int) (2048.0 * k)) w *= 2;
-        window = w;
+        int win = 2048;
+        while (win < (int) (2048.0 * k)) win *= 2;
+        window = win;
         maxPeriod = (int) std::ceil (sr / 60.0);              // lowest note we ever track: 60 Hz
         unvoicedPeriod = (int) std::lround (sr / 200.0);
         latency = std::max (window / 2 + maxPeriod, (int) (2.5 * maxPeriod)) + hop + 8;
@@ -66,7 +74,7 @@ public:
         while (ringSize < latency * 4 + window * 2) ringSize <<= 1;
         mask = ringSize - 1;
         inBuf.assign ((size_t) ringSize, 0.0f);
-        acc.assign ((size_t) ringSize, 0.0f);
+        for (auto& a : acc) a.assign ((size_t) ringSize, 0.0f);
         analysis.assign ((size_t) window, 0.0f);
         reset();
     }
@@ -74,14 +82,14 @@ public:
     void reset()
     {
         std::fill (inBuf.begin(), inBuf.end(), 0.0f);
-        std::fill (acc.begin(), acc.end(), 0.0f);
+        for (auto& a : acc) std::fill (a.begin(), a.end(), 0.0f);
         w = 0; hopCounter = 0;
         frames.fill ({});
         frameCount = 0;
         lastMark = (double) -maxPeriod * 4;
         marks.fill ({});
         markCount = 0;
-        nextSynth = 0.0;
+        nextSynth.fill (0.0);
         cSmooth = 0.0f; currentTarget = -1; heldTime = 0.0f; vibPhase = 0.0f;
         midiHist.fill (-1.0f);
     }
@@ -91,8 +99,8 @@ public:
     void setSettings (const TuneSettings& s) { settings = s; }
     PitchHistory& getHistory() { return history; }
 
-    /** Process one sample. Returns wet (tuned) output and the matching delayed dry sample. */
-    inline void processSample (float x, float& wet, float& dry)
+    /** Process one sample: tuned voice, two harmony voices and the matching delayed dry sample. */
+    inline void processSample (float x, TuneOutput& o)
     {
         inBuf[(size_t) (w & mask)] = x;
         ++w;
@@ -105,13 +113,17 @@ public:
         const int64_t tOut = w - 1 - latency;
         synthesiseUpTo (tOut);
         const size_t idx = (size_t) (tOut & mask);
-        wet = tOut >= 0 ? acc[idx] : 0.0f;
-        acc[idx] = 0.0f;
-        dry = tOut >= 0 ? inBuf[idx] : 0.0f;
+        const bool ok = tOut >= 0;
+        o.wet = ok ? acc[0][idx] : 0.0f;
+        o.h1 = ok ? acc[1][idx] * settings.harm[0].level : 0.0f;
+        o.h2 = ok ? acc[2][idx] * settings.harm[1].level : 0.0f;
+        acc[0][idx] = acc[1][idx] = acc[2][idx] = 0.0f;
+        o.dry = ok ? inBuf[idx] : 0.0f;
     }
 
 private:
-    struct Frame { int64_t centre = INT64_MIN; bool voiced = false; float period = 0; float ratio = 1; float formant = 1; };
+    struct Frame { int64_t centre = INT64_MIN; bool voiced = false; float period = 0; float ratio = 1; float formant = 1;
+                   std::array<float, 2> ratioH { 1.0f, 1.0f }; float formantH = 1.0f; };
     struct Mark  { double pos = 0; float period = 0; };
 
     // -------------------------------------------------------------- analysis
@@ -177,6 +189,13 @@ private:
             outMidi = m + cSmooth + vib + s.transpose;
             f.voiced = true;
             f.ratio = juce::jlimit (0.25f, 4.0f, std::pow (2.0f, (outMidi - m) / 12.0f));
+            f.formantH = std::pow (2.0f, s.harmFormant / 12.0f);
+            for (size_t v = 0; v < 2; ++v)
+            {
+                const float off = s.harmDiatonic ? (float) diatonicOffset (tgt, (int) std::lround (s.harm[v].interval), s)
+                                                 : s.harm[v].interval;
+                f.ratioH[v] = juce::jlimit (0.2f, 5.0f, std::pow (2.0f, (outMidi + off - m) / 12.0f));
+            }
             wasUnvoiced = false;
         }
         else
@@ -191,6 +210,22 @@ private:
         frames[(size_t) (frameCount % frames.size())] = f;
         ++frameCount;
         history.push (inMidi, outMidi, voiced ? (float) currentTarget + s.transpose : -1.0f);
+    }
+
+    static int diatonicOffset (int tgt, int steps, const TuneSettings& s)
+    {
+        const auto& allowed = s.midiActive ? s.midiAllowed : s.allowed;
+        int count = 0, n = tgt, guard = 0;
+        const int dir = steps > 0 ? 1 : -1;
+        bool any = false;
+        for (bool b : allowed) any |= b;
+        if (! any || steps == 0) return steps;
+        while (count < std::abs (steps) && guard++ < 60)
+        {
+            n += dir;
+            if (allowed[(size_t) ((n % 12 + 12) % 12)]) ++count;
+        }
+        return n - tgt;
     }
 
     int chooseTarget (float m, const TuneSettings& s)
@@ -277,21 +312,37 @@ private:
     void synthesiseUpTo (int64_t tOut)
     {
         if (markCount == 0) return;
-        if (nextSynth < (double) tOut) nextSynth = (double) tOut; // catch up after start
-        while (nextSynth - maxPeriod <= (double) tOut)
+        for (int v = 0; v < 3; ++v)
         {
-            const auto& f = frameAt (nextSynth);
-            const Mark* mk = nearestMark (nextSynth);
-            if (mk == nullptr) break;
-            const float P = mk->period > 0 ? mk->period : (float) unvoicedPeriod;
-            const float ratio = f.voiced ? f.ratio : 1.0f;
-            const float fr = f.voiced ? f.formant : 1.0f;
-            addGrain (mk->pos, nextSynth, P, fr, fr / ratio);
-            nextSynth += std::max (8.0, (double) (P / ratio));
+            auto& ns = nextSynth[(size_t) v];
+            if (v > 0 && settings.harm[(size_t) v - 1].level <= 0.0f) { ns = (double) tOut; continue; }
+            if (ns < (double) tOut) ns = (double) tOut; // catch up after start
+            while (ns - maxPeriod <= (double) tOut)
+            {
+                const auto& f = frameAt (ns);
+                const Mark* mk = nearestMark (ns);
+                if (mk == nullptr) break;
+                const float P = mk->period > 0 ? mk->period : (float) unvoicedPeriod;
+                if (v == 0)
+                {
+                    const float ratio = f.voiced ? f.ratio : 1.0f;
+                    const float fr = f.voiced ? f.formant : 1.0f;
+                    addGrain (acc[0], mk->pos, ns, P, fr, fr / ratio);
+                    ns += std::max (8.0, (double) (P / ratio));
+                }
+                else
+                {
+                    // harmony voices only sing voiced parts (no doubled breaths / S sounds)
+                    const float ratio = f.voiced ? f.ratioH[(size_t) v - 1] : 1.0f;
+                    if (f.voiced)
+                        addGrain (acc[(size_t) v], mk->pos, ns, P, f.formantH, f.formantH / ratio);
+                    ns += std::max (8.0, (double) (P / ratio));
+                }
+            }
         }
     }
 
-    void addGrain (double inCentre, double outCentre, float P, float fr, float gain)
+    void addGrain (std::vector<float>& dst, double inCentre, double outCentre, float P, float fr, float gain)
     {
         const float halfOut = P / fr;
         const int n = (int) std::ceil (halfOut);
@@ -307,19 +358,20 @@ private:
             const int64_t i0 = (int64_t) std::floor (ip);
             const float a = (float) (ip - (double) i0);
             const float s = inBuf[(size_t) (i0 & mask)] * (1.0f - a) + inBuf[(size_t) ((i0 + 1) & mask)] * a;
-            acc[(size_t) ((oc + j) & mask)] += s * win * gain;
+            dst[(size_t) ((oc + j) & mask)] += s * win * gain;
         }
     }
 
     double sr = 48000.0;
     int hop = 128, window = 2048, maxPeriod = 800, unvoicedPeriod = 240, latency = 2048;
     int ringSize = 1 << 16; int64_t mask = (1 << 16) - 1;
-    std::vector<float> inBuf, acc, analysis;
+    std::vector<float> inBuf, analysis;
+    std::array<std::vector<float>, 3> acc;
     int64_t w = 0; int hopCounter = 0;
 
     std::array<Frame, 512> frames {}; int64_t frameCount = 0;
     std::array<Mark, 1024> marks {}; int64_t markCount = 0; double lastMark = 0;
-    double nextSynth = 0;
+    std::array<double, 3> nextSynth {};
 
     PitchDetector detector;
     TuneSettings settings;

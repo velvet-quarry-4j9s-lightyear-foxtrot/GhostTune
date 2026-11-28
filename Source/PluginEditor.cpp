@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "Presets.h"
 
 using namespace ghostui;
 
@@ -8,7 +9,7 @@ static juce::String noteName (int midi)
     return juce::String (names[(midi % 12 + 12) % 12]) + juce::String (midi / 12 - 1);
 }
 
-static juce::Font font (float size, bool bold = false)
+juce::Font ghostui::font (float size, bool bold)
 {
     return juce::Font (juce::FontOptions (size, bold ? juce::Font::bold : juce::Font::plain));
 }
@@ -30,20 +31,27 @@ LookAndFeel::LookAndFeel()
     setColour (juce::ToggleButton::textColourId, textCol);
     setColour (juce::ToggleButton::tickColourId, accent);
     setColour (juce::ToggleButton::tickDisabledColourId, dimText);
+    setColour (juce::TextButton::buttonColourId, panelHi);
+    setColour (juce::TextButton::buttonOnColourId, accent);
+    setColour (juce::TextButton::textColourOffId, textCol);
+    setColour (juce::TextButton::textColourOnId, juce::Colours::white);
+    setColour (juce::TabbedComponent::outlineColourId, juce::Colours::transparentBlack);
+    setColour (juce::TabbedComponent::backgroundColourId, bg);
 }
 
 void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int h, float pos,
                                     float a0, float a1, juce::Slider&)
 {
-    const auto b = juce::Rectangle<float> ((float) x, (float) y, (float) w, (float) h).reduced (6.0f);
+    const auto b = juce::Rectangle<float> ((float) x, (float) y, (float) w, (float) h).reduced (4.0f);
     const float r = juce::jmin (b.getWidth(), b.getHeight()) / 2.0f;
+    if (r < 6.0f) return;
     const auto c = b.getCentre();
     const float ang = a0 + pos * (a1 - a0);
     const float lw = juce::jmax (3.0f, r * 0.14f);
 
     juce::Path track;
     track.addCentredArc (c.x, c.y, r - lw, r - lw, 0.0f, a0, a1, true);
-    g.setColour (panelHi);
+    g.setColour (panelHi.brighter (0.05f));
     g.strokePath (track, juce::PathStrokeType (lw, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     juce::Path val;
@@ -52,12 +60,38 @@ void LookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int 
     g.strokePath (val, juce::PathStrokeType (lw, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     const float kr = r - lw * 2.2f;
-    g.setColour (panel.brighter (0.08f));
+    g.setColour (panel.brighter (0.1f));
     g.fillEllipse (c.x - kr, c.y - kr, kr * 2, kr * 2);
     juce::Path ptr;
     ptr.addRoundedRectangle (-1.5f, -kr + 3.0f, 3.0f, kr * 0.45f, 1.5f);
     g.setColour (textCol);
     g.fillPath (ptr, juce::AffineTransform::rotation (ang).translated (c.x, c.y));
+}
+
+void LookAndFeel::drawTabButton (juce::TabBarButton& b, juce::Graphics& g, bool over, bool)
+{
+    auto r = b.getLocalBounds().toFloat().reduced (3.0f, 4.0f);
+    const bool front = b.isFrontTab();
+    g.setColour (front ? accent : (over ? panelHi.brighter (0.1f) : panelHi));
+    g.fillRoundedRectangle (r, 7.0f);
+    g.setColour (front ? juce::Colours::white : textCol.withAlpha (0.8f));
+    g.setFont (font (12.5f, true));
+    g.drawText (b.getButtonText(), r, juce::Justification::centred);
+}
+
+int LookAndFeel::getTabButtonBestWidth (juce::TabBarButton& b, int)
+{
+    return juce::jmax (90, juce::GlyphArrangement::getStringWidthInt (font (12.5f, true), b.getButtonText()) + 34);
+}
+
+void LookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, const juce::Colour& base, bool over, bool down)
+{
+    auto r = b.getLocalBounds().toFloat().reduced (1.5f);
+    auto c = b.getToggleState() ? accent : base;
+    if (over) c = c.brighter (0.12f);
+    if (down) c = c.darker (0.1f);
+    g.setColour (c);
+    g.fillRoundedRectangle (r, 6.0f);
 }
 
 // ================================================================== PitchGraph
@@ -75,9 +109,8 @@ void PitchGraph::paint (juce::Graphics& g)
     auto& h = proc.getHistory();
     const int N = ghost::PitchHistory::size;
     const int wi = h.writeIndex.load (std::memory_order_acquire);
-    const int show = 400; // ~1 s at 48k / 128 hop
+    const int show = 400;
 
-    // follow the singer vertically
     const float cur = h.currentOut.load();
     if (cur > 0) centre += (cur - centre) * 0.08f;
     const float span = 14.0f;
@@ -123,79 +156,342 @@ void PitchGraph::paint (juce::Graphics& g)
     g.drawText ("tuned", plot.removeFromTop (14).removeFromRight (110), juce::Justification::centredRight);
 }
 
+// ================================================================ ParamControl
+ParamControl::ParamControl (GhostTuneProcessor& p, const juce::String& id, const juce::String& labelOverride)
+{
+    auto* prm = p.apvts.getParameter (id);
+    jassert (prm != nullptr);
+    const juce::String name = labelOverride.isNotEmpty() ? labelOverride : prm->getName (40);
+    label.setText (name.toUpperCase(), juce::dontSendNotification);
+    label.setJustificationType (juce::Justification::centred);
+    label.setFont (font (10.5f, true));
+    label.setColour (juce::Label::textColourId, dimText);
+    label.setMinimumHorizontalScale (0.7f);
+
+    if (dynamic_cast<juce::AudioParameterBool*> (prm) != nullptr)
+    {
+        kind = Kind::toggle;
+        toggle.setButtonText (name);
+        addAndMakeVisible (toggle);
+        bAtt = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (p.apvts, id, toggle);
+    }
+    else if (auto* ch = dynamic_cast<juce::AudioParameterChoice*> (prm))
+    {
+        kind = Kind::combo;
+        combo.addItemList (ch->choices, 1);
+        addAndMakeVisible (combo);
+        addAndMakeVisible (label);
+        cAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (p.apvts, id, combo);
+    }
+    else
+    {
+        kind = Kind::knob;
+        slider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
+        slider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 80, 17);
+        slider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
+        slider.setColour (juce::Slider::textBoxBackgroundColourId, panelHi.withAlpha (0.6f));
+        addAndMakeVisible (slider);
+        addAndMakeVisible (label);
+        sAtt = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (p.apvts, id, slider);
+        slider.setDoubleClickReturnValue (true, prm->convertFrom0to1 (prm->getDefaultValue()));
+    }
+}
+
+void ParamControl::resized()
+{
+    auto b = getLocalBounds();
+    switch (kind)
+    {
+        case Kind::knob:
+        {
+            const int h = juce::jmin (b.getHeight(), juce::jmax (90, b.getWidth() + 18));
+            b = b.withSizeKeepingCentre (b.getWidth(), h);
+            label.setBounds (b.removeFromTop (14));
+            slider.setBounds (b);
+            break;
+        }
+        case Kind::combo:
+        {
+            b = b.withSizeKeepingCentre (b.getWidth(), 46);
+            label.setBounds (b.removeFromTop (14));
+            combo.setBounds (b.withSizeKeepingCentre (b.getWidth() - 6, 28));
+            break;
+        }
+        case Kind::toggle:
+            toggle.setBounds (b.withSizeKeepingCentre (b.getWidth() - 6, 28));
+            break;
+    }
+}
+
+// ===================================================================== Section
+Section::Section (GhostTuneProcessor& p, const juce::String& t, const juce::String& pid,
+                  const std::vector<juce::String>& ids, const juce::String& h)
+    : proc (p), title (t), powerId (pid), hint (h)
+{
+    if (powerId.isNotEmpty())
+    {
+        addAndMakeVisible (power);
+        pAtt = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (p.apvts, powerId, power);
+        power.onClick = [this] { refreshPower(); };
+    }
+    for (auto& id : ids)
+    {
+        controls.push_back (std::make_unique<ParamControl> (p, id));
+        addAndMakeVisible (*controls.back());
+    }
+    refreshPower();
+}
+
+void Section::refreshPower()
+{
+    const bool on = powerId.isEmpty() || proc.apvts.getRawParameterValue (powerId)->load() > 0.5f;
+    for (auto& c : controls) c->setAlpha (on ? 1.0f : 0.4f);
+}
+
+void Section::paint (juce::Graphics& g)
+{
+    auto b = getLocalBounds().toFloat();
+    g.setColour (panel);
+    g.fillRoundedRectangle (b, 10.0f);
+    auto top = getLocalBounds().reduced (12, 6).removeFromTop (22);
+    g.setColour (textCol);
+    g.setFont (font (13.0f, true));
+    g.drawText (title, top, juce::Justification::centredLeft);
+    if (hint.isNotEmpty())
+    {
+        g.setColour (dimText);
+        g.setFont (font (11.0f));
+        g.drawText (hint, top.withTrimmedLeft (juce::GlyphArrangement::getStringWidthInt (font (13.0f, true), title) + 14)
+                              .withTrimmedRight (powerId.isNotEmpty() ? 70 : 0),
+                    juce::Justification::centredLeft);
+    }
+}
+
+void Section::resized()
+{
+    auto b = getLocalBounds().reduced (10, 6);
+    auto top = b.removeFromTop (22);
+    if (powerId.isNotEmpty()) power.setBounds (top.removeFromRight (64));
+    b.removeFromTop (4);
+    const int n = (int) controls.size();
+    if (n == 0) return;
+    const int maxCell = 120;
+    int perRow = juce::jmax (1, juce::jmin (n, b.getWidth() / 86));
+    const int rows = (n + perRow - 1) / perRow;
+    perRow = (n + rows - 1) / rows;
+    const int cw = juce::jmin (maxCell, b.getWidth() / perRow);
+    const int rh = b.getHeight() / rows;
+    for (int i = 0; i < n; ++i)
+    {
+        const int r = i / perRow, c = i % perRow;
+        controls[(size_t) i]->setBounds (b.getX() + c * cw, b.getY() + r * rh, cw, rh);
+    }
+}
+
+void ModulePage::resized()
+{
+    auto b = getLocalBounds().reduced (12, 8);
+    float total = 0;
+    for (float w : weights) total += w;
+    const int gap = 10;
+    const int avail = b.getHeight() - gap * ((int) sections.size() - 1);
+    for (size_t i = 0; i < sections.size(); ++i)
+    {
+        const int h = (int) (avail * weights[i] / total);
+        sections[i]->setBounds (b.removeFromTop (h));
+        b.removeFromTop (gap);
+    }
+}
+
+// ==================================================================== TunePage
+TunePage::TunePage (GhostTuneProcessor& p) : proc (p), graph (p)
+{
+    addAndMakeVisible (graph);
+    for (auto id : { "key", "scale", "voice", "midi" })
+    {
+        top.push_back (std::make_unique<ParamControl> (p, id));
+        addAndMakeVisible (*top.back());
+    }
+    for (auto id : { "retune", "humanize", "flex", "amount", "transpose", "formant", "vibdepth", "vibrate", "mix", "output" })
+    {
+        knobs.push_back (std::make_unique<ParamControl> (p, id, juce::String (id) == "mix" ? "TUNE MIX" : juce::String()));
+        addAndMakeVisible (*knobs.back());
+    }
+}
+
+void TunePage::resized()
+{
+    auto b = getLocalBounds().reduced (12, 8);
+    auto row = b.removeFromTop (48);
+    const int widths[] = { 80, 170, 150, 140 };
+    for (size_t i = 0; i < top.size(); ++i)
+    {
+        top[i]->setBounds (row.removeFromLeft (widths[i]));
+        row.removeFromLeft (10);
+    }
+    b.removeFromTop (8);
+    auto knobArea = b.removeFromBottom (juce::jmax (200, (int) (b.getHeight() * 0.46f)));
+    graph.setBounds (b.withTrimmedBottom (8));
+    auto big = knobArea.removeFromLeft (knobArea.getWidth() / 5);
+    knobs[0]->setBounds (big);
+    const int cols = 5, rows = 2;
+    const int cw = knobArea.getWidth() / cols, rh = knobArea.getHeight() / rows;
+    for (size_t i = 1; i < knobs.size(); ++i)
+    {
+        const int idx = (int) i - 1;
+        knobs[i]->setBounds (knobArea.getX() + (idx % cols) * cw, knobArea.getY() + (idx / cols) * rh, cw, rh);
+    }
+}
+
+// ================================================================= PresetsPage
+PresetsPage::PresetsPage (GhostTuneProcessor& p) : proc (p)
+{
+    int idx = 0;
+    for (auto* c : ghostpresets::categories)
+    {
+        auto* b = catButtons.add (new juce::TextButton (c));
+        b->setClickingTogglesState (true);
+        b->setRadioGroupId (1001);
+        const int ci = idx++;
+        b->onClick = [this, ci] { showCategory (ci); };
+        addAndMakeVisible (b);
+    }
+    const auto& list = ghostpresets::all();
+    if (juce::isPositiveAndBelow (proc.getCurrentProgram(), (int) list.size()))
+        for (int i = 0; i < catButtons.size(); ++i)
+            if (juce::String (ghostpresets::categories[i]) == list[(size_t) proc.getCurrentProgram()].category)
+                category = i;
+    catButtons[category]->setToggleState (true, juce::dontSendNotification);
+    showCategory (category);
+}
+
+void PresetsPage::showCategory (int c)
+{
+    category = c;
+    presetButtons.clear();
+    presetIndex.clear();
+    const auto& list = ghostpresets::all();
+    for (int i = 0; i < (int) list.size(); ++i)
+    {
+        if (juce::String (list[(size_t) i].category) != ghostpresets::categories[c]) continue;
+        auto* b = presetButtons.add (new juce::TextButton (list[(size_t) i].name));
+        b->onClick = [this, i] { proc.setCurrentProgram (i); refresh(); };
+        addAndMakeVisible (b);
+        presetIndex.push_back (i);
+    }
+    refresh();
+    resized();
+}
+
+void PresetsPage::refresh()
+{
+    for (int k = 0; k < presetButtons.size(); ++k)
+        presetButtons[k]->setToggleState (presetIndex[(size_t) k] == proc.getCurrentProgram(), juce::dontSendNotification);
+}
+
+void PresetsPage::paint (juce::Graphics& g)
+{
+    auto b = getLocalBounds().reduced (12, 8);
+    auto right = b.withTrimmedLeft (190);
+    g.setColour (panel);
+    g.fillRoundedRectangle (right.toFloat(), 10.0f);
+    g.setColour (dimText);
+    g.setFont (font (11.5f));
+    g.drawText ("Click a preset to load it. Your Key, Scale and Input Type stay as you set them. "
+                "Artist names describe a vibe - set the key first!",
+                right.reduced (14, 0).removeFromBottom (30), juce::Justification::centredLeft);
+}
+
+void PresetsPage::resized()
+{
+    auto b = getLocalBounds().reduced (12, 8);
+    auto left = b.removeFromLeft (180);
+    b.removeFromLeft (10);
+    const int ch = juce::jmin (44, left.getHeight() / juce::jmax (1, catButtons.size()));
+    for (auto* cb : catButtons) cb->setBounds (left.removeFromTop (ch).reduced (0, 3));
+
+    auto grid = b.reduced (14, 14).withTrimmedBottom (26);
+    const int cols = 3;
+    const int rowsNeeded = (presetButtons.size() + cols - 1) / cols;
+    const int bh = juce::jmin (52, grid.getHeight() / juce::jmax (1, rowsNeeded));
+    const int bw = grid.getWidth() / cols;
+    for (int k = 0; k < presetButtons.size(); ++k)
+        presetButtons[k]->setBounds (juce::Rectangle<int> (grid.getX() + (k % cols) * bw, grid.getY() + (k / cols) * bh, bw, bh).reduced (4));
+}
+
 // ====================================================================== Editor
 GhostTuneEditor::GhostTuneEditor (GhostTuneProcessor& p)
-    : AudioProcessorEditor (&p), proc (p), graph (p)
+    : AudioProcessorEditor (&p), proc (p)
 {
     setLookAndFeel (&lnf);
-    addAndMakeVisible (graph);
+    tabs.setTabBarDepth (40);
+    tabs.setOutline (0);
+    tabs.setIndent (0);
 
-    setupCombo (presetBox, presetLbl, "PRESET");
-    for (int i = 0; i < proc.getNumPrograms(); ++i)
-        presetBox.addItem (proc.getProgramName (i), i + 1);
-    presetBox.setSelectedId (proc.getCurrentProgram() + 1, juce::dontSendNotification);
-    presetBox.onChange = [this] { proc.setCurrentProgram (presetBox.getSelectedId() - 1); };
+    presetsPage = new PresetsPage (p);
+    tabs.addTab ("PRESETS", bg, presetsPage, true);
+    tabs.addTab ("TUNE", bg, new TunePage (p), true);
 
-    setupCombo (keyBox, keyLbl, "KEY");
-    keyBox.addItemList (GhostTuneProcessor::keyNames, 1);
-    setupCombo (scaleBox, scaleLbl, "SCALE");
-    scaleBox.addItemList (GhostTuneProcessor::scaleNames, 1);
-    setupCombo (voiceBox, voiceLbl, "INPUT TYPE");
-    voiceBox.addItemList (GhostTuneProcessor::voiceNames, 1);
-    keyAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (proc.apvts, "key", keyBox);
-    scaleAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (proc.apvts, "scale", scaleBox);
-    voiceAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (proc.apvts, "voice", voiceBox);
+    auto page = [this] () { auto* m = new ModulePage(); modulePages.push_back (m); return m; };
+    using S = Section;
 
-    addAndMakeVisible (midiBtn);
-    midiBtn.setTooltip ("When on, MIDI notes sent to GhostTune pick the target notes instead of the scale.");
-    midiAtt = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (proc.apvts, "midi", midiBtn);
+    auto* voices = page();
+    voices->add (std::make_unique<S> (p, "HARMONY", "", std::vector<juce::String> { "harm_mode", "harm1_int", "harm1_lvl", "harm1_pan",
+                                                                                    "harm2_int", "harm2_lvl", "harm2_pan", "harm_formant" },
+                                      "Extra tuned voices. Level 0 = off. +12 / -12 = octaves. Scale steps: +2 = 3rd, +4 = 5th"), 1.3f);
+    voices->add (std::make_unique<S> (p, "DOUBLER", "dbl_on", std::vector<juce::String> { "dbl_mix", "dbl_detune", "dbl_width" },
+                                      "Two detuned, slightly late copies left and right"));
+    tabs.addTab ("VOICES", bg, voices, true);
 
-    addKnob ("retune", "RETUNE SPEED", true);
-    addKnob ("humanize", "HUMANIZE");
-    addKnob ("flex", "FLEX TUNE");
-    addKnob ("amount", "AMOUNT");
-    addKnob ("transpose", "TRANSPOSE");
-    addKnob ("formant", "FORMANT");
-    addKnob ("vibdepth", "VIBRATO");
-    addKnob ("vibrate", "VIB RATE");
-    addKnob ("mix", "MIX");
-    addKnob ("output", "OUTPUT");
+    auto* tone = page();
+    tone->add (std::make_unique<S> (p, "EQ", "eq_on", std::vector<juce::String> { "eq_hp", "eq_mud", "eq_presence", "eq_air", "eq_lp" },
+                                    "Low cut, mud, presence, air, high cut"));
+    tone->add (std::make_unique<S> (p, "DE-ESSER", "", std::vector<juce::String> { "deess" }, "Tames harsh S and T sounds (0 = off)"), 0.8f);
+    tone->add (std::make_unique<S> (p, "COMPRESSOR", "comp_on", std::vector<juce::String> { "comp_thresh", "comp_ratio", "comp_attack", "comp_release", "comp_makeup" },
+                                    "Evens out the level"));
+    tabs.addTab ("TONE", bg, tone, true);
+
+    auto* dirt = page();
+    dirt->add (std::make_unique<S> (p, "SATURATION", "sat_on", std::vector<juce::String> { "sat_type", "sat_drive", "sat_mix" },
+                                    "Tape = warm, Tube = rich, Fuzz = gritty, Hard Clip = blown-out (loudness auto-matched)"));
+    dirt->add (std::make_unique<S> (p, "LO-FI", "lofi_on", std::vector<juce::String> { "lofi_bits", "lofi_down", "lofi_crackle", "lofi_mix" },
+                                    "Bitcrush, sample-rate crunch and vinyl crackle"));
+    tabs.addTab ("DIRT", bg, dirt, true);
+
+    auto* fxp = page();
+    fxp->add (std::make_unique<S> (p, "FILTER", "filt_on", std::vector<juce::String> { "filt_type", "filt_cutoff", "filt_reso", "filt_mix" },
+                                   "Telephone = instant radio/phone voice"));
+    fxp->add (std::make_unique<S> (p, "GLITCH", "glitch_on", std::vector<juce::String> { "glitch_mode", "glitch_rate", "glitch_chance", "glitch_mix" },
+                                   "Tempo-synced stutters, chops and reverses at random"));
+    fxp->add (std::make_unique<S> (p, "STEREO", "", std::vector<juce::String> { "width" }, "100 % = normal, 0 % = mono, 200 % = extra wide"), 0.8f);
+    tabs.addTab ("FX", bg, fxp, true);
+
+    auto* space = page();
+    space->add (std::make_unique<S> (p, "DELAY", "delay_on", std::vector<juce::String> { "delay_time", "delay_fb", "delay_tone", "delay_ping", "delay_mix" },
+                                     "Synced to your FL tempo"));
+    space->add (std::make_unique<S> (p, "REVERB", "rev_on", std::vector<juce::String> { "rev_size", "rev_damp", "rev_predelay", "rev_tone", "rev_width", "rev_mix" },
+                                     "Lower tone = darker"));
+    tabs.addTab ("SPACE", bg, space, true);
+
+    tabs.setCurrentTabIndex (1);
+    addAndMakeVisible (tabs);
+
+    for (auto* b : { &prevBtn, &nextBtn, &presetName }) addAndMakeVisible (b);
+    auto step = [this] (int d) {
+        const int n = proc.getNumPrograms();
+        proc.setCurrentProgram ((proc.getCurrentProgram() + d + n) % n);
+    };
+    prevBtn.onClick = [step] { step (-1); };
+    nextBtn.onClick = [step] { step (1); };
+    presetName.onClick = [this] { tabs.setCurrentTabIndex (0); };
 
     setResizable (true, true);
-    setResizeLimits (800, 600, 1400, 1000);
-    setSize (900, 660);
-    startTimerHz (20);
+    setResizeLimits (900, 640, 1600, 1100);
+    setSize (1000, 700);
+    startTimerHz (12);
 }
 
 GhostTuneEditor::~GhostTuneEditor() { setLookAndFeel (nullptr); }
-
-void GhostTuneEditor::setupCombo (juce::ComboBox& box, juce::Label& lbl, const juce::String& text)
-{
-    addAndMakeVisible (box);
-    lbl.setText (text, juce::dontSendNotification);
-    lbl.setFont (font (10.5f, true));
-    lbl.setColour (juce::Label::textColourId, dimText);
-    addAndMakeVisible (lbl);
-}
-
-void GhostTuneEditor::addKnob (const juce::String& id, const juce::String& name, bool)
-{
-    auto k = std::make_unique<Knob>();
-    k->slider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
-    k->slider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 84, 18);
-    k->slider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
-    k->slider.setColour (juce::Slider::textBoxBackgroundColourId, panel);
-    k->label.setText (name, juce::dontSendNotification);
-    k->label.setJustificationType (juce::Justification::centred);
-    k->label.setFont (font (11.0f, true));
-    k->label.setColour (juce::Label::textColourId, dimText);
-    addAndMakeVisible (k->slider);
-    addAndMakeVisible (k->label);
-    k->att = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.apvts, id, k->slider);
-    if (auto* prm = proc.apvts.getParameter (id))
-        k->slider.setDoubleClickReturnValue (true, prm->convertFrom0to1 (prm->getDefaultValue()));
-    knobs.push_back (std::move (k));
-}
 
 void GhostTuneEditor::timerCallback()
 {
@@ -207,14 +503,17 @@ void GhostTuneEditor::timerCallback()
         centsDev = (in - (tgt - std::round (proc.apvts.getRawParameterValue ("transpose")->load()))) * 100.0f;
         centsText = (centsDev >= 0 ? "+" : "") + juce::String (juce::roundToInt (centsDev)) + " ct";
     }
-    else
+    else { noteText = "--"; centsText = ""; centsDev = 0; }
+
+    if (proc.getCurrentProgram() != lastProgram)
     {
-        noteText = "--";
-        centsText = "";
-        centsDev = 0;
+        lastProgram = proc.getCurrentProgram();
+        const auto& list = ghostpresets::all();
+        if (juce::isPositiveAndBelow (lastProgram, (int) list.size()))
+            presetName.setButtonText (juce::String (list[(size_t) lastProgram].category) + "  /  " + list[(size_t) lastProgram].name);
+        if (presetsPage) presetsPage->refresh();
     }
-    if (presetBox.getSelectedId() != proc.getCurrentProgram() + 1)
-        presetBox.setSelectedId (proc.getCurrentProgram() + 1, juce::dontSendNotification);
+    for (auto* m : modulePages) m->refreshPower();
     repaint (0, 0, getWidth(), 64);
 }
 
@@ -230,7 +529,6 @@ void GhostTuneEditor::paint (juce::Graphics& g)
     g.setColour (dimText);
     g.drawText ("by ptwn.ghst.", top.removeFromLeft (90).withTrimmedTop (16), juce::Justification::centredLeft);
 
-    // current note readout
     auto noteArea = top.removeFromRight (190);
     g.setColour (panel);
     g.fillRoundedRectangle (noteArea.toFloat(), 8.0f);
@@ -262,37 +560,13 @@ void GhostTuneEditor::paint (juce::Graphics& g)
 
 void GhostTuneEditor::resized()
 {
-    auto b = getLocalBounds().reduced (16);
-    b.removeFromTop (56);
-
-    auto controls = b.removeFromTop (46);
-    auto placeCombo = [&] (juce::ComboBox& box, juce::Label& lbl, int w) {
-        auto a = controls.removeFromLeft (w);
-        lbl.setBounds (a.removeFromTop (14));
-        box.setBounds (a.removeFromTop (28));
-        controls.removeFromLeft (10);
-    };
-    placeCombo (presetBox, presetLbl, 230);
-    placeCombo (keyBox, keyLbl, 70);
-    placeCombo (scaleBox, scaleLbl, 160);
-    placeCombo (voiceBox, voiceLbl, 140);
-    midiBtn.setBounds (controls.removeFromLeft (130).withTrimmedTop (14).withHeight (28));
-
-    b.removeFromTop (10);
-    auto knobArea = b.removeFromBottom (juce::jmax (220, (int) (b.getHeight() * 0.48f)));
-    graph.setBounds (b.withTrimmedBottom (10));
-
-    // retune gets a bigger knob on the left
-    auto bigArea = knobArea.removeFromLeft (knobArea.getWidth() / 5);
-    knobs[0]->label.setBounds (bigArea.removeFromTop (16));
-    knobs[0]->slider.setBounds (bigArea);
-    const int cols = 5, rows = 2;
-    const int cw = knobArea.getWidth() / cols, rh = knobArea.getHeight() / rows;
-    for (int i = 1; i < (int) knobs.size(); ++i)
-    {
-        const int idx = i - 1;
-        auto cell = juce::Rectangle<int> (knobArea.getX() + (idx % cols) * cw, knobArea.getY() + (idx / cols) * rh, cw, rh).reduced (4);
-        knobs[(size_t) i]->label.setBounds (cell.removeFromTop (14));
-        knobs[(size_t) i]->slider.setBounds (cell);
-    }
+    auto b = getLocalBounds();
+    auto header = b.removeFromTop (64).reduced (16, 14);
+    header.removeFromLeft (270);
+    header.removeFromRight (240);
+    auto nav = header.withSizeKeepingCentre (juce::jmin (420, header.getWidth()), 34);
+    prevBtn.setBounds (nav.removeFromLeft (34));
+    nextBtn.setBounds (nav.removeFromRight (34));
+    presetName.setBounds (nav.reduced (6, 0));
+    tabs.setBounds (b.reduced (4, 0).withTrimmedBottom (6));
 }

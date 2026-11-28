@@ -1,6 +1,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/TuneEngine.h"
+#include "dsp/FxChain.h"
 
 class GhostTuneProcessor : public juce::AudioProcessor
 {
@@ -38,16 +39,19 @@ public:
     std::array<bool, 12> getAllowedNotes() const;
     bool isMidiControlling() const { return midiControlling.load(); }
 
-    static const juce::StringArray keyNames, scaleNames, voiceNames;
+    static const juce::StringArray keyNames, scaleNames, voiceNames, delayNames;
 
 private:
     ghost::TuneEngine engine;
+    ghost::FxChain fx;
+    juce::AudioBuffer<float> fxBuffer;
     juce::SmoothedValue<float> mixSmooth, gainSmooth;
     std::array<int, 128> heldMidi {};
     std::atomic<bool> midiControlling { false };
-    int currentProgram = 1; // defaults = "Melodic Trap"
+    int currentProgram = 1; // defaults = "Tune / Melodic Trap"
 
     ghost::TuneSettings readSettings();
+    ghost::FxSettings readFx();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GhostTuneProcessor)
 };

@@ -105,8 +105,44 @@ def main(path):
     lag = np.argmax(signal.correlate(y[:SR], x[:SR], mode="full")) - (SR - 1)
     print(f"mix 0 (dry) alignment vs input          : {lag} samples offset")
     plug.mix = 100
+    ok &= test_presets(plug, x)
+    ok &= test_harmony(plug, x)
     print("PASS" if ok else "FAIL")
     return ok
+
+def test_presets(plug, x):
+    """Render every factory preset: no NaNs, no blow-ups, not silent, level within reason."""
+    ok = True
+    names = plug.parameters["program"].valid_values
+    rms_in = np.sqrt(np.mean(x ** 2))
+    print(f"\n{len(names)} presets:")
+    for name in names:
+        plug.program = name
+        plug.key = "C"; plug.scale = "Major"
+        plug.reset()
+        y = plug(np.vstack([x, x]), SR)
+        finite = bool(np.all(np.isfinite(y)))
+        peak = float(np.max(np.abs(y))) if finite else float("inf")
+        rms = float(np.sqrt(np.mean(y ** 2))) if finite else 0.0
+        gain = 20 * np.log10(rms / rms_in + 1e-12)
+        bad = (not finite) or peak > 2.5 or gain < -18 or gain > 14
+        ok &= not bad
+        print(f"  {'FAIL' if bad else 'ok  '} {name:55s} peak {peak:5.2f}  level {gain:+5.1f} dB")
+    return ok
+
+def test_harmony(plug, x):
+    """Octave-up harmony voice should add energy one octave above the tuned voice."""
+    plug.program = names0 = plug.parameters["program"].valid_values[0]  # Hard Tune, fx off
+    plug.key = "C"; plug.scale = "Major"
+    plug.reset(); dry = plug(np.vstack([x, x]), SR)[0]
+    plug.voice_1_interval = 12.0; plug.voice_1_level = 100.0; plug.voice_1_pan = "C"
+    plug.reset(); y = plug(np.vstack([x, x]), SR)[0]
+    harm = y - dry
+    m = yin_track(harm); m0 = yin_track(dry)
+    diff = np.nanmedian(m - m0)
+    print(f"\nharmony +12 voice: median pitch above lead = {diff:5.2f} st")
+    plug.voice_1_level = 0.0
+    return abs(diff - 12) < 0.5
 
 if __name__ == "__main__":
     sys.exit(0 if main(sys.argv[1]) else 1)

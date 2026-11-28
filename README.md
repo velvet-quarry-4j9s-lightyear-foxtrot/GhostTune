@@ -1,6 +1,6 @@
-# 👻 GhostTune: real-time autotune VST3 (Windows + Mac)
+# 👻 GhostTune: real-time autotune + vocal FX VST3 (Windows + Mac)
 
-GhostTune is a pitch-correction plugin for FL Studio, or any DAW that loads VST3 or AU plugins. It covers the whole range, from full robotic hard tune (T-Pain) to correction you can't hear.
+GhostTune is a pitch-correction plugin for FL Studio, or any DAW that loads VST3 or AU plugins. It covers the whole range, from full robotic hard tune (T-Pain) to correction you can't hear. It also has a full vocal chain (harmonies, doubler, EQ, de-esser, compressor, saturation, lo-fi, filter, glitch, delay and reverb), plus **66 presets** sorted into 8 categories.
 
 **How it works:**
 - **Pitch detection:** a YIN detector, the standard method in pitch-correction plugins, runs every 2.7 ms.
@@ -18,7 +18,35 @@ Put GhostTune on the **mixer insert of your lead vocal**. It should be the **fir
 
 ---
 
-## The controls
+## Tabs
+
+| Tab | What's in it |
+|---|---|
+| **PRESETS** | 66 presets in 8 categories. Click one to load it. The header's `<` `>` arrows step through all of them, and FL's preset menu lists them too. |
+| **TUNE** | Key, Scale, Input Type, MIDI control, the pitch graph and the tuning knobs (described below) |
+| **VOICES** | **Harmony:** two extra tuned voices built from your vocal. Each has an interval (±24), level and pan, plus a shared formant control. In *Semitones* mode, +12/−12 are octaves and +7 is a fifth. In *Scale steps* mode the intervals follow your key: +2 = a 3rd, +4 = a 5th, −3 = a 6th below. Breaths and S sounds aren't harmonized. **Doubler:** two detuned copies arriving 14 ms and 21 ms late, panned left and right. Controls: Mix, Detune (up to ±3.5 ms of modulation) and Width. |
+| **TONE** | **EQ:** low cut (20–600 Hz), mud (±dB at 300 Hz), presence (±12 dB at 3.5 kHz), air (±12 dB shelf at 10 kHz), high cut (2–20 kHz). **De-esser:** 6 kHz+ split band; higher % = lower threshold, cutting up to 12 dB. **Compressor:** threshold, ratio (1–20:1), attack, release, makeup. |
+| **DIRT** | **Saturation:** Tape, Tube, Fuzz or Hard Clip, with drive (0–36 dB) and mix. Loudness is auto-matched, so drive changes the tone without making it louder. **Lo-Fi:** bit depth (2–16), downsample (1–20×), vinyl crackle and hiss, mix. |
+| **FX** | **Filter:** low-pass, high-pass, band-pass or Telephone (400 Hz–3 kHz plus grit), with cutoff, resonance and mix. **Glitch:** Stutter, Chop or Reverse at 1/4, 1/8, 1/16 or 1/32, locked to FL's tempo. *Chance* sets how often it fires. **Stereo width:** 0–200 %. |
+| **SPACE** | **Delay:** synced to your tempo, from 1/32 up to 1 bar, including dotted and triplet values. Feedback (≤95 %), tone (low-pass on the echoes, with a fixed 150 Hz high-pass), ping-pong, amount. **Reverb:** size, damping, pre-delay (0–250 ms), tone, width, amount. The wet signal is high-passed at 200 Hz so the low end stays clean. |
+
+Processing order: tune + harmonies → doubler → EQ → de-esser → compressor → saturation → lo-fi → filter → glitch → delay → reverb → width → output.
+
+## Preset list
+- **Tune:** Hard Tune (T-Pain style), Melodic Trap, Modern Pop, Natural, Subtle Polish, Hard Tune + Vibrato, Robot, Pitched Down (Dark), Chipmunk, Double / Thicken
+- **Rap & Trap:** Clean Rap Vocal, Rap Double (tight), Astro Hard (Travis Scott-style), Dark Mumble (Future-style), Baby Voice (Carti-style), Rage Distort (Yeat-style), Smooth Late Night (Drake-style), Ad-libs (wide + delayed), Ad-lib Telephone, Melodic Rap (Juice WRLD-style), Heartbreak Robot (808s-era Kanye-style)
+- **Melodic & Emo:** Emo Lo-fi (Lil Peep-style), Sad Boy Cathedral, Ethereal Haunt (Quadeca-style), Quadeca Rap (dry + present), Indie Choir Stack (Bon Iver-style), Hum Layers (Kid Cudi-style), Night Drive (The Weeknd-style), Drain Angel (Bladee-style)
+- **Hyperpop & Alt:** Glitch Pop (brakence-style), Blown-out Crunch (brakence-style), Chipmunk Chaos (100 gecs-style), Nightcore, Digicore Bright, Octave Stack, Stutter 1/32, Reverse Glitch
+- **R&B & Pop:** Silky R&B, Modern Pop Polish, Whisper Close (Billie Eilish-style), Pitched Hook (Frank Ocean-style), Ballad Hall, Radio-Ready Lead, Harmony Thirds
+- **Lo-fi & Vintage:** Lo-fi Tape, Vintage Radio, Telephone, Walkie-Talkie, Slowed + Reverb, Vinyl Soul, Cassette Demo
+- **Creative FX:** Demon, Alien, Megaphone, Underwater, Ghost Whisper, Huge Space, Slapback, Ping-Pong Dreams, Chorus Wide, Chopped Gate
+- **ptwn.ghst.:** PTOWN GHOST Lead, Ad-libs, Drown and Backing Stack (built from your idowhatever FL template), plus GHOSTRIDER Outlaw
+
+The artist names describe the vibe a preset is going for. They aren't copies of anyone's actual chain, and the artists aren't affiliated with GhostTune. A preset gets you close; the right key and your own performance do the rest. Presets never change Key, Scale or Input Type. Each preset's exact values are in `Source/Presets.h` if you want to study or edit them.
+
+---
+
+## The controls (TUNE tab)
 
 | Control | What it does | Range |
 |---|---|---|
@@ -53,7 +81,7 @@ The **graph** shows your voice in grey and the tuned result in purple. Brighter 
 | Dark pitched-down | 15 ms | 20 % | 0 % | 100 % | Transpose -4, Formant -2.5 |
 | Thick double | 5 ms | 0 % | 0 % | 100 % | Formant +0.3, Mix 50 % (or put it on a duplicated vocal track and pan it) |
 
-All of these are built in as **presets**. Pick one from the Preset menu in the plugin, or from FL's preset arrow on the plugin window. Presets don't change your Key, Scale or Input Type.
+These recipes are also built in as **presets** in the Tune category. Pick one from the Preset menu in the plugin, or from FL's preset arrow on the plugin window. Presets don't change your Key, Scale or Input Type.
 
 ### Tips
 - **Tune before you compress.** Compression and saturation in front of GhostTune make pitch detection harder.
@@ -83,7 +111,7 @@ cmake --build build --config Release
 ```
 The first configure downloads JUCE 9.0.6 automatically.
 
-**Tests:** `python tests/test_plugin.py build/GhostTune_artefacts/Release/VST3/GhostTune.vst3`. This needs `pip install pedalboard scipy`. It renders a synthetic out-of-tune vocal through the actual plugin and checks the results:
+**Tests:** `python tests/test_plugin.py build/GhostTune_artefacts/Release/VST3/GhostTune.vst3`. This needs `pip install pedalboard scipy`. It renders a synthetic out-of-tune vocal through the actual plugin and checks the results. It also renders every one of the 66 presets and checks for clipping or silence, and confirms that an octave-up harmony voice lands exactly 12 semitones above the lead:
 - Hard tune lands within a few cents of the scale.
 - Natural mode keeps the vibrato.
 - Transpose and formant work.
