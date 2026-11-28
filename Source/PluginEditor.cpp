@@ -484,6 +484,9 @@ GhostTuneEditor::GhostTuneEditor (GhostTuneProcessor& p)
     prevBtn.onClick = [step] { step (-1); };
     nextBtn.onClick = [step] { step (1); };
     presetName.onClick = [this] { tabs.setCurrentTabIndex (0); };
+    linkBtn.setTooltip ("Key + scale follow whatever you set in GhostChords");
+    linkAtt = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (proc.apvts, "link", linkBtn);
+    addAndMakeVisible (linkBtn);
 
     setResizable (true, true);
     setResizeLimits (900, 640, 1600, 1100);
@@ -556,6 +559,13 @@ void GhostTuneEditor::paint (juce::Graphics& g)
         g.setFont (font (10.0f, true));
         g.drawText ("MIDI", top.removeFromRight (40), juce::Justification::centred);
     }
+    if (linkBtn.getToggleState())
+    {
+        g.setColour (accent2);
+        g.setFont (font (10.0f, true));
+        g.drawText (proc.linkedText.isNotEmpty() ? "linked: " + proc.linkedText : "waiting for GhostChords...",
+                    linkBtn.getBounds().translated (0, 21).withHeight (12), juce::Justification::centredLeft);
+    }
 }
 
 void GhostTuneEditor::resized()
@@ -564,6 +574,7 @@ void GhostTuneEditor::resized()
     auto header = b.removeFromTop (64).reduced (16, 14);
     header.removeFromLeft (270);
     header.removeFromRight (240);
+    linkBtn.setBounds (header.removeFromRight (176).withSizeKeepingCentre (176, 28));
     auto nav = header.withSizeKeepingCentre (juce::jmin (420, header.getWidth()), 34);
     prevBtn.setBounds (nav.removeFromLeft (34));
     nextBtn.setBounds (nav.removeFromRight (34));

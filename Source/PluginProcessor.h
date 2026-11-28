@@ -2,8 +2,9 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/TuneEngine.h"
 #include "dsp/FxChain.h"
+#include "../Shared/GhostLink.h"
 
-class GhostTuneProcessor : public juce::AudioProcessor
+class GhostTuneProcessor : public juce::AudioProcessor, private juce::Timer
 {
 public:
     GhostTuneProcessor();
@@ -40,6 +41,7 @@ public:
     bool isMidiControlling() const { return midiControlling.load(); }
 
     static const juce::StringArray keyNames, scaleNames, voiceNames, delayNames;
+    juce::String linkedText; // what GhostChords last sent, e.g. "A Minor"
 
 private:
     ghost::TuneEngine engine;
@@ -50,6 +52,8 @@ private:
     std::atomic<bool> midiControlling { false };
     int currentProgram = 1; // defaults = "Tune / Melodic Trap"
 
+    void timerCallback() override;
+    juce::int64 linkStamp = 0;
     ghost::TuneSettings readSettings();
     ghost::FxSettings readFx();
 

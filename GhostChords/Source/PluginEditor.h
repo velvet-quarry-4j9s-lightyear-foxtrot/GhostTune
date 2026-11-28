@@ -147,7 +147,7 @@ private:
     // header
     juce::ComboBox keyBox, scaleBox, soundBox;
     gcui::PlayButton play;
-    juce::ToggleButton follow { "Play with FL" };
+    juce::ToggleButton follow { "Play with FL" }, linkBtn { "Send to Ghost plugins" };
     juce::Slider bpm;
     juce::Rectangle<int> logoArea, bpmArea;
 

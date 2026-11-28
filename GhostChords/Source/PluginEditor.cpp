@@ -417,6 +417,9 @@ GhostChordsEditor::GhostChordsEditor (GhostChordsProcessor& p)
     follow.onClick = [this] { const bool f = follow.getToggleState(); proc.update ([f] (auto& x) { x.followHost = f; }, false); };
     follow.setTooltip ("When FL's transport plays, the progression plays along in sync (loops)");
     addAndMakeVisible (follow);
+    linkBtn.setTooltip ("Shares your key, scale and chord changes with GhostTune (Follow GhostChords) and GhostDrums (808 follows chords)");
+    linkBtn.onClick = [this] { const bool v = linkBtn.getToggleState(); proc.update ([v] (auto& x) { x.sendLink = v; }, false); };
+    addAndMakeVisible (linkBtn);
     bpm.setSliderStyle (juce::Slider::IncDecButtons);
     bpm.setTextBoxStyle (juce::Slider::TextBoxLeft, false, 52, 26);
     bpm.setRange (40, 240, 1);
@@ -570,6 +573,7 @@ void GhostChordsEditor::refreshAll()
     scaleBox.setSelectedId (o.scale + 1, juce::dontSendNotification);
     soundBox.setSelectedId (m.sound + 1, juce::dontSendNotification);
     follow.setToggleState (m.followHost, juce::dontSendNotification);
+    linkBtn.setToggleState (m.sendLink, juce::dontSendNotification);
     bpm.setValue (m.standaloneBpm, juce::dontSendNotification);
     for (int i = 0; i < moodButtons.size(); ++i)
         moodButtons[i]->setToggleState (i == (m.mood >= 0 ? m.mood : moodButtons.size() - 1), juce::dontSendNotification);
@@ -813,12 +817,14 @@ void GhostChordsEditor::resized()
     logoArea = h.removeFromLeft (200).withTrimmedBottom (12);
     h.removeFromTop (16);
     keyBox.setBounds (h.removeFromLeft (80).withHeight (32)); h.removeFromLeft (10);
-    scaleBox.setBounds (h.removeFromLeft (170).withHeight (32)); h.removeFromLeft (24);
+    scaleBox.setBounds (h.removeFromLeft (150).withHeight (32)); h.removeFromLeft (16);
     play.setBounds (h.removeFromLeft (120).withHeight (34).translated (0, -1)); h.removeFromLeft (16);
     follow.setBounds (h.removeFromLeft (130).withHeight (32));
     if (proc.isStandalone()) { bpm.setBounds (h.removeFromLeft (110).withHeight (30)); bpmArea = {}; }
-    else bpmArea = h.removeFromLeft (170).withHeight (32);
+    else bpmArea = h.removeFromLeft (150).withHeight (32);
     soundBox.setBounds (h.removeFromRight (130).withHeight (32));
+    h.removeFromRight (14);
+    linkBtn.setBounds (h.removeFromRight (190).withHeight (32));
 
     r.removeFromTop (8);
     // moods: 2 rows of 7

@@ -4,7 +4,7 @@
 
 const juce::StringArray GhostTuneProcessor::keyNames { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
 const juce::StringArray GhostTuneProcessor::scaleNames { "Chromatic", "Major", "Minor", "Harmonic Minor", "Major Pentatonic",
-                                                         "Minor Pentatonic", "Blues", "Dorian", "Phrygian", "Mixolydian" };
+                                                         "Minor Pentatonic", "Blues", "Dorian", "Phrygian", "Mixolydian", "Lydian" };
 const juce::StringArray GhostTuneProcessor::voiceNames { "Soprano / High", "Alto / Tenor", "Low Male", "Instrument" };
 const juce::StringArray GhostTuneProcessor::delayNames { "1/32", "1/16", "1/8T", "1/8", "1/8D", "1/4T", "1/4", "1/4D", "1/2", "1 bar" };
 
@@ -21,6 +21,7 @@ const std::vector<std::vector<int>> scaleIntervals {
     { 0, 2, 3, 5, 7, 9, 10 },
     { 0, 1, 3, 5, 7, 8, 10 },
     { 0, 2, 4, 5, 7, 9, 10 },
+    { 0, 2, 4, 6, 7, 9, 11 },
 };
 const float voiceMin[] = { 150.0f, 85.0f, 60.0f, 60.0f };
 const float voiceMax[] = { 1100.0f, 700.0f, 420.0f, 1200.0f };
@@ -34,6 +35,25 @@ GhostTuneProcessor::GhostTuneProcessor()
       apvts (*this, nullptr, "GhostTune", createLayout())
 {
     heldMidi.fill (0);
+    startTimerHz (2);
+}
+
+void GhostTuneProcessor::timerCallback()
+{
+    // GhostLink: copy key + scale from GhostChords when "Follow GhostChords" is on
+    const bool on = apvts.getRawParameterValue ("link")->load() > 0.5f;
+    if (! on) { linkStamp = 0; return; }
+    ghostlink::State st;
+    if (! ghostlink::readIfNew (st, linkStamp)) return;
+    static const int map[] = { 1, 2, 7, 8, 10, 9, 3 }; // GhostChords scale -> GhostTune scale
+    auto set = [this] (const char* id, int index)
+    {
+        if (auto* prm = dynamic_cast<juce::AudioParameterChoice*> (apvts.getParameter (id)))
+            if (prm->getIndex() != index) prm->setValueNotifyingHost (prm->convertTo0to1 ((float) index));
+    };
+    set ("key", st.key);
+    set ("scale", map[juce::jlimit (0, 6, st.scale)]);
+    linkedText = keyNames[st.key] + " " + ghostlink::scaleNames()[st.scale];
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout GhostTuneProcessor::createLayout()
@@ -66,6 +86,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout GhostTuneProcessor::createLa
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "vibrate", 1 }, "Vibrato Rate", NormalisableRange<float> (1, 10, 0.01f), 5.5f,
         AudioParameterFloatAttributes().withLabel ("Hz").withStringFromValueFunction ([] (float v, int) { return String (v, 1) + " Hz"; })));
     p.push_back (std::make_unique<AudioParameterBool> (ParameterID { "midi", 1 }, "MIDI Control", false));
+    p.push_back (std::make_unique<AudioParameterBool> (ParameterID { "link", 1 }, "Follow GhostChords", false));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "mix", 1 }, "Mix", NormalisableRange<float> (0, 100, 0.1f), 100.0f, pct));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "output", 1 }, "Output", NormalisableRange<float> (-24, 12, 0.1f), 0.0f,
         AudioParameterFloatAttributes().withLabel ("dB").withStringFromValueFunction ([] (float v, int) { return String (v, 1) + " dB"; })));
@@ -331,7 +352,7 @@ void GhostTuneProcessor::setCurrentProgram (int index)
     const auto& list = ghostpresets::all();
     if (! juce::isPositiveAndBelow (index, (int) list.size())) return;
     currentProgram = index;
-    static const juce::StringArray keep { "key", "scale", "voice", "midi" };
+    static const juce::StringArray keep { "key", "scale", "voice", "midi", "link" };
     for (auto* prm : getParameters())
         if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (prm))
             if (! keep.contains (r->getParameterID()))

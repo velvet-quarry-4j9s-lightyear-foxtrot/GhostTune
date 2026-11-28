@@ -129,6 +129,8 @@ private:
     ghostui::PresetsPage* presetsPage = nullptr;
     std::vector<ghostui::ModulePage*> modulePages;
     juce::TextButton prevBtn { "<" }, nextBtn { ">" }, presetName;
+    juce::ToggleButton linkBtn { "Follow GhostChords" };
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> linkAtt;
     juce::String noteText, centsText;
     float centsDev = 0.0f;
     int lastProgram = -1;

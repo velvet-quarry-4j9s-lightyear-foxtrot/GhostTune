@@ -25,7 +25,27 @@ void GhostChordsProcessor::update (const std::function<void (Model&)>& fn, bool 
     muteC = m.muteChords; muteB = m.muteBass; muteM = m.muteMelody;
     standaloneBpm = m.standaloneBpm;
     if (regen) regenerate();
+    publishLink();
     sendChangeMessage();
+}
+
+void GhostChordsProcessor::publishLink()
+{
+    if (! m.sendLink) { lastLinkSig = {}; return; }
+    ghostlink::State st;
+    st.key = m.opt.keyRoot;
+    st.scale = m.opt.scale;
+    st.bpm = bpmNow.load();
+    juce::String sig = juce::String (st.key) + "/" + juce::String (st.scale);
+    for (auto& s : m.slots)
+    {
+        st.chordRoots.push_back ((m.opt.keyRoot + s.c.root) % 12);
+        st.chordBeats.push_back (s.beats);
+        st.chordNames.push_back (gc::chordName (s.c, m.opt.keyRoot, m.opt.scale));
+        sig << "/" << st.chordNames.back() << ":" << s.beats;
+    }
+    if (sig == lastLinkSig) return;
+    if (ghostlink::publish (st)) lastLinkSig = sig;
 }
 
 void GhostChordsProcessor::setMood (int mood, bool applyDefaults)
@@ -333,7 +353,7 @@ void GhostChordsProcessor::getStateInformation (juce::MemoryBlock& dest)
     x.setAttribute ("bassOn", o.bassOn); x.setAttribute ("bassStyle", o.bassStyle); x.setAttribute ("bassOct", o.bassOctave);
     x.setAttribute ("sound", m.sound); x.setAttribute ("follow", m.followHost);
     x.setAttribute ("muteC", m.muteChords); x.setAttribute ("muteB", m.muteBass); x.setAttribute ("muteM", m.muteMelody);
-    x.setAttribute ("bpm", m.standaloneBpm); x.setAttribute ("sel", m.selected);
+    x.setAttribute ("bpm", m.standaloneBpm); x.setAttribute ("sel", m.selected); x.setAttribute ("link", m.sendLink);
     for (auto& s : m.slots)
     {
         auto* e = x.createNewChildElement ("Slot");
@@ -374,6 +394,7 @@ void GhostChordsProcessor::setStateInformation (const void* data, int size)
         md.muteBass = x->getBoolAttribute ("muteB", false);
         md.muteMelody = x->getBoolAttribute ("muteM", false);
         md.standaloneBpm = juce::jlimit (40.0, 240.0, x->getDoubleAttribute ("bpm", 140));
+        md.sendLink = x->getBoolAttribute ("link", true);
         md.slots.clear();
         for (auto* e : x->getChildWithTagNameIterator ("Slot"))
         {

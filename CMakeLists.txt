@@ -69,3 +69,6 @@ add_subdirectory(GhostMix)
 
 # GhostChords chord generator
 add_subdirectory(GhostChords)
+
+# GhostDrums drum pattern generator
+add_subdirectory(GhostDrums)

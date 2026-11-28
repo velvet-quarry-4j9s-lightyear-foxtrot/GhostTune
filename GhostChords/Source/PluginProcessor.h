@@ -3,6 +3,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "Generate.h"
 #include "Synth.h"
+#include "../../Shared/GhostLink.h"
 
 /** GhostChords: mood-based chord palette + next-chord builder + bass/top-line generator.
     Progressions play through a built-in preview synth (and out as MIDI) and are dragged into FL as .mid files. */
@@ -24,6 +25,7 @@ public:
         bool followHost = true;
         bool muteChords = false, muteBass = false, muteMelody = false;
         double standaloneBpm = 140;
+        bool sendLink = true;       // share key + chords with GhostTune / GhostDrums
     };
     const Model& model() const { return m; }
     void update (const std::function<void (Model&)>& fn, bool regenerate = true);
@@ -70,6 +72,8 @@ public:
 
 private:
     void regenerate();
+    void publishLink();
+    juce::String lastLinkSig;
     void renderTimeline (juce::MidiBuffer& out, double startBeat, double beats, int numSamples, double total);
 
     Model m;
