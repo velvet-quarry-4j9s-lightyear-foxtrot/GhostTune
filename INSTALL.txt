@@ -1,14 +1,15 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has five plugins:
+This download has six plugins:
   GhostTune    - autotune + vocal FX
   GhostMix     - channel strip: put it on every mixer track and pick what's on it
   GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
   GhostDrums   - drum pattern generator: 13 styles, hat rolls, 808 slides, drag each lane into FL
   GhostSynth   - wavetable synth: 61 presets (808s, rage leads, plucks, pads, keys, bells...), macros, mod matrix, FX
+  GhostChop    - sample chopper: matches your BPM + key, chops on grid / transients, turntable moves, FX, drag into FL
 
 WINDOWS
-1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth) into:
+1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop) into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
 3. Click the stars next to the Ghost plugins to add them to your favorites.
@@ -81,3 +82,19 @@ GHOSTSYNTH QUICK START  (an instrument: Channel Rack > + > GhostSynth)
    MOD MATRIX: 8 slots, any source to any destination. FX: Hyper (OTT-style), distortion, chorus, delay, reverb, EQ.
 4. SAVE stores your own sounds (Documents / ptwn.ghst / GhostSynth Presets) and they show up under USER.
 5. 808 slides: use an 808 preset (they're mono with glide) and overlap the notes in the piano roll.
+
+GHOSTCHOP QUICK START  (an instrument: Channel Rack > + > GhostChop)
+1. Drag a sample onto GhostChop (or LOAD SAMPLE). It finds the sample's BPM and key. Wrong BPM? Click it to type it, or /2 x2.
+2. MATCH PROJECT BPM is on by default, so the sample plays at your FL tempo.
+   MODE: Stretch - Beats (drums / loops), Stretch - Tonal (melodic samples), Repitch (vinyl: pitch moves with the speed).
+   SPEED: half-time / double-time.
+3. MATCH KEY: moves the sample into the TARGET KEY (pick one, or "Follow GhostChords"). PITCH / FINE for manual moves.
+4. CHOP BY: Grid (the GRID knob runs 1/64 up to 4 bars), Transients (SENSITIVITY), Equal slices, or Manual.
+   On the waveform: click = play that chop, drag a marker = move it, double-click = add one, right-click a marker = delete it.
+5. PADS play the chops (pad 1 = C5 in the piano roll, then up chromatically; banks A-D = 64 chops).
+   CHOP SETTINGS for the selected chop: pitch, reverse, fades, loop, turntable stop, spin-up, tone, gain, pan, mute.
+6. TURNTABLE: drag the record to scratch. Hold TAPE STOP to brake, SPIN BACK for a backspin, hold STUTTER to repeat.
+   These are automatable in FL, so you can draw them in anywhere in your song.
+7. FX RACK: filter, lo-fi, vinyl + tape, synced delay, reverb, width / EQ / output.
+8. FLIP + EXPORT: pick a flip style, hit NEW PATTERN until it slaps, then drag FLIP (MIDI) onto GhostChop's piano roll,
+   or FLIP (AUDIO) / WHOLE SAMPLE straight onto the Playlist. Drag any PAD out to get that single chop as audio.

@@ -75,3 +75,6 @@ add_subdirectory(GhostDrums)
 
 # GhostSynth wavetable synth
 add_subdirectory(GhostSynth)
+
+# GhostChop sample chopper
+add_subdirectory(GhostChop)
