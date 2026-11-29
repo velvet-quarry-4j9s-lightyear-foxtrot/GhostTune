@@ -78,3 +78,6 @@ add_subdirectory(GhostSynth)
 
 # GhostChop sample chopper
 add_subdirectory(GhostChop)
+
+# GhostDub voice-to-MIDI
+add_subdirectory(GhostDub)

@@ -18,8 +18,8 @@ jobs:
           pip install pedalboard scipy numpy pyloudnorm soundfile
       - name: Build VST3s + test harnesses
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON -DGC_TESTS=ON -DGD_TESTS=ON -DGS_TESTS=ON -DGCH_TESTS=ON
-          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest GhostChords_VST3 GhostChordsTest GhostDrumsTest GhostSynthTest GhostChopTest --parallel 4
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON -DGC_TESTS=ON -DGD_TESTS=ON -DGS_TESTS=ON -DGCH_TESTS=ON -DGDB_TESTS=ON
+          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest GhostChords_VST3 GhostChordsTest GhostDrumsTest GhostSynthTest GhostChopTest GhostDubTest --parallel 4
       - name: GhostTune pitch-correction tests
         run: python tests/test_plugin.py build/GhostTune_artefacts/Release/VST3/GhostTune.vst3
       - name: GhostMix preset / limiter / latency tests
@@ -36,6 +36,8 @@ jobs:
         run: xvfb-run -a build/GhostSynth/GhostSynthTest_artefacts/Release/GhostSynthTest
       - name: GhostChop stretch / key / slicing / export tests
         run: xvfb-run -a build/GhostChop/GhostChopTest_artefacts/Release/GhostChopTest
+      - name: GhostDub pitch accuracy / notes / chords / beatbox / take tests
+        run: xvfb-run -a build/GhostDub/GhostDubTest_artefacts/Release/GhostDubTest
 
   build:
     name: Build (${{ matrix.name }})
@@ -78,7 +80,7 @@ jobs:
           cp -R "$C/VST3/GhostChords.vst3" dist/
           cp -R "$C/AU/GhostChords.component" dist/
           cp -R "$C/Standalone/GhostChords.app" dist/
-          for P in GhostDrums GhostSynth GhostChop; do
+          for P in GhostDrums GhostSynth GhostChop GhostDub; do
             D=build/$P/${P}_artefacts/Release
             cp -R "$D/VST3/$P.vst3" dist/
             cp -R "$D/AU/$P.component" dist/
@@ -101,7 +103,7 @@ jobs:
           C=build/GhostChords/GhostChords_artefacts/Release
           cp -r "$C/VST3/GhostChords.vst3" dist/
           cp "$C/Standalone/GhostChords.exe" dist/
-          for P in GhostDrums GhostSynth GhostChop; do
+          for P in GhostDrums GhostSynth GhostChop GhostDub; do
             D=build/$P/${P}_artefacts/Release
             cp -r "$D/VST3/$P.vst3" dist/
             cp "$D/Standalone/$P.exe" dist/

@@ -1,15 +1,16 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has six plugins:
+This download has seven plugins:
   GhostTune    - autotune + vocal FX
   GhostMix     - channel strip: put it on every mixer track and pick what's on it
   GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
   GhostDrums   - drum pattern generator: 13 styles, hat rolls, 808 slides, drag each lane into FL
   GhostSynth   - wavetable synth: 61 presets (808s, rage leads, plucks, pads, keys, bells...), macros, mod matrix, FX
   GhostChop    - sample chopper: matches your BPM + key, chops on grid / transients, turntable moves, FX, drag into FL
+  GhostDub     - voice to MIDI: sing / hum notes, sing chords, or beatbox drums into your mic (Dubler-style)
 
 WINDOWS
-1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop) into:
+1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop, GhostDub) into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
 3. Click the stars next to the Ghost plugins to add them to your favorites.
@@ -98,3 +99,27 @@ GHOSTCHOP QUICK START  (an instrument: Channel Rack > + > GhostChop)
 7. FX RACK: filter, lo-fi, vinyl + tape, synced delay, reverb, width / EQ / output.
 8. FLIP + EXPORT: pick a flip style, hit NEW PATTERN until it slaps, then drag FLIP (MIDI) onto GhostChop's piano roll,
    or FLIP (AUDIO) / WHOLE SAMPLE straight onto the Playlist. Drag any PAD out to get that single chop as audio.
+
+GHOSTDUB QUICK START  (an effect: goes on the mixer track your mic comes into)
+1. Pick a free mixer track, set its INPUT (top right of the mixer) to your mic, and load GhostDub in a slot.
+   Use your ASIO driver (FL Studio ASIO or your interface's) with a small buffer (128-256) so it feels instant.
+   Headphones on: you'll hear GhostDub's sound, not the mic feeding back.
+2. Stay quiet and click AUTO-SET THRESHOLD (or drag the yellow line on the MIC meter just above your room noise).
+3. KEY: set the key + scale of your beat (or turn on Follow GhostChords). SNAP TO KEY keeps every note in key,
+   so a slightly flat or sharp note still lands right. KEY FINDER guesses the key from what you've been singing -> USE IT.
+4. NOTES: sing or hum. Pick your VOICE RANGE (low / mid / high / whistle) for the best tracking.
+   STABILITY = how far you have to move before it changes note (more = ignores vibrato and wobble).
+   SPEED / ACCURACY = how long a new note has to hold before it plays (lower = faster, higher = cleaner).
+   OCTAVE / TRANSPOSE shift the output (hum low, play high). PITCH BEND sends your slides; LEGATO overlaps notes for glides.
+5. CHORDS: each note you sing plays a chord from the key (triads, 7ths, 9ths, power, sus, or "Custom per degree"
+   where you pick the chord for every scale degree). VOICING, BASS NOTE, STRUM and SUNG NOTE ON TOP shape it.
+6. BEATBOX: click TRAIN on KICK, make your kick sound 8 times; do the same for SNARE, HI-HAT etc.
+   SENDS sets the note each pad plays (C3 / C5 etc.). Training saves with your project.
+7. HEAR IT: the built-in Keys / Pad / Pluck / Bass / Lead sound (drum kit in Beatbox mode) so you can jam right away.
+   Set it to "Off (MIDI only)" when you're driving your own synth.
+8. RECORD A TAKE: hit REC (press play in FL first to record in time with your beat), perform, hit REC again,
+   then drag TAKE (MIDI) onto any instrument's piano roll. QUANTIZE snaps it on export. Timing is latency-compensated.
+9. PLAY ANY FL INSTRUMENT LIVE: on GhostDub's wrapper click the gear (Settings) and set MIDI "Output port" to e.g. 1,
+   then on your instrument (Serum, GhostSynth, FPC...) set MIDI "Input port" to the same number. Turn HEAR IT off.
+   EXPRESSION + MIDI can also send your volume and vowel ("ooh" -> "eee") as CC messages to automate filters.
+
