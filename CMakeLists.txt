@@ -81,3 +81,6 @@ add_subdirectory(GhostChop)
 
 # GhostDub voice-to-MIDI
 add_subdirectory(GhostDub)
+
+# GhostSplit stem / drum splitter
+add_subdirectory(GhostSplit)

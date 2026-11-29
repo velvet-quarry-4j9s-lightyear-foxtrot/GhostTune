@@ -198,6 +198,7 @@ class DragOut : public juce::Component
 public:
     DragOut (juce::String text, juce::Colour c) : label (std::move (text)), colour (c) {}
     std::function<juce::File()> makeFile;
+    std::function<juce::StringArray()> makeFiles;   // optional: drag several files at once
     std::function<bool()> isEnabled = [] { return true; };
     std::function<void (const juce::String&)> onHint;
     juce::String label, sub;
@@ -232,9 +233,17 @@ public:
     void mouseDown (const juce::MouseEvent&) override { dragging = false; }
     void mouseDrag (const juce::MouseEvent& e) override
     {
-        if (dragging || e.getDistanceFromDragStart() < 5 || ! makeFile) return;
+        if (dragging || e.getDistanceFromDragStart() < 5 || ! (makeFile || makeFiles)) return;
         if (! isEnabled()) return;
         dragging = true;
+        if (makeFiles)
+        {
+            const auto files = makeFiles();
+            if (files.isEmpty()) return;
+            if (onHint) onHint ("Drop them on FL's Playlist: " + juce::String (files.size()) + " files, one per track.");
+            juce::DragAndDropContainer::performExternalDragDropOfFiles (files, false, this);
+            return;
+        }
         const auto f = makeFile();
         if (onHint) onHint ("Drop it on FL's piano roll, Channel Rack or Playlist: " + f.getFileName());
         juce::DragAndDropContainer::performExternalDragDropOfFiles ({ f.getFullPathName() }, false, this);

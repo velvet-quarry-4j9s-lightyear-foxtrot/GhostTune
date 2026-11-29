@@ -1,6 +1,6 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has seven plugins:
+This download has eight plugins:
   GhostTune    - autotune + vocal FX
   GhostMix     - channel strip: put it on every mixer track and pick what's on it
   GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
@@ -8,9 +8,10 @@ This download has seven plugins:
   GhostSynth   - wavetable synth: 61 presets (808s, rage leads, plucks, pads, keys, bells...), macros, mod matrix, FX
   GhostChop    - sample chopper: matches your BPM + key, chops on grid / transients, turntable moves, FX, drag into FL
   GhostDub     - voice to MIDI: sing / hum notes, sing chords, or beatbox drums into your mic (Dubler-style)
+  GhostSplit   - stem splitter: songs -> vocals / drums / bass / guitar / piano / other, drums -> kick / snare / hats / perc
 
 WINDOWS
-1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop, GhostDub) into:
+1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop, GhostDub, GhostSplit) into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
 3. Click the stars next to the Ghost plugins to add them to your favorites.
@@ -122,4 +123,34 @@ GHOSTDUB QUICK START  (an effect: goes on the mixer track your mic comes into)
 9. PLAY ANY FL INSTRUMENT LIVE: on GhostDub's wrapper click the gear (Settings) and set MIDI "Output port" to e.g. 1,
    then on your instrument (Serum, GhostSynth, FPC...) set MIDI "Input port" to the same number. Turn HEAR IT off.
    EXPRESSION + MIDI can also send your volume and vowel ("ooh" -> "eee") as CC messages to automate filters.
+
+GHOSTSPLIT QUICK START  (an instrument: load it in the Channel Rack)
+1. Drag a song or a drum loop onto GhostSplit (or click LOAD). WAV, MP3, FLAC, AIFF and OGG all work.
+   Short files (under 30 s) switch to DRUM LOOP mode by themselves, long ones stay in SONG mode.
+2. First time only, click DOWNLOAD (top right). It fetches the AI engine and models once, into
+   your user folder (Mac: ~/Library/ptwn.ghst/GhostSplit/Models, Windows: %APPDATA%\ptwn.ghst\GhostSplit\Models).
+   FAST needs about 120 MB. BEST needs about 640 MB more, and is only downloaded if you pick BEST.
+   The DRUM LOOP splitter works without any download.
+3. SONG mode:
+   FAST  = one AI model, all 6 stems in one pass (roughly real time or faster on a modern computer).
+   BEST  = four specialist AI models (vocals, drums, bass, other), cleanest stems, about 4x slower.
+   4 / 6 STEMS: Vocals, Drums, Bass, Other (+ Guitar and Piano with 6).
+   "Split drums into kick / snare / hats / perc" splits the drum stem further.
+   "Stems add up to the original" (on): play all stems together and it's exactly the original song.
+   BLEED CLEANUP: more = less of the other instruments leaking into each stem (too much sounds watery).
+4. DRUM LOOP mode: splits a loop or break into Kick, Snare / Clap, Hi-Hats / Cymbals and Toms / Perc.
+   "Remove non-drum sounds first" uses the FAST AI model to take out bass / melody before splitting.
+   DRUM SEPARATION: higher = cleaner parts, lower = smoother (more natural, a little more bleed).
+5. Hit SPLIT. The bar shows the progress and time left; CANCEL stops it. It uses most of your CPU while it
+   works, so pause FL's playback until it's done.
+6. Every stem is saved as a WAV in Music / GhostSplit / <song name>. Drag a stem into FL's Playlist, or use
+   DRAG ALL to drop every stem at once (one per track). EXPORT copies them anywhere, SHOW FOLDER opens them.
+7. Listen inside the plugin: PLAY, mute (M) / solo (S), volume and pan per stem. "Play with FL" plays it in
+   time with FL's transport; set STARTS AT BAR to the bar where the song starts in your Playlist.
+8. Separate mixer tracks: in GhostSplit's wrapper settings (gear icon) > Processing, turn on the extra outputs.
+   Each stem then has its own output you can send to its own mixer track.
+If DOWNLOAD fails (no internet, or a firewall), download the files on another computer and use IMPORT:
+   htdemucs_6s_fp16weights.onnx from huggingface.co/StemSplitio/htdemucs-6s-onnx (FAST), the four
+   htdemucs_ft_*_fp16weights.onnx files from huggingface.co/StemSplitio (BEST), and the ONNX Runtime 1.32.0
+   archive for your computer from github.com/microsoft/onnxruntime/releases. Put them in one folder and pick it.
 

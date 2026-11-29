@@ -18,8 +18,8 @@ jobs:
           pip install pedalboard scipy numpy pyloudnorm soundfile
       - name: Build VST3s + test harnesses
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON -DGC_TESTS=ON -DGD_TESTS=ON -DGS_TESTS=ON -DGCH_TESTS=ON -DGDB_TESTS=ON
-          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest GhostChords_VST3 GhostChordsTest GhostDrumsTest GhostSynthTest GhostChopTest GhostDubTest --parallel 4
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGM_TESTS=ON -DGC_TESTS=ON -DGD_TESTS=ON -DGS_TESTS=ON -DGCH_TESTS=ON -DGDB_TESTS=ON -DGSP_TESTS=ON
+          cmake --build build --config Release --target GhostTune_VST3 GhostMix_VST3 GhostMixTest GhostChords_VST3 GhostChordsTest GhostDrumsTest GhostSynthTest GhostChopTest GhostDubTest GhostSplitTest --parallel 4
       - name: GhostTune pitch-correction tests
         run: python tests/test_plugin.py build/GhostTune_artefacts/Release/VST3/GhostTune.vst3
       - name: GhostMix preset / limiter / latency tests
@@ -38,6 +38,36 @@ jobs:
         run: xvfb-run -a build/GhostChop/GhostChopTest_artefacts/Release/GhostChopTest
       - name: GhostDub pitch accuracy / notes / chords / beatbox / take tests
         run: xvfb-run -a build/GhostDub/GhostDubTest_artefacts/Release/GhostDubTest
+      - name: GhostSplit download links (engine archives + models) still exist
+        run: |
+          V=1.32.0
+          for a in osx-universal2-$V.tgz win-x64-$V.zip linux-x64-$V.tgz; do
+            curl -sfIL -o /dev/null "https://github.com/microsoft/onnxruntime/releases/download/v$V/onnxruntime-$a" && echo "ok $a" || { echo "MISSING $a"; exit 1; }
+          done
+          for m in 6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx ft-drums-onnx/resolve/main/htdemucs_ft_drums_fp16weights.onnx \
+                   ft-bass-onnx/resolve/main/htdemucs_ft_bass_fp16weights.onnx ft-other-onnx/resolve/main/htdemucs_ft_other_fp16weights.onnx \
+                   ft-vocals-onnx/resolve/main/htdemucs_ft_vocals_fp16weights.onnx; do
+            curl -sfIL -o /dev/null "https://huggingface.co/StemSplitio/htdemucs-$m" && echo "ok $m" || { echo "MISSING $m"; exit 1; }
+          done
+      - name: GhostSplit model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/gsp
+          key: ghostsplit-ort1.32.0-6s-v1
+      - name: GhostSplit drum split / ONNX engine / real AI separation / plugin tests
+        run: |
+          mkdir -p ~/gsp/models
+          if [ ! -f ~/gsp/libonnxruntime.so ]; then
+            curl -sSL -o /tmp/ort.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz
+            tar xzf /tmp/ort.tgz -C /tmp && cp /tmp/onnxruntime-linux-x64-1.32.0/lib/libonnxruntime.so.1.32.0 ~/gsp/libonnxruntime.so
+          fi
+          [ -f ~/gsp/models/htdemucs_6s_fp16weights.onnx ] || curl -sSL -o ~/gsp/models/htdemucs_6s_fp16weights.onnx \
+              https://huggingface.co/StemSplitio/htdemucs-6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx
+          ls -la ~/gsp ~/gsp/models
+          pip install onnx
+          (cd /tmp && python $GITHUB_WORKSPACE/GhostSplit/tests/mkdummy.py)
+          GHOSTSPLIT_ORT=$HOME/gsp/libonnxruntime.so GHOSTSPLIT_DUMMY=/tmp/dummy6.onnx GHOSTSPLIT_MODELS=$HOME/gsp/models \
+            xvfb-run -a build/GhostSplit/GhostSplitTest_artefacts/Release/GhostSplitTest
 
   build:
     name: Build (${{ matrix.name }})
@@ -80,7 +110,7 @@ jobs:
           cp -R "$C/VST3/GhostChords.vst3" dist/
           cp -R "$C/AU/GhostChords.component" dist/
           cp -R "$C/Standalone/GhostChords.app" dist/
-          for P in GhostDrums GhostSynth GhostChop GhostDub; do
+          for P in GhostDrums GhostSynth GhostChop GhostDub GhostSplit; do
             D=build/$P/${P}_artefacts/Release
             cp -R "$D/VST3/$P.vst3" dist/
             cp -R "$D/AU/$P.component" dist/
@@ -103,7 +133,7 @@ jobs:
           C=build/GhostChords/GhostChords_artefacts/Release
           cp -r "$C/VST3/GhostChords.vst3" dist/
           cp "$C/Standalone/GhostChords.exe" dist/
-          for P in GhostDrums GhostSynth GhostChop GhostDub; do
+          for P in GhostDrums GhostSynth GhostChop GhostDub GhostSplit; do
             D=build/$P/${P}_artefacts/Release
             cp -r "$D/VST3/$P.vst3" dist/
             cp "$D/Standalone/$P.exe" dist/
