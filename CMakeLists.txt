@@ -72,3 +72,6 @@ add_subdirectory(GhostChords)
 
 # GhostDrums drum pattern generator
 add_subdirectory(GhostDrums)
+
+# GhostSynth wavetable synth
+add_subdirectory(GhostSynth)

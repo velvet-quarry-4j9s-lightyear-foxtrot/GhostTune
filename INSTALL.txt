@@ -1,15 +1,17 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has three plugins:
+This download has five plugins:
   GhostTune    - autotune + vocal FX
   GhostMix     - channel strip: put it on every mixer track and pick what's on it
   GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
+  GhostDrums   - drum pattern generator: 13 styles, hat rolls, 808 slides, drag each lane into FL
+  GhostSynth   - wavetable synth: 61 presets (808s, rage leads, plucks, pads, keys, bells...), macros, mod matrix, FX
 
 WINDOWS
-1. Copy "GhostTune.vst3", "GhostMix.vst3" and "GhostChords.vst3" into:
+1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth) into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
-3. Click the stars next to GhostTune, GhostMix and GhostChords to add them to your favorites.
+3. Click the stars next to the Ghost plugins to add them to your favorites.
 (The .exe files are standalone versions you can run without FL.)
 
 MAC
@@ -55,3 +57,27 @@ GhostChords is an instrument, so load it in the Channel Rack (click + > GhostCho
    If your FL version doesn't take the drop on the piano roll, drop it on the Playlist or the Channel Rack instead.
    SAVE .MID FILES writes them all to a folder if you'd rather import by hand.
 Tip: put each part on its own instrument. Drag CHORDS onto a keys/pad channel, BASS onto your 808, TOP LINE onto a lead.
+
+GHOST LINK (GhostChords tells the other plugins what you're playing)
+- GhostChords: keep "Send to Ghost plugins" ticked (top of the window).
+- GhostTune: tick "Follow GhostChords" in the header. Key + scale now change whenever you change them in GhostChords.
+- GhostDrums: tick "808 follows GhostChords". The 808 plays the root of each chord, in time with the progression.
+- Nothing to wire up in FL. It works across plugins (it's a tiny shared file in your user folder).
+
+GHOSTDRUMS QUICK START  (an instrument: Channel Rack > + > GhostDrums)
+1. Pick a style (TRAP, DRILL, RAGE, PLUGG, JERSEY CLUB, BOOM BAP...) and hit GENERATE until you like it.
+2. Each lane has a dice (re-roll just that lane) and M (mute). Click steps to add/remove, drag across to paint.
+   Right-click a step: velocity, hat rolls (x2 / triplet / x4), and for the 808: pitch (+12, +7...) and glide.
+3. COMPLEXITY, HAT ROLLS, SWING and 808 SLIDES shape the next GENERATE.
+4. DRAG INTO FL: drag a lane's NAME (KICK, SNARE, HI-HAT...) onto that sample's channel. Drum notes land on C5 so
+   your samples play at their own pitch. ALL DRUMS = one file in General MIDI (for FPC / drum kits). 808 = pitched notes.
+   "808 NOTES FOR": FL sampler (an 808 sample tuned to C plays at the right pitch) or Synth 808 (GhostSynth / Serum).
+
+GHOSTSYNTH QUICK START  (an instrument: Channel Rack > + > GhostSynth)
+1. MAIN page: pick a category and a preset. The 4 MACRO knobs are the main controls for each sound.
+2. QUICK EDIT: cutoff, attack, release, glide, unison and the reverb / delay amounts.
+3. OSC + FILTER: two wavetable oscillators (20 tables + IMPORT WAV for your own; Serum-style tables load frame by frame),
+   warp modes, unison up to 8 voices, sub, noise, filter. ENV + LFO: envelopes, LFOs (sync to BPM), mono / glide.
+   MOD MATRIX: 8 slots, any source to any destination. FX: Hyper (OTT-style), distortion, chorus, delay, reverb, EQ.
+4. SAVE stores your own sounds (Documents / ptwn.ghst / GhostSynth Presets) and they show up under USER.
+5. 808 slides: use an 808 preset (they're mono with glide) and overlap the notes in the piano roll.
