@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: GhostSplit download links (engine archives + models) still exist
+        run: |
+          for va in 1.31.1/win-x64-1.31.1.zip 1.31.1/osx-arm64-1.31.1.tgz 1.31.1/linux-x64-1.31.1.tgz 1.22.0/osx-x86_64-1.22.0.tgz; do
+            curl -sfL -r 0-0 --retry 3 -o /dev/null "https://github.com/microsoft/onnxruntime/releases/download/v${va%%/*}/onnxruntime-${va#*/}" && echo "ok $va" || { echo "MISSING $va"; exit 1; }
+          done
+          for m in 6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx ft-drums-onnx/resolve/main/htdemucs_ft_drums_fp16weights.onnx \
+                   ft-bass-onnx/resolve/main/htdemucs_ft_bass_fp16weights.onnx ft-other-onnx/resolve/main/htdemucs_ft_other_fp16weights.onnx \
+                   ft-vocals-onnx/resolve/main/htdemucs_ft_vocals_fp16weights.onnx; do
+            curl -sfL -r 0-0 --retry 3 -o /dev/null "https://huggingface.co/StemSplitio/htdemucs-$m" && echo "ok $m" || { echo "MISSING $m"; exit 1; }
+          done
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -40,16 +50,6 @@ jobs:
         run: xvfb-run -a build/GhostDub/GhostDubTest_artefacts/Release/GhostDubTest
       - name: GhostTheory engine facts / every lesson + question / audio tests
         run: xvfb-run -a build/GhostTheory/GhostTheoryTest_artefacts/Release/GhostTheoryTest
-      - name: GhostSplit download links (engine archives + models) still exist
-        run: |
-          for va in 1.31.1/win-x64-1.31.1.zip 1.31.1/osx-arm64-1.31.1.tgz 1.31.1/linux-x64-1.31.1.tgz 1.22.0/osx-x86_64-1.22.0.tgz; do
-            curl -sfIL -o /dev/null "https://github.com/microsoft/onnxruntime/releases/download/v${va%%/*}/onnxruntime-${va#*/}" && echo "ok $va" || { echo "MISSING $va"; exit 1; }
-          done
-          for m in 6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx ft-drums-onnx/resolve/main/htdemucs_ft_drums_fp16weights.onnx \
-                   ft-bass-onnx/resolve/main/htdemucs_ft_bass_fp16weights.onnx ft-other-onnx/resolve/main/htdemucs_ft_other_fp16weights.onnx \
-                   ft-vocals-onnx/resolve/main/htdemucs_ft_vocals_fp16weights.onnx; do
-            curl -sfIL -o /dev/null "https://huggingface.co/StemSplitio/htdemucs-$m" && echo "ok $m" || { echo "MISSING $m"; exit 1; }
-          done
       - name: GhostSplit model cache
         uses: actions/cache@v4
         with:
