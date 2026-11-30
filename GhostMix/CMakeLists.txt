@@ -22,8 +22,8 @@ juce_add_plugin(GhostMix
     NEEDS_WEB_BROWSER FALSE
     NEEDS_CURL FALSE)
 
-target_sources(GhostMix PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
-target_compile_definitions(GhostMix PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_sources(GhostMix PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/AssistSession.cpp Source/AssistTab.cpp)
+target_compile_definitions(GhostMix PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0 JUCE_USE_MP3AUDIOFORMAT=1 JUCE_USE_WINDOWS_MEDIA_FORMAT=1)
 target_link_libraries(GhostMix
     PRIVATE juce::juce_audio_utils juce::juce_dsp
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
@@ -32,7 +32,7 @@ target_link_libraries(GhostMix
 option(GM_TESTS "Build the GhostMix test harness" OFF)
 if(GM_TESTS)
     juce_add_console_app(GhostMixTest PRODUCT_NAME "GhostMixTest")
-    target_sources(GhostMixTest PRIVATE tests/harness.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+    target_sources(GhostMixTest PRIVATE tests/harness.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/AssistSession.cpp Source/AssistTab.cpp)
     target_compile_definitions(GhostMixTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
     target_link_libraries(GhostMixTest PRIVATE juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
 endif()

@@ -26,6 +26,8 @@ struct StripParams
     bool mbOn = false; float mbLow = -18, mbMid = -16, mbHigh = -20;
     bool clipOn = false; float clipAmt = 1;
     bool limOn = false; float limCeil = -1, limDrive = 0, limRel = 80;
+    // ASSIST fix bands: three bells set by the ASSIST tab (kept apart from the preset EQ so they can be A/B'd and undone)
+    bool assistOn = true; float aF[3] { 60, 300, 3000 }, aG[3] { 0, 0, 0 }, aQ[3] { 1, 1, 1 };
 };
 
 struct Meters
@@ -67,6 +69,7 @@ public:
         if (os) os->reset();
         for (auto& d : osDelay) d.reset();
         hp.reset(); lp.reset(); ls.reset(); b1.reset(); b2.reset(); hs.reset(); sideHp.reset();
+        for (auto& f : aEq) f.reset();
         comp.reset(); gate.reset(); trans.reset(); deess.reset(); duck.reset(); limiter.reset(); reverb.reset(); echo.reset();
         lr1.reset(); lr2.reset(); for (auto& c : mb) c.reset();
         satIn = satOut = 1e-4f; outMeter.reset();
@@ -188,9 +191,13 @@ public:
         mb[0].setTimes (30, 150, sr); mb[1].setTimes (20, 120, sr); mb[2].setTimes (5, 80, sr);
         limiter.setRelease (p.limRel);
         float outPk = 0, lGr = 0;
+        const bool anyAssist = p.assistOn && (p.aG[0] != 0 || p.aG[1] != 0 || p.aG[2] != 0);
         for (int i = 0; i < n; ++i)
         {
             float l = L[i] * outG, r = R[i] * outG;
+            if (anyAssist)
+                for (int k = 0; k < 3; ++k)
+                    if (p.aG[k] != 0) { l = aEq[k].process (l, 0); r = aEq[k].process (r, 1); }
             if (p.mbOn)
             {
                 float l0, l1, r0, r1, lm, lh, rm, rh;
@@ -231,6 +238,7 @@ public:
             if (p.b2G != 0) mag *= b2.magnitude (f, sr);
             if (p.hsG != 0) mag *= hs.magnitude (f, sr);
         }
+        if (p.assistOn) for (int k = 0; k < 3; ++k) if (p.aG[k] != 0) mag *= aEq[k].magnitude (f, sr);
         return (float) (20.0 * std::log10 (std::max (mag, 1e-6)));
     }
     double sampleRate() const { return sr; }
@@ -255,6 +263,7 @@ private:
         b2.set (Biquad::Type::bell, sr, p.b2F, p.b2Q, p.b2G);
         hs.set (Biquad::Type::highShelf, sr, std::min ((double) p.hsF, sr * 0.45), 0.7, p.hsG);
         if (p.monoBass > 0) sideHp.set (Biquad::Type::highpass, sr, p.monoBass, 0.707, 0);
+        for (int k = 0; k < 3; ++k) aEq[k].set (Biquad::Type::bell, sr, std::min ((double) p.aF[k], sr * 0.45), p.aQ[k], p.aG[k]);
         if (p.dsOn && p.dsFreq != lastDs) { deess.setFreq (p.dsFreq); lastDs = p.dsFreq; }
     }
 
@@ -264,7 +273,7 @@ private:
     Delay osDelay[2];
     juce::AudioBuffer<float> dry;
     ButterFilter hp, lp;
-    Biquad ls, b1, b2, hs, sideHp;
+    Biquad ls, b1, b2, hs, sideHp, aEq[3];
     Compressor comp;
     Gate gate; Transient trans; DeEsser deess; Ducker duck;
     float lastDs = -1, satIn = 1e-4f, satOut = 1e-4f;

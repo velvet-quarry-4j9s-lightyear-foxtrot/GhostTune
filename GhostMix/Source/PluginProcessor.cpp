@@ -1,6 +1,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include "Presets.h"
+#include "AssistSession.h"
 #include <map>
 
 using namespace juce;
@@ -13,6 +14,26 @@ GhostMixProcessor::GhostMixProcessor()
       apvts (*this, nullptr, "GhostMix", createLayout())
 {
     loadRole (0, 0, true);
+    linkSlot = gm::Link::get().acquire (this);
+    linkSc.assign ((size_t) gm::LinkSlot::ringSize, 0.0f);
+    assistSession = std::make_unique<gm::AssistSession> (*this);
+    startTimer (1000);
+}
+
+GhostMixProcessor::~GhostMixProcessor()
+{
+    stopTimer();
+    cancelPendingUpdate();
+    assistSession.reset();                 // stops a running analysis before our slot goes away
+    gm::Link::get().release (linkSlot);
+}
+
+gm::AssistSession& GhostMixProcessor::assist() { return *assistSession; }
+
+const StringArray& GhostMixProcessor::assistParamIds()
+{
+    static const StringArray ids { "a_on", "a_allow", "a1_f", "a1_g", "a1_q", "a2_f", "a2_g", "a2_q", "a3_f", "a3_g", "a3_q", "duck_src" };
+    return ids;
 }
 
 AudioProcessorValueTreeState::ParameterLayout GhostMixProcessor::createLayout()
@@ -75,6 +96,20 @@ AudioProcessorValueTreeState::ParameterLayout GhostMixProcessor::createLayout()
     on ("lim_on", "Limiter"); fl ("lim_ceil", "Ceiling", -3, 0, -1, [] (float v) { return String (v, 1) + " dBTP"; });
     fl ("lim_drive", "Limiter Drive", 0, 24, 0, dB); fl ("lim_rel", "Limiter Release", 20, 500, 80, ms, 100);
     fl ("lim_target", "Master Target", -16, -6, -11, [] (float v) { return String (v, 1) + " LUFS"; }, 0, 0.5f);
+    // ASSIST (its own tab): fix bands it sets, separate from the preset EQ, and the linked sidechain source
+    on ("a_on", "ASSIST Fixes", true);
+    on ("a_allow", "Let ASSIST Change This Track", true);
+    const float aDefF[] = { 60, 300, 3000 };
+    for (int k = 0; k < 3; ++k)
+    {
+        static const char* ids[3][3] = { { "a1_f", "a1_g", "a1_q" }, { "a2_f", "a2_g", "a2_q" }, { "a3_f", "a3_g", "a3_q" } };
+        static const char* names[3][3] = { { "ASSIST Fix 1 Freq", "ASSIST Fix 1 Gain", "ASSIST Fix 1 Q" }, { "ASSIST Fix 2 Freq", "ASSIST Fix 2 Gain", "ASSIST Fix 2 Q" },
+                                           { "ASSIST Fix 3 Freq", "ASSIST Fix 3 Gain", "ASSIST Fix 3 Q" } };
+        fl (ids[k][0], names[k][0], 20, 20000, aDefF[k], hz, 1000);
+        fl (ids[k][1], names[k][1], -12, 12, 0, dB);
+        fl (ids[k][2], names[k][2], 0.3f, 8, 1, [] (float v) { return String (v, 2); }, 1.5f);
+    }
+    ch ("duck_src", "Duck Source", { "Sidechain input", "Linked: Kick" }, 0);
     return { p.begin(), p.end() };
 }
 
@@ -116,7 +151,7 @@ void GhostMixProcessor::loadRole (int r, int s, bool resetMacrosAndGain)
     role = r; style = jlimit (0, 3, s);
     apvts.state.setProperty ("role", role, nullptr);
     apvts.state.setProperty ("style", style, nullptr);
-    static const StringArray keepAlways { "compare", "lim_target" };
+    static const StringArray keepAlways = [] { StringArray a { "compare", "lim_target" }; a.addArray (assistParamIds()); return a; }();
     static const StringArray keepIfNoReset { "m_punch", "m_body", "m_bright", "m_smooth", "m_grit", "m_space", "m_width", "trim", "out" };
     std::map<String, float> v;
     for (auto* prm : getParameters())
@@ -236,6 +271,10 @@ gm::StripParams GhostMixProcessor::effectiveParams()
     p.mbOn = b ("mb_on"); p.mbLow = g ("mb_low"); p.mbMid = g ("mb_mid"); p.mbHigh = g ("mb_high");
     p.clipOn = b ("clip_on"); p.clipAmt = g ("clip_amt");
     p.limOn = b ("lim_on"); p.limCeil = g ("lim_ceil"); p.limDrive = g ("lim_drive"); p.limRel = g ("lim_rel");
+    p.assistOn = b ("a_on");
+    p.aF[0] = g ("a1_f"); p.aG[0] = g ("a1_g"); p.aQ[0] = g ("a1_q");
+    p.aF[1] = g ("a2_f"); p.aG[1] = g ("a2_g"); p.aQ[1] = g ("a2_q");
+    p.aF[2] = g ("a3_f"); p.aG[2] = g ("a3_g"); p.aQ[2] = g ("a3_q");
 
     // ---------------------------------------------------------------- macros
     const float punch = g ("m_punch") / 100, body = g ("m_body") / 100, bright = g ("m_bright") / 100, smooth = g ("m_smooth") / 100;
@@ -284,6 +323,8 @@ void GhostMixProcessor::prepareToPlay (double sr, int block)
     strip.prepare (sr, maxB);
     work.setSize (2, maxB);
     dryL.assign ((size_t) maxB, 0.0f); dryR.assign ((size_t) maxB, 0.0f);
+    if ((int) linkSc.size() < maxB) linkSc.assign ((size_t) maxB, 0.0f);
+    monitor.mode = -1;
     inLoud.prepare (sr); outLoud.prepare (sr); dryLoud.prepare (sr);
     for (auto& d : dryDelay) d.prepare (strip.latency() + 8);
     setLatencySamples (strip.latency());
@@ -313,6 +354,18 @@ void GhostMixProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer&)
             sc = scPtr;
         }
     }
+    realSidechain.store (sc != nullptr);
+    // linked duck: key from the Kick's GhostMix, no routing needed
+    if (apvts.getRawParameterValue ("duck_on")->load() > 0.5f && apvts.getRawParameterValue ("duck_src")->load() > 0.5f && n <= (int) linkSc.size())
+    {
+        const int src = duckSourceSlot.load();
+        if (auto* s = gm::Link::get().slot (src); s != nullptr && s != linkSlot && s->used.load())
+        {
+            s->readLatest (linkSc.data(), n);
+            scPtr[0] = scPtr[1] = linkSc.data();
+            sc = scPtr;
+        }
+    }
 
     // raw input loudness (for Auto Level) and delayed dry copy (for level-matched compare)
     float* L = work.getWritePointer (0); float* R = work.getWritePointer (1);
@@ -329,7 +382,13 @@ void GhostMixProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer&)
     }
 
     double bpm = 120.0;
-    if (auto* ph = getPlayHead()) if (auto pos = ph->getPosition()) if (auto bp = pos->getBpm()) bpm = *bp;
+    bool playing = true; juce::int64 hostTime = -1;
+    if (auto* ph = getPlayHead()) if (auto pos = ph->getPosition())
+    {
+        if (auto bp = pos->getBpm()) bpm = *bp;
+        playing = pos->getIsPlaying();
+        if (auto ts = pos->getTimeInSamples()) hostTime = *ts;
+    }
 
     const auto params = effectiveParams();
     strip.process (work, n, sc, params, bpm, meters);
@@ -345,6 +404,34 @@ void GhostMixProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer&)
     {
         matchGain += (target - matchGain) * 0.0002f;
         if (cmp) { L[i] = dl[(size_t) i] * matchGain; R[i] = dr[(size_t) i] * matchGain; }
+    }
+
+    // ASSIST: publish for linked ducking, capture for analysis, energy scan (all on the processed signal)
+    if (linkSlot != nullptr)
+    {
+        linkSlot->publish (L, R, n);
+        linkSlot->capture (L, R, n, playing, hostTime);
+    }
+    if (scanOn.load() && playing)
+    {
+        scanAccum += n;
+        if (scanAccum >= (int) (currentSr * 0.5))
+        {
+            scanAccum = 0;
+            const int c = scanCount.load();
+            if (c < scanMax) { scanVals[c] = (float) outLoud.shortTerm(); scanCount.store (c + 1); }
+            else scanOn.store (false);
+        }
+    }
+    // translation check (master only, never saved)
+    const int mon = isMasterRole() ? monitorMode.load() : 0;
+    if (mon != monitor.mode) monitor.set (mon, currentSr);
+    if (mon > 0)
+    {
+        monitor.process (L, R, n);
+        const float left = monitorSecondsLeft.load() - (float) (n / currentSr);
+        monitorSecondsLeft.store (left);
+        if (left <= 0) monitorMode.store (0);
     }
 
     auto out = getBusBuffer (buffer, false, 0);
@@ -424,6 +511,7 @@ void GhostMixProcessor::getStateInformation (MemoryBlock& dest)
     state.setProperty ("role", role, nullptr);
     state.setProperty ("style", style, nullptr);
     state.setProperty ("artist", artist, nullptr);
+    assistSession->saveState (state);
     if (auto xml = state.createXml()) copyXmlToBinary (*xml, dest);
 }
 
@@ -436,8 +524,87 @@ void GhostMixProcessor::setStateInformation (const void* data, int size)
             role = jlimit (0, getNumPrograms() - 1, (int) tree.getProperty ("role", 0));
             style = jlimit (0, 3, (int) tree.getProperty ("style", 0));
             artist = jlimit (0, (int) gmpresets::artists().size() - 1, (int) tree.getProperty ("artist", 0));
+            assistSession->loadState (tree);   // also removes its child so apvts only sees parameters
             apvts.replaceState (tree);
         }
+}
+
+// ------------------------------------------------------------------ ASSIST helpers
+float GhostMixProcessor::getParamValue (const String& id) const
+{
+    if (auto* v = apvts.getRawParameterValue (id)) return v->load();
+    return 0;
+}
+String GhostMixProcessor::getRoleName() const { return gmpresets::roles()[(size_t) role].name; }
+String GhostMixProcessor::getTrackName() const
+{
+    const SpinLock::ScopedLockType l (trackLock);
+    return trackName.isNotEmpty() ? trackName : getRoleName();
+}
+Colour GhostMixProcessor::getTrackColour() const { const SpinLock::ScopedLockType l (trackLock); return trackColour; }
+void GhostMixProcessor::updateTrackProperties (const TrackProperties& tp)
+{
+    const SpinLock::ScopedLockType l (trackLock);
+    trackName = tp.name.value_or (String()).trim();
+    trackColour = tp.colourARGB.has_value() ? Colour (*tp.colourARGB) : Colour();
+    // FL calls generic mixer tracks "Insert 3" etc.: the instrument name says more
+    if (trackName.startsWithIgnoreCase ("Insert ") || trackName.startsWithIgnoreCase ("Master")) trackName = {};
+}
+
+gm::assist::Track GhostMixProcessor::describeForAssist() const
+{
+    gm::assist::Track t;
+    const auto& r = gmpresets::roles()[(size_t) role];
+    t.slot = getLinkIndex();
+    t.role = r.name; t.category = r.category;
+    t.name = getTrackName();
+    t.master = isMasterRole();
+    t.allow = getParamValue ("a_allow") > 0.5f;
+    t.sidechainActive = realSidechain.load();
+    t.roleTarget = getRoleTarget();
+    for (auto id : { "out", "duck_on", "duck_src", "duck_amt", "duck_rel", "ds_on", "ds_amt", "lim_target", "mono_bass", "width" })
+        t.params[id] = getParamValue (id);
+    for (auto& id : assistParamIds()) t.params[id] = getParamValue (id);
+    return t;
+}
+
+void GhostMixProcessor::refreshLinks()
+{
+    int found = -1;
+    if (getParamValue ("duck_src") > 0.5f)
+        for (auto* o : gm::Link::get().instances())
+            if (o != this && o->getRoleName() == "Kick") { found = o->getLinkIndex(); break; }
+    duckSourceSlot.store (found);
+}
+
+void GhostMixProcessor::Monitor::set (int m, double sr)
+{
+    mode = m; mono = false; gain = 1;
+    using T = gm::Biquad::Type;
+    for (auto& b : f) { b.set (T::bell, sr, 1000, 1, 0); b.reset(); }
+    switch (m)
+    {
+        case 1: // phone speaker: no bass, honky mids, mono
+            f[0].set (T::highpass, sr, 450, 0.9, 0); f[1].set (T::lowpass, sr, 4000, 0.8, 0); f[2].set (T::bell, sr, 1500, 1.0, 5); mono = true; gain = 0.8f; break;
+        case 2: // earbuds: light sub, forward upper mids
+            f[0].set (T::highpass, sr, 45, 0.7, 0); f[1].set (T::lowShelf, sr, 120, 0.7, -3); f[2].set (T::bell, sr, 3500, 1.0, 3); break;
+        case 3: // car: boomy low end, dull top
+            f[0].set (T::lowShelf, sr, 80, 0.7, 6); f[1].set (T::bell, sr, 150, 0.9, 2); f[2].set (T::highShelf, sr, 7000, 0.7, -4); gain = 0.8f; break;
+        case 4: // club: mono, huge sub, rolled-off top
+            f[0].set (T::lowShelf, sr, 60, 0.7, 7); f[1].set (T::highShelf, sr, 10000, 0.7, -3); mono = true; gain = 0.75f; break;
+        case 5: mono = true; break; // straight mono
+        default: break;
+    }
+}
+void GhostMixProcessor::Monitor::process (float* L, float* R, int n)
+{
+    for (int i = 0; i < n; ++i)
+    {
+        float l = L[i], r = R[i];
+        if (mono) l = r = 0.5f * (l + r);
+        if (mode != 5) for (auto& b : f) { l = b.process (l, 0); r = b.process (r, 1); }
+        L[i] = l * gain; R[i] = r * gain;
+    }
 }
 
 AudioProcessorEditor* GhostMixProcessor::createEditor() { return new GhostMixEditor (*this); }

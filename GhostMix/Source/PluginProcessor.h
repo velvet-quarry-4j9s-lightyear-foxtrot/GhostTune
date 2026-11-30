@@ -1,12 +1,17 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/Strip.h"
+#include "Link.h"
+#include "Assist.h"
+#include <memory>
 
-class GhostMixProcessor : public juce::AudioProcessor, private juce::AsyncUpdater
+namespace gm { class AssistSession; }
+
+class GhostMixProcessor : public juce::AudioProcessor, private juce::AsyncUpdater, private juce::Timer
 {
 public:
     GhostMixProcessor();
-    ~GhostMixProcessor() override { cancelPendingUpdate(); }
+    ~GhostMixProcessor() override;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -53,7 +58,36 @@ public:
     std::atomic<int> learnDoneCount { 0 };      // bumps every time a learn finishes
     std::atomic<bool> learnWasMaster { false };
 
+    // ------------------------------------------------------------------ ASSIST
+    void setParamValue (const char* id, float value) { setParam (id, value); }
+    float getParamValue (const juce::String& id) const;
+    juce::String getRoleName() const;
+    juce::String getTrackName() const;          // FL mixer track name if the host tells us, else the instrument name
+    juce::Colour getTrackColour() const;
+    void updateTrackProperties (const TrackProperties&) override;
+    int getLinkIndex() const { return linkSlot != nullptr ? linkSlot->index : -1; }
+    gm::LinkSlot* getLinkSlot() const { return linkSlot; }
+    gm::assist::Track describeForAssist() const; // message thread: everything but the audio features
+    void refreshLinks();                         // message thread: find the Kick for "Linked: Kick" ducking
+    std::atomic<int> duckSourceSlot { -1 };
+    std::atomic<bool> realSidechain { false };
+    gm::AssistSession& assist();                 // the master's analyser / apply / undo engine
+    static const juce::StringArray& assistParamIds();
+
+    // translation check (master): 0 off, 1 phone, 2 earbuds, 3 car, 4 club, 5 mono. Not saved; switches itself off after 2 minutes.
+    std::atomic<int> monitorMode { 0 };
+    std::atomic<float> monitorSecondsLeft { 0 };
+    void setMonitor (int mode) { monitorMode.store (mode); monitorSecondsLeft.store (mode ? 120.0f : 0.0f); }
+
+    // song energy scan (master): short-term loudness every 0.5 s while the song plays
+    static constexpr int scanMax = 1800;
+    std::atomic<bool> scanOn { false };
+    std::atomic<int> scanCount { 0 };
+    float scanVals[scanMax] {};
+    void startScan() { scanCount.store (0); scanAccum = 0; scanOn.store (true); }
+
 private:
+    void timerCallback() override { refreshLinks(); }
     void handleAsyncUpdate() override;
     void setParam (const char* id, float value);
     void runLearn (int n);
@@ -71,6 +105,18 @@ private:
     double phaseSeconds = 0; int settle = 0;
     std::atomic<float> pendingTrim { 0 }, pendingOut { 0 }, pendingDrive { 0 };
     std::atomic<int> pendingWhat { 0 };   // bit 1 trim, 2 out, 4 drive
+
+    gm::LinkSlot* linkSlot = nullptr;
+    std::vector<float> linkSc;
+    juce::String trackName; juce::Colour trackColour; mutable juce::SpinLock trackLock;
+    std::unique_ptr<gm::AssistSession> assistSession;
+    struct Monitor
+    {
+        gm::Biquad f[3]; int mode = -1; bool mono = false; float gain = 1;
+        void set (int m, double sr);
+        void process (float* L, float* R, int n);
+    } monitor;
+    int scanAccum = 0;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GhostMixProcessor)
 };

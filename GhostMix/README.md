@@ -55,6 +55,24 @@ One plugin for every mixer channel. Add it, open it, pick what's on the channel,
 
 **A/B COMPARE** plays the untouched input, delay-matched and loudness-matched to the processed sound, so you judge the tone instead of the volume.
 
+## ASSIST (mix doctor)
+
+The teal **ASSIST** tab is kept apart from the settings tabs on purpose: nothing in it changes a knob until you press APPLY.
+
+- **Link:** every GhostMix in the project registers with the others (same plugin binary, same process), so the Master GhostMix can
+  hear every track. It also gives "Linked: Kick" ducking with no sidechain routing.
+- **ANALYZE** (Master only): captures 8/12/20 s of every track at once while the song plays, lined up on the host timeline, and
+  analyses 1/3-octave spectra (8192-point FFT, 2048 hop), BS.1770 loudness and stereo width.
+- **Checks:** kick vs 808/bass share of the low end during kick hits (-> linked duck, depth 3-8 dB, 90 ms release), lead vocal
+  presence (1.6-5 kHz vs the beat while singing: boost up to +3 dB on the vocal, cuts up to -3 dB on the two biggest maskers),
+  sibilance (5-10 kHz vs body), level vs each preset's balance target (> 2 dB off), mix tone vs the references or the built-in
+  curve (up to 3 moves, fixed on the track that makes > 45 % of the excess when possible), loudness target from the references,
+  stereo bass below 120 Hz, master width vs references.
+- **Fixes** land in three ASSIST-only bell bands per track (+/-6 dB max from ASSIST), plus the existing out / de-esser / duck /
+  mono bass / width / loudness target knobs. Undo, before/after and a per-track lock are included.
+- **Translation check** and **song energy scan** on the Master.
+- Old projects load unchanged: the new parameters default to "no fix".
+
 ## Latency
 About 1.8 ms: look-ahead for the limiter plus the oversampler. It stays the same on every preset, and FL compensates for it automatically.
 

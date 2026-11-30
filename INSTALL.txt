@@ -43,6 +43,23 @@ GHOSTMIX QUICK START
 - In FL's mixer, select the KICK track. Right-click the small arrow at the bottom of the 808 track and choose "Sidechain to this track".
 - Open GhostMix on the 808, click the gear icon (plugin wrapper settings) and, under Processing, set GhostMix's sidechain input
   to the kick's sidechain send. The OUTPUT tab shows "sidechain connected" once it's receiving the kick.
+- Easier: on the 808's GhostMix, set Duck Source to "Linked: Kick" (OUTPUT tab or ASSIST tab). It follows whichever GhostMix is
+  set to Kick, with no routing at all.
+
+GHOSTMIX ASSIST (mix doctor, the teal ASSIST tab)
+1. Put GhostMix on every track you want checked, each set to what's on it, and GhostMix with the Master preset on FL's Master.
+2. Open the Master GhostMix > ASSIST. Optional: load 1 to 3 reference songs (finished songs that sound how you want yours to),
+   or drag them onto the tab. Without references it compares with a built-in rap / trap balance.
+3. Press ANALYZE, then play the busiest part of the song (the hook). It listens to every track at once for 12 seconds.
+4. Read the suggestions. Tick the ones you want and press APPLY. It turns the knobs on each GhostMix for you, once.
+   HEARING: BEFORE / AFTER flips between your old settings and the new ones. UNDO puts everything back.
+5. Fixes go into each track's own ASSIST tab (3 fix bands, separate from the preset EQ). Turn "Let ASSIST change this track"
+   off to lock a track. Press ANALYZE again after applying to check the result.
+6. TRANSLATION CHECK (Master): PHONE / EARBUDS / CAR / CLUB / MONO play your mix the way it sounds there. Click again to turn it
+   off (it also switches itself off after 2 minutes and is never saved, so you can't export with it on by accident).
+7. SCAN SONG: press it, play the whole song, press STOP SCAN. It tells you whether your hooks get louder and fuller than the verses.
+Notes: keep every GhostMix the same format (all VST3), and don't run GhostMix "bridged" in FL's wrapper settings, or ASSIST can't
+see that track. Tracks that are muted or silent during the capture are skipped.
 
 GHOSTCHORDS QUICK START
 GhostChords is an instrument, so load it in the Channel Rack (click + > GhostChords), not in a mixer slot.

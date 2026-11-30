@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "AssistTab.h"
 #include "Presets.h"
 
 using namespace gmui;
@@ -58,6 +59,17 @@ void LookAndFeel::drawTabButton (juce::TabBarButton& b, juce::Graphics& g, bool 
 {
     auto r = b.getLocalBounds().toFloat().reduced (3, 5);
     const bool front = b.isFrontTab();
+    if (b.getButtonText() == "ASSIST")   // its own colour, so it reads as separate from the settings tabs
+    {
+        const juce::Colour teal (0xff5ce1e6);
+        g.setColour (front ? teal : (over ? juce::Colour (0xff163c3e) : juce::Colour (0xff0f2a2c)));
+        g.fillRoundedRectangle (r, 8);
+        if (! front) { g.setColour (teal.withAlpha (0.7f)); g.drawRoundedRectangle (r.reduced (0.5f), 8, 1.2f); }
+        g.setColour (front ? juce::Colour (0xff06191a) : teal);
+        g.setFont (font (13.0f, true));
+        g.drawText ("ASSIST", r, juce::Justification::centred);
+        return;
+    }
     g.setColour (front ? accent : (over ? panelHi.brighter (0.1f) : panelHi));
     g.fillRoundedRectangle (r, 8);
     g.setColour (front ? juce::Colours::white : textCol.withAlpha (0.8f));
@@ -433,6 +445,7 @@ void MixPage::paint (juce::Graphics& g)
     if (p.mbOn) chain.add ("Multiband");
     if (p.clipOn) chain.add ("Clipper");
     if (p.limOn) chain.add ("Limiter " + String (p.limCeil, 1) + " dBTP");
+    { int fixes = 0; for (float gdb : p.aG) if (gdb != 0) ++fixes; if (fixes > 0) chain.add ("ASSIST " + String (fixes) + (fixes == 1 ? " fix" : " fixes") + (p.assistOn ? "" : " (off)")); }
     g.setColour (panel); g.fillRoundedRectangle (chainArea.toFloat(), 10);
     g.setColour (line); g.drawRoundedRectangle (chainArea.toFloat().reduced (0.5f), 10, 1);
     auto cr = chainArea.reduced (14, 8);
@@ -535,7 +548,7 @@ GhostMixEditor::GhostMixEditor (GhostMixProcessor& p) : AudioProcessorEditor (&p
     tabs.addTab ("COLOR & SPACE", bg, cs, true);
 
     auto* op = new GridPage();
-    auto duckSec = mk ("SIDECHAIN DUCK", "duck_on", { "duck_amt", "duck_rel" }, "Kick -> 808");
+    auto duckSec = mk ("SIDECHAIN DUCK", "duck_on", { "duck_src", "duck_amt", "duck_rel" }, "Kick -> 808");
     duckSection = duckSec.get();
     op->addRow (1, vec (pr (std::move (duckSec), 0.8f),
                         pr (mk ("MULTIBAND", "mb_on", { "mb_low", "mb_mid", "mb_high" }, "150 Hz / 4 kHz splits"), 1)));
@@ -543,6 +556,7 @@ GhostMixEditor::GhostMixEditor (GhostMixProcessor& p) : AudioProcessorEditor (&p
                         pr (mk ("LIMITER", "lim_on", { "lim_ceil", "lim_drive", "lim_rel", "lim_target" }, "True-peak, look-ahead"), 1.2f),
                         pr (mk ("OUTPUT", "", { "trim", "out" }), 0.6f)));
     tabs.addTab ("OUTPUT", bg, op, true);
+    tabs.addTab ("ASSIST", bg, new gmui::AssistTab (p), true);
     addAndMakeVisible (tabs);
 
     setResizable (true, true);
@@ -573,7 +587,10 @@ void GhostMixEditor::timerCallback()
     if (duckSection != nullptr)
     {
         const bool want = proc.apvts.getRawParameterValue ("duck_on")->load() > 0.5f;
-        const String t = ! want ? String() : proc.meters.sidechainActive.load() ? "sidechain connected" : "no sidechain yet: route your kick to this channel's sidechain";
+        const bool linked = proc.apvts.getRawParameterValue ("duck_src")->load() > 0.5f;
+        const String t = ! want ? String()
+                         : linked ? (proc.duckSourceSlot.load() >= 0 ? "linked to the Kick's GhostMix (no routing needed)" : "linked: set another GhostMix to Kick")
+                         : proc.meters.sidechainActive.load() ? "sidechain connected" : "no sidechain yet: route your kick here, or set Duck Source to Linked: Kick";
         if (t != duckSection->extraText) { duckSection->extraText = t; duckSection->repaint(); }
     }
 }
