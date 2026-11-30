@@ -24,39 +24,53 @@ inline const char* runtimeFileName()
     return "libonnxruntime.so";
    #endif
 }
-/** ONNX Runtime release: 1.22.0 has Windows x64, Linux x64, Apple Silicon and Intel Mac builds
-    (later releases dropped Intel Macs). GhostSplit only needs API 11, i.e. ORT 1.11+. */
+/** ONNX Runtime version. Microsoft removed github.com/microsoft/onnxruntime (and its release downloads)
+    in Nov 2026, so the engine comes from Microsoft's official NuGet package (a zip with every platform's
+    library in runtimes/<rid>/native/). 1.22.0 still includes Intel Macs. GhostSplit only needs API 11 (ORT 1.11+). */
 constexpr const char* kOrtVersion = "1.22.0";
-/** The official ONNX Runtime release archive for this platform, and the library inside it. */
-inline juce::String runtimeArchiveUrl()
+
+/** Where to get the engine, in order: the official NuGet package, then the old GitHub archive (in case it returns). */
+inline juce::StringArray runtimeArchiveUrls()
 {
-    const juce::String v (kOrtVersion), base = "https://github.com/microsoft/onnxruntime/releases/download/v" + v + "/";
+    const juce::String v (kOrtVersion), gh = "https://github.com/microsoft/onnxruntime/releases/download/v" + v + "/";
+    juce::StringArray u { "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/" + v + "/microsoft.ml.onnxruntime." + v + ".nupkg" };
    #if JUCE_WINDOWS
-    return base + "onnxruntime-win-x64-" + v + ".zip";
+    u.add (gh + "onnxruntime-win-x64-" + v + ".zip");
    #elif JUCE_MAC && (defined (__aarch64__) || defined (__arm64__))
-    return base + "onnxruntime-osx-arm64-" + v + ".tgz";
+    u.add (gh + "onnxruntime-osx-arm64-" + v + ".tgz");
    #elif JUCE_MAC
-    return base + "onnxruntime-osx-x86_64-" + v + ".tgz";
+    u.add (gh + "onnxruntime-osx-x86_64-" + v + ".tgz");
    #else
-    return base + "onnxruntime-linux-x64-" + v + ".tgz";
+    u.add (gh + "onnxruntime-linux-x64-" + v + ".tgz");
    #endif
+    return u;
 }
-inline juce::String runtimeArchiveMember()
+/** The library's path inside the NuGet package, then inside the GitHub archive. */
+inline juce::StringArray runtimeArchiveMembers()
 {
     const juce::String v (kOrtVersion);
    #if JUCE_WINDOWS
-    return "lib/onnxruntime.dll";
+    return { "runtimes/win-x64/native/onnxruntime.dll", "lib/onnxruntime.dll" };
+   #elif JUCE_MAC && (defined (__aarch64__) || defined (__arm64__))
+    return { "runtimes/osx-arm64/native/libonnxruntime.dylib", "lib/libonnxruntime." + v + ".dylib" };
    #elif JUCE_MAC
-    return "lib/libonnxruntime." + v + ".dylib";
+    return { "runtimes/osx-x64/native/libonnxruntime.dylib", "lib/libonnxruntime." + v + ".dylib" };
    #else
-    return "lib/libonnxruntime.so." + v;
+    return { "runtimes/linux-x64/native/libonnxruntime.so", "lib/libonnxruntime.so." + v };
    #endif
 }
 
 /** Pulls one file out of a .zip or .tgz (gzip'd tar) archive. */
+inline bool isZipFile (const juce::File& f)
+{
+    juce::FileInputStream in (f);
+    char m[2] {};
+    return in.openedOk() && in.read (m, 2) == 2 && m[0] == 'P' && m[1] == 'K';
+}
+
 inline bool extractMember (const juce::File& archive, const juce::String& memberSuffix, const juce::File& dest)
 {
-    if (archive.hasFileExtension ("zip"))
+    if (isZipFile (archive))
     {
         juce::ZipFile zip (archive);
         for (int i = 0; i < zip.getNumEntries(); ++i)
@@ -105,6 +119,7 @@ inline bool extractMember (const juce::File& archive, const juce::String& member
     }
 }
 
+
 inline const std::vector<ModelInfo>& modelCatalog()
 {
     static const std::vector<ModelInfo> m = {
@@ -129,6 +144,14 @@ inline juce::File runtimeFile()
     return modelDir().getChildFile (runtimeFileName());
 }
 inline bool runtimeInstalled() { return runtimeFile().existsAsFile() && runtimeFile().getSize() > 1024 * 1024; }
+
+/** Unpacks this platform's engine library from a NuGet package or a release archive. */
+inline bool extractRuntime (const juce::File& archive)
+{
+    for (auto& m : runtimeArchiveMembers())
+        if (extractMember (archive, m, runtimeFile())) return true;
+    return false;
+}
 
 /** A model counts as installed if it exists and looks like an ONNX protobuf. (Downloads land as .part files and
     are only renamed once the full length arrived, so a half-finished download never looks installed.) */
@@ -196,12 +219,12 @@ public:
             if (src.existsAsFile() && src.copyFileTo (modelDir().getChildFile (m.file))) ++n;
         }
         {   // the engine: either the library itself or the official release archive
-            auto found = folder.findChildFiles (juce::File::findFiles, true, juce::String (runtimeFileName()) + ";" + runtimeArchiveMember().fromLastOccurrenceOf ("/", false, false));
+            auto found = folder.findChildFiles (juce::File::findFiles, true, juce::String (runtimeFileName()) + ";" + runtimeArchiveMembers()[1].fromLastOccurrenceOf ("/", false, false));
             if (! found.isEmpty() && found[0].copyFileTo (runtimeFile())) ++n;
             else
             {
-                auto archives = folder.findChildFiles (juce::File::findFiles, false, "onnxruntime-*.tgz;onnxruntime-*.zip");
-                if (! archives.isEmpty() && extractMember (archives[0], runtimeArchiveMember(), runtimeFile())) ++n;
+                auto archives = folder.findChildFiles (juce::File::findFiles, false, "*onnxruntime*.nupkg;onnxruntime-*.tgz;onnxruntime-*.zip");
+                if (! archives.isEmpty() && extractRuntime (archives[0])) ++n;
             }
         }
         return n;
@@ -223,7 +246,7 @@ private:
         {
             bool ok = false;
             juce::StringArray urls;
-            if (m.hfRepo == nullptr) urls.add (runtimeArchiveUrl());
+            if (m.hfRepo == nullptr) urls = runtimeArchiveUrls();
             else urls.add (juce::String ("https://huggingface.co/") + m.hfRepo + "/resolve/main/" + m.file);
             for (auto& url : urls)
             {
@@ -234,7 +257,7 @@ private:
             if (! ok)
             {
                 failed = true;
-                setStatus (juce::String ("Couldn't download ") + m.label + ". Check your internet, or use IMPORT with files from the GitHub Releases page.");
+                setStatus (juce::String ("Couldn't download ") + m.label + ". Check your internet, or use IMPORT (see INSTALL.txt for where to get the files).");
                 return;
             }
             done += (juce::int64) m.megabytes * 1024 * 1024;
@@ -278,10 +301,10 @@ private:
         if (isRuntime)
         {
             setStatus ("Unpacking the AI engine...");
-            const auto archive = tmp.withFileExtension (url.endsWith (".zip") ? "zip" : "tgz");
+            const auto archive = tmp.withFileExtension ("archive");
             archive.deleteFile();
             tmp.moveFileTo (archive);
-            const bool ok = extractMember (archive, runtimeArchiveMember(), runtimeFile());
+            const bool ok = extractRuntime (archive);
             archive.deleteFile();
             if (! ok || ! runtimeInstalled()) { runtimeFile().deleteFile(); return false; }
             return true;

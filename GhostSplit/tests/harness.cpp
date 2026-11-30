@@ -301,6 +301,22 @@ static void testArchiveExtract()
     juce::MemoryBlock got2; out2.loadFileAsData (got2);
     CHECK (got2 == payload, "zip payload intact");
     CHECK (! extractMember (tgz, "lib/missing.dylib", tmp.getChildFile ("c.bin")), "missing member reports failure");
+    // NuGet package (a zip with a .nupkg name; libraries under runtimes/<rid>/native/)
+    auto nupkg = tmp.getChildFile ("microsoft.ml.onnxruntime.1.22.0.nupkg");
+    {
+        auto src = tmp.getChildFile ("libonnxruntime.so"); src.replaceWithData (payload.getData(), payload.getSize());
+        auto dec = tmp.getChildFile ("decoy.txt"); dec.replaceWithText ("decoy");
+        juce::ZipFile::Builder b;
+        b.addFile (dec, 6, "runtimes/linux-arm64/native/libonnxruntime.so");
+        b.addFile (src, 6, "runtimes/linux-x64/native/libonnxruntime.so");
+        juce::FileOutputStream fo (nupkg); b.writeToStream (fo, nullptr);
+    }
+    CHECK (isZipFile (nupkg) && ! isZipFile (tgz), "zip detected by content, not extension");
+    auto out3 = tmp.getChildFile ("d.bin");
+    CHECK (extractMember (nupkg, "runtimes/linux-x64/native/libonnxruntime.so", out3), "nupkg extract");
+    juce::MemoryBlock got3; out3.loadFileAsData (got3);
+    CHECK (got3 == payload, "nupkg payload intact (picked linux-x64, not the arm64 decoy)");
+    CHECK (runtimeArchiveUrls()[0].startsWith ("https://api.nuget.org/") && runtimeArchiveMembers()[0].startsWith ("runtimes/"), "NuGet is tried first");
     tmp.deleteRecursively();
 }
 

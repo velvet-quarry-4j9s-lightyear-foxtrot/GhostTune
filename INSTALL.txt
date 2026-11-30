@@ -169,9 +169,9 @@ GHOSTSPLIT QUICK START  (an instrument: load it in the Channel Rack)
    Each stem then has its own output you can send to its own mixer track.
 If DOWNLOAD fails (no internet, or a firewall), download the files on another computer and use IMPORT:
    htdemucs_6s_fp16weights.onnx from huggingface.co/StemSplitio/htdemucs-6s-onnx (FAST), the four
-   htdemucs_ft_*_fp16weights.onnx files from huggingface.co/StemSplitio (BEST), and the ONNX Runtime archive for your
-   computer from github.com/microsoft/onnxruntime/releases: onnxruntime-win-x64-1.22.0.zip (Windows),
-   onnxruntime-osx-arm64-1.22.0.tgz (Apple Silicon Mac) or onnxruntime-osx-x86_64-1.22.0.tgz (Intel Mac). Put them in one folder and pick it.
+   htdemucs_ft_*_fp16weights.onnx files from huggingface.co/StemSplitio (BEST), and the AI engine: the
+   ONNX Runtime 1.22.0 package from nuget.org/packages/Microsoft.ML.OnnxRuntime/1.22.0 ("Download package",
+   a .nupkg file; one file works on Windows and Mac). Put them in one folder and pick it.
 
 GHOSTTHEORY QUICK START  (an instrument: Channel Rack > + > GhostTheory)
 1. LEARN: 19 units / 74 lessons, from your first note to expert (fundamentals, rhythm, scales, intervals, chords,

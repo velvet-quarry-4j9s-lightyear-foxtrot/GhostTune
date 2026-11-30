@@ -17,9 +17,15 @@ jobs:
             code=$(curl -sL -r 0-0 --retry 3 -o /dev/null -w '%{http_code}' "$1")
             if [ "$code" = 200 ] || [ "$code" = 206 ]; then echo "ok $code $1"; else echo "::error::GhostSplit link HTTP $code: $1"; bad=1; fi
           }
-          for va in 1.22.0/win-x64-1.22.0.zip 1.22.0/osx-arm64-1.22.0.tgz 1.22.0/linux-x64-1.22.0.tgz 1.22.0/osx-x86_64-1.22.0.tgz; do
-            check "https://github.com/microsoft/onnxruntime/releases/download/v${va%%/*}/onnxruntime-${va#*/}"
+          # the AI engine: Microsoft's NuGet package must contain every platform's library
+          V=1.22.0
+          curl -sSfL --retry 3 -o /tmp/ort.nupkg "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$V/microsoft.ml.onnxruntime.$V.nupkg" || { echo "::error::GhostSplit: NuGet package $V not downloadable"; exit 1; }
+          echo "::notice::ONNX Runtime $V NuGet package: $(( $(stat -c %s /tmp/ort.nupkg) / 1048576 )) MB"
+          for f in runtimes/win-x64/native/onnxruntime.dll runtimes/osx-arm64/native/libonnxruntime.dylib \
+                   runtimes/osx-x64/native/libonnxruntime.dylib runtimes/linux-x64/native/libonnxruntime.so; do
+            if unzip -l /tmp/ort.nupkg "$f" > /dev/null; then echo "ok $f"; else echo "::error::GhostSplit: $f missing from the NuGet package"; bad=1; fi
           done
+          unzip -l /tmp/ort.nupkg | grep -E "runtimes/.*/native/" || true
           for m in 6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx ft-drums-onnx/resolve/main/htdemucs_ft_drums_fp16weights.onnx \
                    ft-bass-onnx/resolve/main/htdemucs_ft_bass_fp16weights.onnx ft-other-onnx/resolve/main/htdemucs_ft_other_fp16weights.onnx \
                    ft-vocals-onnx/resolve/main/htdemucs_ft_vocals_fp16weights.onnx; do
@@ -60,13 +66,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/gsp
-          key: ghostsplit-ort1.22.0-6s-v1
+          key: ghostsplit-nuget-ort1.22.0-6s-v1
       - name: GhostSplit drum split / ONNX engine / real AI separation / plugin tests
         run: |
           mkdir -p ~/gsp/models
           if [ ! -f ~/gsp/libonnxruntime.so ]; then
-            curl -sSL -o /tmp/ort.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-linux-x64-1.22.0.tgz
-            tar xzf /tmp/ort.tgz -C /tmp && cp /tmp/onnxruntime-linux-x64-1.22.0/lib/libonnxruntime.so.1.22.0 ~/gsp/libonnxruntime.so
+            curl -sSfL -o /tmp/ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.22.0/microsoft.ml.onnxruntime.1.22.0.nupkg
+            unzip -p /tmp/ort.nupkg runtimes/linux-x64/native/libonnxruntime.so > ~/gsp/libonnxruntime.so
           fi
           [ -f ~/gsp/models/htdemucs_6s_fp16weights.onnx ] || curl -sSL -o ~/gsp/models/htdemucs_6s_fp16weights.onnx \
               https://huggingface.co/StemSplitio/htdemucs-6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx
