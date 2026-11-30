@@ -1,0 +1,208 @@
+#UNIT P5 | GhostDub | INTERMEDIATE | Voice to MIDI: notes, chords and beatbox, the key finder and take recorder
+
+#LESSON P5.1 | GhostDub setup and NOTES mode | 8
+GhostDub is an **effect** that goes on the **mixer track your mic comes into**. It listens to your voice and outputs MIDI in real time.
+
+## Setup in FL
+1. Pick a free mixer track, set its **INPUT** (top right of the mixer) to your mic, and load GhostDub in a slot.
+2. Use an **ASIO** driver (FL Studio ASIO or your interface's) with a small buffer (**128-256 samples**) so it feels instant. Wear **headphones**.
+3. Stay quiet and click **AUTO-SET THRESHOLD** (or drag the yellow line on the MIC meter just above your room noise; range -70 to -10 dB).
+4. **KEY** + scale of your beat (or **Follow GhostChords**). **SNAP TO KEY** keeps every note in key. **KEY FINDER** guesses the key from what you sing; press **USE IT**.
+
+## NOTES mode controls
+- **Voice Range**: Low (50-500 Hz), Mid (70-800 Hz), High (100-1200 Hz), Whistle (300-2500 Hz). Match your voice for the best tracking.
+- **Stability** (0-1): how far you must move before it changes note. Higher ignores vibrato and wobble.
+- **Speed vs Accuracy** (10-120 ms): how long a new note must hold before it plays. Lower = faster, higher = cleaner.
+- **Octave** (-3 to +3) and **Transpose** (-12 to +12): hum low, play high.
+- **Velocity Sensitivity**: louder singing = harder notes.
+- **Pitch Bend** (+ **Bend Range** 1-12) sends your slides; **Legato** overlaps notes for glides.
+
+?mc Where does GhostDub go in FL Studio?
+* On the mixer track your mic comes into
+- In the Channel Rack as an instrument
+- On the master track
+- In the Playlist
+= It's an effect on your mic's mixer track.
+
+?mc GhostDub keeps jumping between notes when you sing with vibrato. What should you raise?
+* Stability
+- Transpose
+- Velocity Sensitivity
+- Monitor Volume
+= Stability ignores small wobbles.
+
+#TAKEAWAYS
+- Mic track input -> GhostDub -> ASIO 128-256 -> AUTO-SET THRESHOLD -> key + SNAP TO KEY.
+- **Voice Range**, **Stability**, **Speed vs Accuracy** are the tracking controls.
+- Octave/Transpose shift output; Pitch Bend + Legato for slides.
+
+#LESSON P5.2 | CHORDS, BEATBOX and takes | 8
+## CHORDS mode
+Every note you sing plays a **chord from the key**:
+- **Chord Type**: Triads (in key), 7ths (in key), 9ths (in key), Power chords, Sus2, Sus4, Always major, Always minor, or **Custom per degree** (pick the chord for each scale degree, 1-7).
+- **Voicing**: Smooth (auto), Root position, Open, Wide (bass + top). **Chord Octave** (-2 to +2).
+- **Bass Note**: Off, 1 octave down, 2 octaves down. **Strum** (0-150 ms) up or down. **Sung Note On Top** keeps your sung note as the highest note.
+
+## BEATBOX mode
+Click **TRAIN** on **KICK** and make your kick sound **8 times**; repeat for SNARE, HI-HAT, OPEN HAT, CLAP and PERC. **Beatbox Sensitivity** sets how easily it triggers. **SENDS** sets each pad's MIDI note (defaults: kick 36, snare 38, hi-hat 42, open hat 46, clap 39, perc 37). Training saves with your project.
+
+## Hear it, record it, route it
+- **HEAR IT**: Keys, Pad, Pluck, Bass, Lead (drum kit in Beatbox mode) or **Off (MIDI only)**; **Monitor Volume**; **Hear My Voice** blends your mic in.
+- **RECORD A TAKE**: press play in FL, hit **REC**, perform, hit REC again, then drag **TAKE (MIDI)** onto any instrument. **Take Quantize**: Off, 1/32, 1/16, 1/8, 1/4. Timing is latency-compensated.
+- **Play any FL instrument live**: in GhostDub's wrapper settings set **MIDI Output port** (e.g. 1), and on your instrument set **MIDI Input port** to the same number. Turn HEAR IT off.
+- **EXPRESSION + MIDI**: send your volume and vowel ("ooh" to "eee") as CC (defaults CC 11 and CC 74) to automate a filter. **MIDI Channel** 1-16.
+
+?mc How many examples does GhostDub need to train a beatbox sound?
+* 8
+- 1
+- 3
+- 20
+= TRAIN, then make the sound 8 times.
+
+?mc You want GhostDub to play Serum live. What do you set?
+* GhostDub's MIDI Output port and Serum's MIDI Input port to the same number
+- HEAR IT to Keys
+- Chord Type to Power chords
+- Take Quantize to 1/16
+= Match the ports in the wrapper settings and turn HEAR IT off.
+
+#TAKEAWAYS
+- CHORDS: chord type (incl. Custom per degree), voicing, bass note, strum, sung note on top.
+- BEATBOX: TRAIN each pad 8 times; SENDS sets notes (kick 36, snare 38, hat 42...).
+- REC a take and drag TAKE (MIDI); route MIDI out to any instrument by matching ports.
+
+#UNIT P6 | GhostTune | INTERMEDIATE | Autotune from hard to natural, harmonies, doubler and the vocal chain
+
+#LESSON P6.1 | Tuning: from T-Pain to invisible | 9
+Put GhostTune on your **lead vocal's mixer insert**, as the **first** plugin (before EQ, compression and reverb).
+
+## The TUNE tab
+- **Key / Scale**: the notes it snaps to. **Set this to your song's key**; use Chromatic if you don't know it. Scales: Chromatic, Major, Minor, Harmonic Minor, Major/Minor Pentatonic, Blues, Dorian, Phrygian, Mixolydian, Lydian.
+- **Input Type**: Soprano/High (150-1100 Hz), **Alto/Tenor (85-700 Hz)**, Low Male (60-420 Hz), Instrument (60-1200 Hz).
+- **Retune Speed** (0-400 ms): **0 ms = instant robotic jumps**, 5-15 ms modern trap, 40-80 ms natural, 100-400 ms barely there.
+- **Humanize** (0-100%): slows correction on long held notes so sustains don't sound frozen.
+- **Flex Tune** (0-100%): only corrects when you're close to the target, keeping scoops and slides.
+- **Correction Amount** (0-100%): how far toward the note it pulls.
+- **Transpose** (-12 to +12 st), **Formant** (-12 to +12 st: negative = bigger and darker, positive = smaller and brighter).
+- **Vibrato Depth** (0-100 cents) / **Rate** (1-10 Hz): artificial vibrato, fading in after 0.15 s.
+- **Mix**, **Output** (-24 to +12 dB). **MIDI Control**: MIDI notes choose the target notes.
+
+## Recipes
+- **Hard tune**: Retune 0 ms, Humanize 0%, Flex 0%, Amount 100%.
+- **Melodic trap**: Retune 5-10 ms, Humanize 10%.
+- **Natural**: Retune 50-80 ms, Humanize 40-60%, Flex 20-40%, Amount 85-95%.
+- **Robot**: Retune 0 ms, Formant -2 to -3 st.
+
+?mc Which Retune Speed gives the robotic T-Pain sound?
+* 0 ms
+- 50 ms
+- 200 ms
+- 400 ms
+= Instant correction = robotic jumps.
+
+?mc Your tuned vocal sounds frozen on long notes. Which control helps most?
+* Humanize
+- Transpose
+- Output
+- Formant
+= Humanize relaxes correction on held notes.
+
+?mc Why should Key and Scale match your song?
+* GhostTune can only snap to the notes of the selected scale
+- It sets the reverb size
+- It changes the tempo
+- It doesn't matter
+= Wrong key = notes snap to wrong pitches.
+
+#TAKEAWAYS
+- First in the chain; **Key/Scale must match the song**; Input Type matches your voice.
+- Retune 0 = robotic; 5-15 ms trap; 40-80 ms natural.
+- Humanize for held notes, Flex Tune for slides, Formant for character.
+
+#LESSON P6.2 | Voices and the vocal chain | 9
+## VOICES tab
+- **Harmony**: two extra voices from your vocal. Each has an **Interval** (+/-24), **Level** and **Pan**, plus a shared **Harmony Formant**. **Harmony Mode**: Semitones (+12 = octave, +7 = a 5th) or **Scale steps** (follows your key: +2 = a 3rd, +4 = a 5th, -3 = a 6th below). Theory in action: 3rds and 6ths (Unit 5) sound most "harmonized".
+- **Doubler**: two detuned copies (14 ms and 21 ms late) panned left and right. **Mix**, **Detune**, **Width**.
+
+## TONE, DIRT, FX, SPACE
+- **EQ**: Low Cut (20-600 Hz), Mud (300 Hz, -12 to +6 dB), Presence (3.5 kHz, +/-12 dB), Air (10 kHz shelf, +/-12 dB), High Cut (2-20 kHz). **De-Esser** (0-100%, up to 12 dB cut above 6 kHz).
+- **Compressor**: Threshold (-60 to 0 dB), Ratio (1-20:1), Attack (0.1-100 ms), Release (10-1000 ms), Makeup (0-24 dB).
+- **Saturation**: Tape, Tube, Fuzz, Hard Clip; Drive (0-36 dB, loudness-matched); Mix. **Lo-Fi**: Bit Depth (2-16), Downsample (1-20x), Crackle, Mix.
+- **Filter**: Low-pass, High-pass, Band-pass, Telephone; Cutoff, Resonance, Mix. **Glitch**: Stutter, Chop, Reverse at 1/4-1/32 with Chance and Mix. **Stereo Width** (0-200%).
+- **Delay**: synced 1/32 to 1 bar (dotted and triplets), Feedback (up to 95%), Tone, Ping-Pong, Amount. **Reverb**: Size, Damping, Pre-delay (0-250 ms), Tone, Width, Amount.
+
+Processing order: tune + harmonies -> doubler -> EQ -> de-esser -> compressor -> saturation -> lo-fi -> filter -> glitch -> delay -> reverb -> width -> output.
+
+## Presets
+66 presets in 8 categories: Tune, Rap & Trap, Melodic & Emo, Hyperpop & Alt, R&B & Pop, Lo-fi & Vintage, Creative FX, and **ptwn.ghst.** (PTOWN GHOST Lead, Ad-libs, Drown, Backing Stack, GHOSTRIDER Outlaw). Presets never change Key, Scale or Input Type.
+
+?mc In Harmony Mode "Scale steps", what does +2 give you?
+* A 3rd above, in key
+- A whole step
+- 2 octaves up
+- A 2nd above
+= Scale steps count notes of the scale: +2 = a 3rd.
+
+?mc Which comes first in GhostTune's chain: compression or tuning?
+* Tuning
+- Compression
+- Reverb
+- Saturation
+= Tune first: compression before tuning makes pitch detection harder.
+
+> PRODUCER: Pair a GhostTune preset with the same-named **ARTIST SOUND** in GhostMix on the next slot for the full vibe (GhostTune handles pitch, formant and harmonies; GhostMix the mix chain).
+
+#TAKEAWAYS
+- Harmony: Semitones or **Scale steps** (+2 = 3rd); Doubler for width.
+- Chain: tune -> doubler -> EQ -> de-ess -> comp -> sat -> lo-fi -> filter -> glitch -> delay -> reverb -> width.
+- Presets never change Key, Scale or Input Type.
+
+#UNIT P7 | GhostSplit | INTERMEDIATE | Stems from songs, parts from drum loops, FAST vs BEST
+
+#LESSON P7.1 | GhostSplit workflow and every control | 9
+GhostSplit is an **instrument** (Channel Rack). Drag a song or drum loop onto it (WAV, MP3, FLAC, AIFF, OGG). Files under 30 s switch to **DRUM LOOP** mode by themselves.
+
+## First time: DOWNLOAD
+Click **DOWNLOAD** (top right) once: it fetches the AI engine and models into your user folder. **FAST** needs about **120 MB**; **BEST** about **640 MB more** (only if you pick BEST). The drum-loop splitter needs no download. No internet? Use **IMPORT** with files downloaded elsewhere.
+
+## SONG mode
+- **FAST**: one AI model (Demucs v4 6-stem), all stems in one pass, roughly real time or faster.
+- **BEST**: four specialist models (vocals, drums, bass, other): cleanest, about 4x slower.
+- **4 / 6 STEMS**: Vocals, Drums, Bass, Other (+ Guitar and Piano with 6).
+- **Split drums too**: splits the drum stem into kick, snare/clap, hats/cymbals, toms/perc.
+- **Stems add up to the original**: play every stem together and it's exactly the song.
+- **Bleed cleanup** (0-100%): less leakage between stems; too much sounds watery.
+
+## DRUM LOOP mode
+Splits into **Kick, Snare / Clap, Hi-Hats / Cymbals, Toms / Perc**. **Remove non-drum sounds** uses the FAST model to strip bass and melody first. **Drum split strength**: higher = cleaner parts, lower = more natural with a bit more bleed.
+
+## After SPLIT
+- Every stem is saved as a WAV in **Music / GhostSplit / <song name>**. Drag a stem onto the Playlist, or **DRAG ALL** (one track per stem). **EXPORT** copies them; **SHOW FOLDER** opens them.
+- Listen inside: **PLAY**, **M**/**S** (mute/solo), volume and pan per stem, **Master**. **Play with FL** follows FL's transport; set **Starts at bar** to where the song starts in your Playlist.
+- Separate mixer tracks: in the wrapper settings > Processing, turn on the extra outputs (one stereo output per stem).
+
+?mc Which quality setting gives the cleanest stems?
+* BEST
+- FAST
+- They're identical
+- DRUM LOOP
+= BEST uses four specialist models; FAST uses one.
+
+?mc What does "Stems add up to the original" guarantee?
+* Playing all stems together recreates the original exactly
+- Each stem is louder
+- Stems are mono
+- The song gets mastered
+= Whatever the models leave out is shared back into the stems.
+
+?mc Splitting a breakbeat into kick, snare, hats and perc needs which mode?
+* DRUM LOOP
+- SONG with 4 stems
+- BEST only
+- It isn't possible
+= DRUM LOOP mode (no download needed).
+
+#TAKEAWAYS
+- DOWNLOAD once (FAST ~120 MB, BEST +640 MB); drum loops need no download.
+- SONG: FAST/BEST, 4/6 stems, split drums, sum-to-original, bleed cleanup.
+- Stems saved in Music / GhostSplit; DRAG ALL, Play with FL, extra outputs.

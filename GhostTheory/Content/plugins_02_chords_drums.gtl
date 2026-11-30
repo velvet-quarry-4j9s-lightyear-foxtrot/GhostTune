@@ -1,0 +1,147 @@
+#UNIT P1 | GhostChords | BEGINNER | Mood-based chord progressions, next-chord suggestions, bass and top lines, drag to FL
+
+#LESSON P1.1 | GhostChords workflow | 7
+GhostChords is an **instrument**: load it in the **Channel Rack** (+ > GhostChords). It writes chord progressions you can hear, tweak and drag straight into FL's piano roll.
+
+## The fast way
+1. **KEY** and **SCALE** at the top: every chord follows them. Scales: Major, Minor, Dorian, Phrygian, Lydian, Mixolydian, Harmonic Minor.
+2. Pick a **mood tab**: Sad, Hopeful, Happy, Angry, Hyper, Dark, Dreamy, Chill, Romantic, Epic, Mysterious, Nostalgic, Emo. Each has 14 hand-picked chords, signature progressions, and a matching scale, rhythm, bass and melody style.
+3. **Press and hold** a chord to hear it; **let go** to add it to the progression (up to 8 chords).
+4. Or hit **GENERATE** for a fresh progression in that mood, or load a **signature progression**.
+5. **PLAY** (or tick "Play with FL" so it loops in sync with your beat).
+6. **DRAG INTO FL**: drag **CHORDS**, **BASS**, **TOP LINE** or **ALL** onto the piano roll (or the Playlist / Channel Rack if your FL version doesn't take the drop on the piano roll). **SAVE .MID FILES** writes them to a folder instead.
+
+> TIP: Put each part on its own instrument: CHORDS on keys or a pad, BASS on your 808, TOP LINE on a lead.
+
+?mc How do you add a chord to the progression in GhostChords?
+* Press and hold it to hear it, then let go to add it
+- Double-click the KEY box
+- Drag it onto the mixer
+- Type its name
+= Hold = preview, release = add.
+
+---
+## GOES WELL AFTER
+Select a chord in the progression and **GOES WELL AFTER** ranks 16 next chords, colored by how bold they are, each with a reason (resolutions, strong root motion, shared notes, borrowed chords, secondary dominants, tritone subs, chromatic mediants: everything from Units 7, 12, 13 and 15 of the theory course):
+- **Green SAFE**: in the key.
+- **Orange COLOR**: borrowed or jazzier.
+- **Pink SURPRISE**: bold, cinematic moves.
+Click one to add it after the selected slot. **Right-click** any chord to **replace** the selected slot instead.
+
+## ALL CHORDS
+Every root times **29 chord types** (triads, sus, 6, 7ths, 9ths, 11ths, 13ths, altered...). Chords that fit your key are highlighted: those are the diatonic chords from Unit 6.
+
+?mc In GOES WELL AFTER, what does a pink SURPRISE suggestion mean?
+* A bold, cinematic move (outside the key)
+- The chord is out of tune
+- The safest diatonic choice
+- A drum fill
+= Green = safe, orange = color, pink = surprise.
+
+?mc How do you replace the selected chord instead of adding a new one?
+* Right-click a chord
+- Double-click the progression
+- Press GENERATE
+- Hold Shift and press PLAY
+= Right-click = replace.
+
+#TAKEAWAYS
+- Key + scale first, then a mood, then hold-and-release chords (or GENERATE).
+- **GOES WELL AFTER**: green safe, orange color, pink surprise; right-click to replace.
+- Drag CHORDS / BASS / TOP LINE / ALL into FL.
+
+#LESSON P1.2 | Every GhostChords control | 8
+## Progression
+- **Chord slots** (up to 8): click to select, drag to reorder, set each chord's **length**.
+- **CHORD RHYTHM** (11): Sustain, Quarters, 8th Pulse, Offbeat Stabs, Syncopated, Bounce, Strum, Arp Up, Arp Up/Down, Arp 16ths, Broken (Alberti).
+- **VOICING** (4): Smooth (auto) moves each voice as little as possible (Unit 10), Root position, Open, Wide (bass + top).
+
+## Add-ons
+- **TOP LINE**: a melody over your chords. Styles: Hook (repeats), Simple, Flowing, Call & Response. Density: Sparse, Medium, Busy. **NEW MELODY** rolls a new one over the same chords.
+- **BASS LINE**: Root (long), Root 8ths, Octave Bounce, Root + Fifth, Walking, 808 Trap, Syncopated, Follow Chords.
+
+## Preview and output
+- **PREVIEW SOUND**: Keys, Pad or Pluck (plus bass and lead sounds for the add-ons). It's just for listening; the drag-out MIDI is what you use in your song.
+- **BPM**, **PLAY / STOP**, "Play with FL".
+- **Send to Ghost plugins**: shares key and chords over GhostLink.
+- GhostChords also **sends MIDI out**, so FL can route it live to another instrument.
+
+?mc Which voicing moves each chord voice as little as possible?
+* Smooth (auto)
+- Root position
+- Open
+- Wide (bass + top)
+= Smooth = automatic voice leading.
+
+?mc Which bass style plays the root and fifth?
+* Root + Fifth
+- Octave Bounce
+- Walking
+- Follow Chords
+= Root + Fifth alternates the two.
+
+?mc You want the chords as arpeggios. Which control?
+* CHORD RHYTHM (Arp Up, Arp Up/Down, Arp 16ths)
+- VOICING
+- BASS LINE
+- KEY
+= Rhythm decides how the chord notes are played over time.
+
+#TAKEAWAYS
+- **CHORD RHYTHM** (11 patterns) and **VOICING** (Smooth, Root, Open, Wide) shape the part.
+- **TOP LINE** styles and densities; **BASS LINE** styles including 808 Trap.
+- Preview sound is for listening only; drag the MIDI to your own sounds.
+
+#UNIT P2 | GhostDrums | BEGINNER | Drum and 808 pattern generator: styles, lanes, rolls, slides, drag to FL
+
+#LESSON P2.1 | GhostDrums workflow | 7
+GhostDrums is an **instrument** (Channel Rack > + > GhostDrums). It generates drum patterns by style, plays them on a preview kit, and lets you drag each part into FL.
+
+## Make a pattern
+1. Pick a **style**: Trap (130-160 BPM), Dark Trap, Drill (140-145), Rage (150-170), Plugg (150-160), Pluggnb, Emo Rap, Hyperpop, Jersey Club (135-145), Boom Bap (85-95), Lo-fi (70-90), R&B (65-100), Pop Punk (160-190), or **SURPRISE ME**.
+2. Hit **GENERATE** until you like it.
+3. Each lane (KICK, 808, SNARE, CLAP, HI-HAT, OPEN HAT, PERC, CRASH) has a **dice** (re-roll just that lane) and **M** (mute).
+4. Click steps to add or remove hits; drag across to paint.
+5. **Right-click a step**: velocity (Ghost 40, Soft 60, Medium 85, Normal 110, Hard 127), hat rolls (**Roll x2** = 32nds, **Roll x3** = triplets, **Roll x4** = 64ths), and for the 808: **pitch** and **glide** into the note.
+@grid kick=x.........x..x.. snare=........x....... hat=x.x.x.x.xxx.x.x. :: bpm=140 :: A typical trap pattern (half-time snare)
+
+?mc How do you re-roll only the hi-hats?
+* Click the dice on the HI-HAT lane
+- Press GENERATE
+- Mute the other lanes
+- Change the style
+= Each lane has its own dice.
+
+---
+## Shaping the next GENERATE
+- **COMPLEXITY**: more or fewer extra hits.
+- **HAT ROLLS**: how often rolls appear.
+- **SWING**: 0-100% (Unit 2).
+- **808 SLIDES**: how often the 808 glides between notes.
+- **LENGTH**: 1, 2 or 4 bars.
+- **808 KEY**: the key your 808 notes are written in (or tick "808 follows GhostChords").
+- **PREVIEW KIT**: Hard (trap), Classic 808 or Dusty (lo-fi). **808 LENGTH (preview)** only changes the preview 808's decay.
+
+## Drag into FL
+- Drag a lane's **name** (KICK, SNARE, HI-HAT...) onto that sample's channel. Drum notes land on **C5** (FL's name for middle C) so samples play at their own pitch.
+- **ALL DRUMS** = one file in General MIDI (for FPC or drum kits).
+- **808 NOTES FOR**: **FL sampler (C4-B4)** for an 808 sample tuned to C in FL's sampler, **Mid (C3-B3)**, or **Synth 808 (C2-B2)** for GhostSynth or Serum 808 patches (they're built to play low).
+
+?mc You're putting the 808 lane on a GhostSynth 808 preset. Which "808 NOTES FOR" setting?
+* Synth 808
+- FL sampler
+- Mid
+- It doesn't matter
+= Synth 808 writes the notes in the low range synth 808 patches are designed for.
+
+?mc Which right-click option makes a hat roll in triplets?
+* Roll x3 (triplet)
+- Roll x2
+- Roll x4
+- Glide
+= x2 = 32nds, x3 = triplets, x4 = 64ths.
+
+#TAKEAWAYS
+- Style -> GENERATE -> dice/mute per lane -> right-click steps for velocity, rolls, 808 pitch/glide.
+- COMPLEXITY, HAT ROLLS, SWING, 808 SLIDES shape the next generate.
+- Drag lane names onto samples; pick **808 NOTES FOR** to match your 808 source.

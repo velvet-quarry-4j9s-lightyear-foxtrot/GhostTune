@@ -1,0 +1,139 @@
+#UNIT 19 | Masterclass: Putting It All Together | EXPERT | Reharmonization, bass lines, pedal points, arranging, and writing a full section from scratch
+
+#LESSON 19.1 | Reharmonizing a melody | 12
+**Reharmonization** keeps the melody and changes the chords underneath. It's how producers make a familiar sample or hook feel brand new. The rule that keeps it safe: **the melody note on each strong beat should belong to the new chord** (or be a nice tension on it, like a 9th).
+
+## The toolbox, from safe to spicy
+1. **Diatonic substitution**: swap chords sharing two notes. I <-> vi <-> iii, IV <-> ii.
+2. **Add 7ths and 9ths**: C becomes Cmaj9; Am becomes Am9.
+3. **Secondary dominants**: approach a chord with its V7 (E7 before Am).
+4. **Borrowed chords**: iv, bVI, bVII from the parallel minor.
+5. **Tritone subs and passing diminished chords**.
+6. **Chromatic mediants** for drama.
+@chords C Am F G :: beats=2 :: Original: C - Am - F - G
+@chords Cmaj9 E7 Am9 Fmaj7 Fm6 G13 :: beats=2 :: Reharm: maj9, a secondary dominant, 9ths, a borrowed iv, a 13th
+
+?mc What should stay true when you reharmonize?
+* The melody's strong-beat notes fit the new chords
+- Every chord must stay diatonic
+- The bass must never move
+- All chords must be minor
+= Check each melody note against the new chord.
+
+?mc Which chord is a diatonic substitute for C (I) in C major?
+* Am (vi)
+- G (V)
+- Bdim (vii°)
+- F#m
+= vi shares two notes with I (C and E).
+
+---
+## Hear it on a melody
+Here's a simple melody over plain chords, then reharmonized. The melody doesn't change at all.
+@chords C G Am F :: beats=4 :: Plain
+@chords Cmaj7 Bm7b5 E7 Am7 Fmaj9 Fm6 :: beats=2 :: Reharmonized (try humming the same melody over both)
+
+?mc A melody holds E over the last bar. Which reharm chord keeps E as a chord tone or tension?
+* Am7
+- F
+- Bb
+- Db
+= Am7 = A C E G (E is the 5th). F would make E a maj7 (fine), but Bb and Db clash.
+
+> TRY IT: Take a sample you like. Find the melody's main notes on each beat, then try three different chords under each one using the toolbox. Keep the version that gives you chills.
+
+#TAKEAWAYS
+- Keep strong-beat melody notes inside (or a tension of) each new chord.
+- Toolbox: diatonic subs, 7ths/9ths, secondary dominants, borrowed chords, tritone subs, chromatic mediants.
+- Reharm = same melody, new emotion.
+
+#LESSON 19.2 | Bass lines, pedals and line clichés | 10
+## Bass line building blocks
+- **Roots** on the downbeats: rock-solid (trap 808s).
+- **Passing tones** between roots: walk from C to A through B.
+- **Approach notes**: a half step **below** or **above** the next root, just before it lands.
+- **Octaves and 5ths**: bounce for energy (disco, funk, Jersey club).
+@play C2:1 C2:1 E2:1 G2:1 A1:1 B1:1 C2:1 E2:1 F2:1 E2:1 D2:1 D#2:1 E2:2 :: bpm=100 :: Roots, passing tones and a chromatic approach
+
+## Pedal point
+Hold **one bass note** (often the tonic or dominant) while the chords change above it. Tension builds because some chords clash with the pedal: perfect for intros and builds.
+@chords C Dm/C F/C G/C C :: beats=2 :: Tonic pedal: C stays in the bass
+
+## Line clichés
+Keep a chord and move **one inner voice** chromatically. The famous minor version: **Am - Am(maj7) - Am7 - Am6** (A, G#, G, F# moving down inside the chord). It's in James Bond themes and endless ballads.
+@chords Am AmMaj7 Am7 Am6 :: beats=2 :: Minor line cliché: A - G# - G - F#
+
+?mc A pedal point is...
+* One note held (often in the bass) while chords change above it
+- A fast drum fill
+- A chord with no 3rd
+- A key change
+= Pedal = sustained note against changing harmony.
+
+?mc What's an approach note in a bass line?
+* A note a half step (or step) away that leads into the next root
+- The root itself
+- A note an octave up
+- A rest before the downbeat
+= It sets up the next target.
+
+?spell chord Am6 :: Spell the last chord of the line cliché.
+
+#TAKEAWAYS
+- Bass: **roots**, **passing tones**, **approach notes**, octaves/5ths.
+- **Pedal point**: one held note under changing chords.
+- **Line cliché**: one voice moving chromatically inside a chord (Am - Am(maj7) - Am7 - Am6).
+
+#LESSON 19.3 | Write a full section from scratch | 14
+Let's use everything to write an 8-bar hook section, start to finish. Follow along in FL.
+
+## 1. Key and mood
+Dark and emotional: **F minor**, around **140 BPM** half-time.
+
+## 2. Progression
+Start from the minor singer/songwriter loop, then color it:
+- Plain: **i - VI - III - VII** = Fm - Db - Ab - Eb
+- Colored: **Fm9 - Dbmaj7 - Abmaj7 - Eb6**... and on the 2nd pass, swap Eb for **C7** (the major V from harmonic minor) to pull back to Fm.
+@chords Fm9 Dbmaj7 Abmaj7 Eb6 Fm9 Dbmaj7 Abmaj7 C7 :: beats=4 bpm=140 :: The 8-bar progression
+
+## 3. Bass / 808
+Roots on the downbeats, with slides into each new chord. At the very end the 808 plays **E** (the 3rd of C7 and the leading tone of F minor) right before the loop restarts on F.
+@play F1:3 F1:1 Db1:4 Ab1:3 Ab1:1 Eb1:4 F1:3 F1:1 Db1:4 Ab1:4 C2:3 E1:1 :: bpm=140 :: 808 roots with an E leading into F
+
+## 4. Melody (topline)
+**F minor pentatonic** (F Ab Bb C Eb) for the hook, with the raised 7th **E** over the C7 at the end. Motif twice, answer once (A A B).
+@play C5:1 Ab4:1 Bb4:2 C5:1 Ab4:1 F4:2 C5:1 Ab4:1 Bb4:2 Eb5:1 C5:1 Bb4:2 C5:1 Ab4:1 Bb4:2 C5:1 Ab4:1 F4:2 Ab4:1 Bb4:1 C5:2 E4:2 F4:2 :: bpm=140 :: Pentatonic hook ending on E -> F
+
+## 5. Drums and form
+Half-time snare on 3, hats in 8ths with a 1/16-triplet roll at the end of bars 4 and 8, the kick following the 808. Something changes every 4 bars.
+@grid kick=x.........x..x.. snare=........x....... hat=x.x.x.x.x.x.x.x. hat/t=..................xxxxxx :: bpm=140 :: The drum bar (roll on the last beat)
+
+?mc Why does the 2nd pass end on C7 instead of Eb?
+* C7 is the major V of F minor (from harmonic minor): it pulls strongly back to Fm
+- Eb is out of key
+- C7 is the relative major
+- To modulate to C major
+= C7 contains E, the leading tone of F.
+
+?mc What scale is the hook built on?
+* F minor pentatonic (plus E over C7)
+- F major
+- F Lydian
+- F whole-tone
+= F Ab Bb C Eb, with the leading tone E at the end.
+
+?mc Where should the hat roll go in this 8-bar section?
+* At the end of bars 4 and 8, leading into the next phrase
+- On beat 1 of every bar
+- Only in bar 1
+- In bar 6
+= Fills set up the next 4-bar group.
+
+## You made it
+That's the whole journey: notes, rhythm, scales, intervals, chords, functions, melody, voice leading, form, modes, chromatic harmony, jazz, advanced rhythm, counterpoint and post-tonal theory, all pointed at making better music. Keep your **Daily Review** going, run the **PRACTICE** drills on HARD, and use the **TOOLS** tab as your theory sidekick while you produce.
+@drag chords Fm9 Dbmaj7 Abmaj7 Eb6 Fm9 Dbmaj7 Abmaj7 C7 :: beats=4 bpm=140 :: Drag the progression into FL and finish the beat
+
+#TAKEAWAYS
+- Pick a key and mood, color a proven loop, end phrases with a strong V.
+- 808 on roots with leading-tone approaches; pentatonic hooks in A A B form.
+- Change something every 4 bars. Keep reviewing: theory sticks through use.

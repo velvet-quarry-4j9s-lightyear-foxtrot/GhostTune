@@ -1,0 +1,204 @@
+#UNIT 5 | Intervals | BEGINNER | Naming the distance between any two notes, by sight and by ear
+
+#LESSON 5.1 | Interval size: count the letters | 7
+An **interval** is the distance between two notes. Every chord, melody and harmony is made of intervals, so this unit is a big one.
+
+Intervals have two parts: a **number** (size) and a **quality** (major, minor, perfect...). Start with the number.
+
+## Count letters, including both ends
+C up to E: **C** D **E** = 3 letters, so it's a **3rd**. C up to G: C D E F G = 5 letters, a **5th**. The same note twice is a **unison** (1st); eight letters is an **octave** (8th).
+@interval C4 E4 :: C to E: a 3rd
+@interval C4 G4 :: C to G: a 5th
+
+> WATCH OUT: Sharps and flats never change the number. C to E, C to Eb and C to E# are all 3rds, because the letters are C and E.
+
+?mc What's the interval number from D up to A?
+* 5th
+- 4th
+- 6th
+- 3rd
+= D E F G A = five letters.
+
+?mc What's the interval number from F up to Db?
+* 6th
+- 5th
+- 7th
+- 4th
+= F G A B C D = six letters (the flat doesn't matter).
+
+---
+## Melodic and harmonic
+Played one after the other, an interval is **melodic**. Played together, it's **harmonic**. Same interval, two sounds worth learning.
+@interval E4 B4 :: E up to B (a 5th): melodic, then harmonic
+
+?mc G up to the next E is a...
+* 6th
+- 5th
+- 7th
+- 3rd
+= G A B C D E = 6 letters.
+
+?mc B down to the next E (below it) is a...
+* 5th
+- 4th
+- 6th
+- 3rd
+= Count from the lower note: E F G A B = 5 letters.
+
+#TAKEAWAYS
+- Interval **number** = letters from bottom to top, counting both.
+- Accidentals never change the number.
+- **Melodic** = one after the other; **harmonic** = together.
+
+#LESSON 5.2 | Interval quality | 10
+Two 3rds can sound completely different: C-E is bright, C-Eb is dark. **Quality** tells them apart, and it comes from counting half steps.
+
+## The two families
+- **Perfect** intervals: unison, 4th, 5th, octave. Their quality is **P** (perfect).
+- **Major/minor** intervals: 2nds, 3rds, 6ths, 7ths. Major (**M**) is one half step bigger than minor (**m**).
+- Make any interval a half step bigger than major or perfect: **augmented** (A). A half step smaller than minor or perfect: **diminished** (d).
+
+## The half-step table
+- **m2** = 1 | **M2** = 2
+- **m3** = 3 | **M3** = 4
+- **P4** = 5
+- **A4 / d5** (the **tritone**) = 6
+- **P5** = 7
+- **m6** = 8 | **M6** = 9
+- **m7** = 10 | **M7** = 11
+- **P8** = 12
+@play C4:0.6 C#4:0.6 C4:0.6 D4:0.6 C4:0.6 Eb4:0.6 C4:0.6 E4:0.6 C4:0.6 F4:0.6 C4:0.6 F#4:0.6 C4:0.6 G4:0.6 :: bpm=100 :: From C: m2, M2, m3, M3, P4, tritone, P5
+
+?mc How many half steps are in a perfect 5th?
+* 7
+- 5
+- 6
+- 8
+= P5 = 7 half steps (P4 = 5).
+
+?mc A major 3rd has how many half steps?
+* 4
+- 3
+- 5
+- 2
+= M3 = 4, m3 = 3.
+
+---
+## The major-scale shortcut
+Imagine the **major scale of the bottom note**. If the top note is in that scale, the interval is **major** (2, 3, 6, 7) or **perfect** (1, 4, 5, 8). One half step smaller than major = minor.
+- E up to G#: G# is in E major, so it's a **major 3rd**.
+- E up to G: one half step smaller, so **minor 3rd**.
+@interval E4 G#4 :: E to G#: major 3rd (G# is in E major)
+@interval E4 G4 :: E to G: minor 3rd
+
+?name interval E4 C5 :: Name the interval.
+
+?name interval A3 F#4
+
+?name interval B3 F4 :: This one's sneaky. Count letters, then half steps.
+
+?name interval random 10 :: A random one.
+
+?name interval random 13
+
+#TAKEAWAYS
+- Perfect: 1, 4, 5, 8. Major/minor: 2, 3, 6, 7.
+- Know the half steps: m3 3, M3 4, P4 5, tritone 6, P5 7.
+- Shortcut: if the top note is in the bottom note's major scale, it's major or perfect.
+
+#LESSON 5.3 | Inversions and compound intervals | 8
+## Flipping an interval
+Move the bottom note up an octave (or the top note down) and you **invert** the interval. Two rules:
+- The numbers add up to **9**: a 3rd becomes a 6th, a 2nd becomes a 7th, a 4th becomes a 5th.
+- The quality flips: **major becomes minor**, **augmented becomes diminished**, **perfect stays perfect**.
+@play C4:1 E4:1 E4:1 C5:1 :: bpm=90 :: C up to E (major 3rd), then E up to C (minor 6th)
+
+> MEMORY TRICK: "Nine and flip." M3 inverts to m6, P4 to P5, A4 to d5.
+
+?mc What's the inversion of a major 2nd?
+* Minor 7th
+- Major 7th
+- Minor 2nd
+- Perfect 7th
+= 2 + 7 = 9, major flips to minor.
+
+?mc What does a perfect 4th invert to?
+* Perfect 5th
+- Diminished 5th
+- Augmented 5th
+- Perfect 4th
+= 4 + 5 = 9; perfect stays perfect.
+
+---
+## Compound intervals
+Intervals bigger than an octave are **compound**. A **9th** = an octave + a 2nd, an **11th** = octave + 4th, a **13th** = octave + 6th. These names come back when you build extended chords (Cmaj9, C13) in Unit 8.
+@interval C4 D5 :: C to D an octave up: a major 9th
+
+?mc A major 10th is an octave plus a...
+* Major 3rd
+- Major 2nd
+- Perfect 4th
+- Major 6th
+= Subtract 7 from the number: 10 - 7 = 3.
+
+?name interval C4 E5 :: Name it (it's bigger than an octave).
+
+#TAKEAWAYS
+- Inversions add up to **9** and flip the quality (perfect stays perfect).
+- Compound intervals: subtract **7** to find the simple interval (9th = 2nd + octave).
+- 9ths, 11ths and 13ths are the chord extensions you'll use later.
+
+#LESSON 5.4 | Hearing intervals | 10
+Being able to **hear** an interval is the skill that lets you figure out melodies and 808 lines by ear. The classic trick is to tie each interval to a song you already know.
+
+## Reference songs (going up)
+- **m2**: the "Jaws" theme
+- **M2**: "Happy Birthday" (the first two different notes: "Hap-py **Birth**")
+- **m3**: "Seven Nation Army", "O Canada"
+- **M3**: "When the Saints Go Marching In"
+- **P4**: "Here Comes the Bride", "Amazing Grace"
+- **Tritone**: "The Simpsons" theme
+- **P5**: "Twinkle Twinkle Little Star", the "Star Wars" theme
+- **M6**: "My Bonnie Lies Over the Ocean"
+- **M7**: "Take On Me" (the chorus leap)
+- **P8**: "Somewhere Over the Rainbow"
+
+> EAR: The best reference songs are the ones **you** know by heart. Pick a song you love for each interval and write it down. A personal list beats any textbook list.
+
+@play C4:1 F4:2 :: bpm=90 :: P4: "Here comes..."
+@play C4:1 G4:2 :: bpm=90 :: P5: "Twin-kle..."
+
+?ear interval M3 P4 P5 :: dir=up :: Which interval? (M3, P4 or P5)
+
+?ear interval M3 P4 P5 :: dir=up
+
+?ear interval M2 M3 P5 P8 :: dir=up
+
+---
+## Consonance and dissonance
+Some intervals sound stable and smooth (**consonant**), others clash and want to move (**dissonant**):
+- **Perfect consonances**: unison, octave, 5th. Hollow and strong (power chords are just roots and 5ths).
+- **Imperfect consonances**: 3rds and 6ths. Sweet; the sound of harmony.
+- **Dissonances**: 2nds, 7ths and the tritone. Tension that wants to resolve.
+- The **4th** is in between: consonant on its own, but treated as a dissonance above the bass in classical harmony.
+@chord C4 G4 :: P5: open, stable
+@chord C4 E4 :: M3: sweet
+@chord C4 B4 :: M7: crunchy tension
+
+?ear interval m3 M3 P5 m7 :: dir=harmonic :: Played together now: which one?
+
+?ear interval m2 m3 M3 P4 A4 P5 M6 m7 P8 :: dir=up :: The full set (going up).
+
+?mc Which of these intervals is a dissonance?
+* Minor 7th
+- Major 3rd
+- Perfect 5th
+- Major 6th
+= 2nds, 7ths and the tritone are dissonant.
+
+> PRODUCER: Two melodies a **3rd or 6th** apart always sound "harmonized". Stack a vocal or synth line a 3rd above itself (staying in key) for an instant harmony.
+
+#TAKEAWAYS
+- Tie each interval to a song **you** know.
+- Perfect consonances: 1, 5, 8. Imperfect: 3rds, 6ths. Dissonant: 2nds, 7ths, tritone.
+- Harmony lines usually move in 3rds or 6ths.

@@ -1,0 +1,176 @@
+#UNIT 8 | Seventh Chords and Extensions | INTERMEDIATE | The five 7th chords, diatonic 7ths, how V7 resolves, 9ths, 11ths, 13ths, sus, add and 6 chords
+
+#LESSON 8.1 | The five seventh chords | 10
+Add one more 3rd on top of a triad and you get a **seventh chord**: root, 3rd, 5th, 7th. Sevenths are the sound of R&B, jazz, neo-soul and a lot of melodic trap.
+@chord C4 E4 G4 B4 :: Cmaj7
+
+## The five you need
+- **Major 7th (maj7)**: major triad + major 7th. Dreamy, lush. **C E G B**
+- **Dominant 7th (7)**: major triad + minor 7th. Bluesy, wants to resolve. **C E G Bb**
+- **Minor 7th (m7)**: minor triad + minor 7th. Smooth, mellow. **C Eb G Bb**
+- **Half-diminished (m7b5, ø7)**: diminished triad + minor 7th. Dark, searching. **C Eb Gb Bb**
+- **Diminished 7th (dim7, °7)**: diminished triad + diminished 7th. Suspense, horror-movie. **C Eb Gb Bbb**
+@chord C4 E4 G4 B4 :: maj7
+@chord C4 E4 G4 Bb4 :: 7 (dominant)
+@chord C4 Eb4 G4 Bb4 :: m7
+@chord C4 Eb4 Gb4 Bb4 :: m7b5 (half-diminished)
+@chord C4 Eb4 Gb4 Bbb4 :: dim7
+
+> WATCH OUT: "C7" means **dominant** 7th (Bb), not major 7th. Major 7th must say "maj7" (or Δ7). This trips up everyone once.
+
+?mc What's the difference between Cmaj7 and C7?
+* Cmaj7 has B; C7 has Bb
+- Cmaj7 has Eb; C7 has E
+- C7 has an extra 9th
+- They're the same chord
+= maj7 = major 7th (B). 7 = minor 7th (Bb) on a major triad.
+
+?spell chord Ebmaj7
+
+?spell chord F#m7b5
+
+?spell chord Bb7
+
+?ear seventh maj7 7 m7 :: maj7, dominant 7 or m7?
+
+?ear seventh maj7 7 m7 m7b5 dim7
+
+#TAKEAWAYS
+- maj7 (M3 P5 M7), 7 (M3 P5 m7), m7 (m3 P5 m7), m7b5 (m3 d5 m7), dim7 (m3 d5 d7).
+- **C7 = dominant** (Bb). Major 7th needs "maj7".
+- Sevenths = the color of R&B, jazz and neo-soul.
+
+#LESSON 8.2 | Sevenths in a key | 9
+Stack four notes on every degree of the major scale and you get the diatonic 7th chords:
+
+**Imaj7 - ii7 - iii7 - IVmaj7 - V7 - vi7 - viiø7**
+@roman Imaj7 ii7 iii7 IVmaj7 V7 vi7 viiø7 :: key=C beats=2 :: C major: Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bm7b5
+
+Only **one** dominant 7th lives in a major key: **V7**. That's why a dominant 7th chord points so strongly to a key.
+
+In minor (with the harmonic-minor V): **i7 - iiø7 - IIImaj7 - iv7 - V7 - VImaj7 - vii°7**
+@roman i7 iiø7 IIImaj7 iv7 V7 VImaj7 vii°7 :: key=A minor beats=2 :: A minor (harmonic V)
+
+?mc In a major key, which degree has the only dominant 7th chord?
+* V
+- I
+- IV
+- ii
+= V7 is the only dominant 7th in a major key.
+
+?mc What 7th chord is built on degree 2 of a major key?
+* Minor 7th (ii7)
+- Dominant 7th
+- Half-diminished
+- Major 7th
+= ii7: e.g. Dm7 in C.
+
+?name roman Am7 :: key=C
+
+?name roman Fmaj7 :: key=C
+
+---
+## The neo-soul staple: ii7 - V7 - Imaj7
+Sevenths make even simple progressions sound rich. Compare these:
+@roman ii V I :: key=F beats=2 :: Triads: Gm - C - F
+@roman ii7 V7 Imaj7 :: key=F beats=2 :: Sevenths: Gm7 - C7 - Fmaj7
+@roman Imaj7 vi7 ii7 V7 :: key=Eb beats=2 :: A smooth R&B turnaround in Eb
+
+?ear progression ii7-V7-Imaj7 | Imaj7-vi7-ii7-V7 | Imaj7-IVmaj7-Imaj7-IVmaj7 :: Which one?
+
+?build chord Dm7 :: Play Dm7.
+
+#TAKEAWAYS
+- Major: **Imaj7 ii7 iii7 IVmaj7 V7 vi7 viiø7**.
+- The only dominant 7th in a major key is **V7**.
+- ii7 - V7 - Imaj7 is the backbone of jazz and R&B.
+
+#LESSON 8.3 | How the dominant 7th resolves | 9
+The V7 chord contains a **tritone** between its **3rd** (the leading tone, degree 7) and its **7th** (degree 4). In G7 that's **B and F**. A tritone is the most unstable interval there is, and it resolves in a very specific way:
+- The **leading tone** (B) goes **up** a half step to the tonic (C).
+- The **7th** (F) goes **down** a step to the 3rd of the tonic chord (E).
+@chords G7 C :: beats=2 :: G7 to C: B rises to C, F falls to E
+@chord B3 F4 :: The tritone inside G7: B and F
+
+> REMEMBER: In classical voice leading, **7ths resolve down by step**. Always. It's one of the most dependable rules there is.
+
+?mc In G7 resolving to C, where does F (the 7th) go?
+* Down a half step to E
+- Up to G
+- Up a half step to F#
+- It stays on F
+= The chordal 7th resolves down by step.
+
+?mc Which two notes of G7 form the tritone?
+* B and F
+- G and D
+- G and B
+- D and F
+= The 3rd (B) and the 7th (F).
+
+---
+## Secondary sound: the dim7 shortcut
+The diminished 7th (vii°7) contains **two** tritones, which makes it even more urgent. In A minor, G#°7 (G# B D F) resolves to A minor with every voice moving by step.
+@chords G#dim7 Am :: beats=2 :: vii°7 to i in A minor
+
+?ear progression V7-I | V7-vi | IV-I :: Which resolution do you hear?
+
+?build chord G7 :: Play G7.
+
+#TAKEAWAYS
+- V7 has a **tritone** between its 3rd and 7th.
+- Leading tone goes **up** to 1; the 7th goes **down** to 3.
+- vii°7 has two tritones: an even stronger pull.
+
+#LESSON 8.4 | 9ths, 11ths, 13ths, sus, add and 6 | 11
+Keep stacking 3rds past the 7th and you get **extensions**: the **9th** (= the 2nd an octave up), **11th** (= the 4th) and **13th** (= the 6th). They add color without changing the chord's job.
+@chord C3 E3 G3 B3 D4 :: Cmaj9: C E G B D
+@chord C3 Eb3 G3 Bb3 D4 :: Cm9: C Eb G Bb D
+@chord C3 E3 Bb3 D4 A4 :: C13 (common voicing: root, 3rd, 7th, 9th, 13th)
+
+## Rules of thumb
+- Extended chords imply the 7th: **C9** = C7 + 9 (dominant). **Cmaj9** = Cmaj7 + 9. **Cm9** = Cm7 + 9.
+- The **5th** is the first note to leave out; it adds little color.
+- On major and dominant chords the natural **11th** clashes with the 3rd, so players usually skip it, use **sus4**, or raise it to **#11**.
+
+## Add, sus and 6
+- **add9** (C E G D): a triad plus a 9th, **no 7th**. Shimmery pop and emo.
+- **sus2 / sus4**: no 3rd at all (C D G / C F G).
+- **6** (C E G A) and **m6** (C Eb G A): sweet and vintage. **6/9** (C E G A D): jazzy, final-sounding.
+@chords Cadd9 Gadd9 Am7 Fmaj7 :: beats=2 :: Pop and emo colors
+@chords C6/9 Am9 Dm9 G13 :: beats=2 :: Jazzy extensions
+
+?mc Which note is the 9th of C?
+* D
+- B
+- E
+- A
+= 9th = 2nd an octave up: D.
+
+?mc What's the difference between Cadd9 and C9?
+* Cadd9 has no 7th; C9 includes Bb
+- Cadd9 has a minor 3rd
+- C9 has no 3rd
+- They're the same chord
+= add9 = triad + 9. C9 = dominant 7th + 9.
+
+?spell chord Fmaj9
+
+?spell chord Am9
+
+---
+## Producer voicings
+On keys, the **shell voicing** (root + 3rd + 7th) carries the chord's identity. Add the 9th on top for instant neo-soul. Keep thick stacks above about **C3**: close intervals lower down turn to mud.
+@chord F2 A3 E4 G4 :: Fmaj9 voiced: root low, then 3rd, 7th, 9th
+@chord D3 C4 F4 A4 E5 :: Dm9 voiced wide: root, 7th, 3rd, 5th, 9th
+
+> PRODUCER: In GhostChords, the ALL CHORDS tab lists maj9, m9, 9, add9 and 6/9 for every root. Swap a triad for its 9th version and a basic loop instantly sounds expensive.
+
+?build chord Cmaj7 :: Play Cmaj7.
+
+?ear chord major minor add9 6 :: Triad, add9 or 6?
+
+#TAKEAWAYS
+- 9 = 2, 11 = 4, 13 = 6 (an octave up). Extensions imply the 7th.
+- Drop the **5th** first; avoid the natural 11 over a major 3rd.
+- **add9** = no 7th. **sus** = no 3rd. **6/9** = jazzy and final.

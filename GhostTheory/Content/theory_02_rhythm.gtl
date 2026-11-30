@@ -1,0 +1,219 @@
+#UNIT 2 | Rhythm and Meter | BEGINNER | Beat, tempo, note values, time signatures, dots, ties, triplets, syncopation and swing
+
+#LESSON 2.1 | Beat and tempo | 6
+The **beat** is the steady pulse you nod your head to. **Tempo** is how fast the beats go, measured in **BPM** (beats per minute). At 60 BPM there's exactly one beat per second; at 120 BPM, two per second.
+@rhythm q q q q q q q q :: bpm=60 countin=0 :: 60 BPM: one beat per second
+@rhythm q q q q q q q q :: bpm=120 countin=0 :: 120 BPM: twice as fast
+
+## Genres live at tempos
+- **Boom bap**: about 85-95 BPM
+- **Trap, drill, plugg**: about 130-160 BPM, usually felt **half-time** (more on that soon)
+- **Rage and hyperpop**: about 150-180 BPM
+- **Lo-fi**: about 70-90 BPM
+
+?tap q q q q :: bpm=90 :: Tap the beat back: four steady quarter notes at 90 BPM.
+
+?mc At 120 BPM, how many beats happen in one second?
+* 2
+- 1
+- 120
+- 4
+= 120 beats per 60 seconds = 2 beats per second.
+
+---
+## Strong and weak beats
+Beats group into **bars** (also called measures). In most music, beats come in groups of four, and **beat 1** (the downbeat) feels strongest. Count "**1** 2 3 4, **1** 2 3 4".
+@grid kick=x...x...x...x... hat=x.x.x.x.x.x.x.x. snare=....x.......x... :: bpm=95 :: A basic beat: kick on every beat, snare on 2 and 4
+
+> PRODUCER: In FL Studio, one bar of 4/4 = 16 steps in the Channel Rack, so each beat is 4 steps. Snares on "2 and 4" sit on steps 5 and 13.
+
+?mc In a 16-step FL pattern of 4/4, which steps are beats 2 and 4?
+* Steps 5 and 13
+- Steps 2 and 4
+- Steps 8 and 16
+- Steps 4 and 12
+= Each beat is 4 steps: beat 1 = step 1, beat 2 = step 5, beat 3 = step 9, beat 4 = step 13.
+
+#TAKEAWAYS
+- The **beat** is the pulse; **tempo** is its speed in BPM.
+- Beats group into **bars**; beat 1 is the strongest.
+- One bar of 4/4 = **16 steps** in FL (4 per beat).
+
+#LESSON 2.2 | Note values and rests | 8
+Rhythm is written with **note values**: each one lasts a set fraction of the others. When the quarter note gets one beat (as it does in 4/4):
+
+- **Whole note** = 4 beats
+- **Half note** = 2 beats
+- **Quarter note** = 1 beat
+- **Eighth note** = 1/2 beat (two per beat)
+- **Sixteenth note** = 1/4 beat (four per beat)
+- **32nd note** = 1/8 beat (eight per beat: trap hi-hat rolls)
+
+@rhythm w h h q q q q :: bpm=90 :: Whole, two halves, four quarters
+@rhythm e e e e e e e e s s s s s s s s s s s s s s s s :: bpm=90 :: Eighths, then sixteenths
+
+Each value is exactly half of the one before it. That's the whole system.
+
+?mc How many sixteenth notes fit in one quarter note?
+* 4
+- 2
+- 8
+- 16
+= Quarter = 2 eighths = 4 sixteenths.
+
+?mc In 4/4, how many beats does a half note last?
+* 2
+- 1
+- 4
+- 1/2
+= Half note = 2 beats (half of a whole note).
+
+---
+## Counting subdivisions
+Musicians count eighths as "**1** & **2** & **3** & **4** &" and sixteenths as "**1** e & a **2** e & a...". Saying the syllables out loud is the fastest way to lock in a rhythm.
+@rhythm s s s s s s s s q q :: bpm=80 :: "1 e & a 2 e & a 3 4"
+
+## Rests
+Every note value has a matching **rest**: silence for the same length. A quarter rest is one beat of silence. Rests are as important as notes: the gaps are what make a groove bounce.
+@rhythm q rq q rq e e rq q rq :: bpm=90 :: Notes and rests
+
+?tap q e e q q :: bpm=80 :: Tap it back: quarter, two eighths, quarter, quarter.
+
+?tap e e q e e q :: bpm=80
+
+?mc How long is a quarter rest in 4/4?
+* 1 beat of silence
+- 1/4 beat of silence
+- 4 beats of silence
+- It has no length
+= A rest lasts exactly as long as the note value it matches.
+
+#TAKEAWAYS
+- Whole 4, half 2, quarter 1, eighth 1/2, sixteenth 1/4, 32nd 1/8 (beats in 4/4).
+- Count "1 & 2 &" for eighths and "1 e & a" for sixteenths.
+- **Rests** are silence with the same lengths.
+
+#LESSON 2.3 | Time signatures | 8
+A **time signature** sits at the start of the music as two stacked numbers:
+- The **top** number = how many beats in each bar.
+- The **bottom** number = which note value gets the beat (4 = quarter note, 8 = eighth note, 2 = half note).
+
+So **4/4** = four quarter-note beats per bar. It's so common it's called **common time**. Almost every rap, pop and R&B song is in 4/4.
+
+## Simple meters
+- **4/4**: 1 2 3 4. Nearly everything.
+- **3/4**: 1 2 3. Waltzes, some ballads and sad songs.
+- **2/4**: 1 2. Marches, polkas.
+@rhythm q q q q q q q q q :: bpm=110 countin=3 bar=3 :: 3/4: listen for groups of three (1 2 3, 1 2 3, 1 2 3)
+
+?mc What does the bottom 4 in a 3/4 time signature mean?
+* The quarter note gets the beat
+- There are 4 beats in a bar
+- Play 4 times
+- Four-bar phrases
+= Bottom number = beat unit. 3/4 = three quarter-note beats per bar.
+
+---
+## Compound meters
+In **simple** meters each beat splits into **two**. In **compound** meters each beat splits into **three**. **6/8** has two big beats per bar, each made of three eighth notes: "**1** 2 3 **4** 5 6".
+@rhythm e e e e e e e e e e e e :: bpm=180 countin=6 :: 6/8: feel it as two big beats (ONE two three FOUR five six)
+
+> EAR: 6/8 sways or rolls (think slow jams with a triplet feel, or "House of the Rising Sun"). 3/4 has three equal beats. Same six eighths, totally different feel.
+
+?mc In 6/8 time, how many main beats does each bar have?
+* 2 (each split into three eighths)
+- 6
+- 3
+- 8
+= 6/8 is compound duple: two dotted-quarter beats, each divided into three.
+
+?mc Which time signature is used by almost all hip-hop and pop?
+* 4/4
+- 3/4
+- 6/8
+- 7/8
+= 4/4 (common time).
+
+#TAKEAWAYS
+- Top number = beats per bar; bottom = the note value that gets the beat.
+- **Simple** meters split beats in 2 (2/4, 3/4, 4/4). **Compound** meters split them in 3 (6/8).
+- 4/4 is **common time**: the default for hip-hop, pop and R&B.
+
+#LESSON 2.4 | Dots, ties and triplets | 9
+## Dotted notes
+A **dot** after a note adds **half its value**. A dotted quarter = 1 + 1/2 = **1.5 beats**. A dotted eighth = 1/2 + 1/4 = **3/4 of a beat**. Dotted rhythms give a lopsided, pushing feel.
+@rhythm q. e q. e q q :: bpm=90 :: Dotted quarter + eighth: "long, short"
+
+## Ties
+A **tie** (a curved line between two notes of the same pitch) joins them into one longer note. Ties let a note ring across a bar line or across a beat.
+
+?mc How many beats does a dotted half note last in 4/4?
+* 3
+- 2.5
+- 4
+- 1.5
+= Half (2) + half of that (1) = 3 beats.
+
+?tap q. e q q :: bpm=80 :: Tap the dotted rhythm back.
+
+---
+## Triplets
+A **triplet** squeezes **three** notes into the space normally taken by **two**. Eighth-note triplets put three even notes in one beat. Sixteenth-note triplets put six in one beat.
+@rhythm e e e e q3 q3 q3 e3 e3 e3 e3 e3 e3 :: bpm=80 :: Eighths, then quarter-note triplets (3 over 2 beats), then eighth-note triplets
+
+> PRODUCER: Trap hi-hat rolls are mostly **1/16 triplets** (six per beat) and **1/32 notes** (eight per beat). In FL's piano roll set the snap to "1/6 beat" for 1/16 triplets, or "1/2 step" for 32nds.
+
+@grid hat=x.x.x.x.x.x.x.x. hat/t=......xxxxxx............ snare=....x.......x... kick=x.........x..... :: bpm=140 :: A hat pattern with a 1/16-triplet roll on beat 2 (top lane: normal 8ths, second lane: the roll)
+
+?mc An eighth-note triplet fits how many notes into one beat?
+* 3
+- 2
+- 4
+- 6
+= Three in the space of two eighths = three per beat.
+
+?tap e3 e3 e3 q e3 e3 e3 q :: bpm=70 :: Tap the triplets.
+
+#TAKEAWAYS
+- A **dot** adds half the note's value (dotted quarter = 1.5 beats).
+- A **tie** joins two notes into one longer note.
+- **Triplets** fit 3 notes where 2 would go. Trap rolls: 1/16 triplets and 1/32s.
+
+#LESSON 2.5 | Syncopation, swing and half-time | 9
+## Syncopation
+**Syncopation** means accenting what's normally weak: the "&" or "e" between beats, or holding a note over a strong beat. It's the bounce in almost every groove you like.
+@rhythm e q e q q :: bpm=90 :: Syncopated: the notes land between the beats
+@grid kick=x..x..x...x..... snare=....x.......x... hat=x.x.x.x.x.x.x.x. :: bpm=95 :: A syncopated kick: hits on "1", "the a of 1", "&2"...
+
+?tap e q e q q :: bpm=80 :: Tap the syncopated rhythm. Count "1 & 2 & 3 & 4 &" in your head.
+
+---
+## Swing
+**Swing** makes pairs of eighths (or sixteenths) **long-short** instead of even. Full swing is close to a triplet feel: the first note takes 2/3 of the beat, the second 1/3.
+@rhythm q3 e3 q3 e3 q3 e3 q3 e3 :: bpm=90 :: Swung eighths (long-short)
+@rhythm e e e e e e e e :: bpm=90 :: Straight eighths (even) for comparison
+
+> FL STUDIO: The Channel Rack has a **Swing** knob (and the piano roll's quantize has a swing amount). 10-25% swing on hats loosens a beat without sounding "jazzy".
+
+## Half-time and double-time
+**Half-time** puts the snare on beat **3** instead of 2 and 4, so a 140 BPM beat feels like 70. That's the classic trap feel: fast hats, slow body.
+@grid kick=x.........x..... snare=........x....... hat=x.x.x.x.x.x.x.x. :: bpm=140 :: Half-time: snare only on beat 3
+
+?mc A trap beat is at 140 BPM with the snare on beat 3 of each bar. How does it feel?
+* Half-time: like 70 BPM
+- Double-time: like 280 BPM
+- Exactly 140 BPM with snares on 2 and 4
+- 3/4 time
+= Snare on 3 = half-time feel, so the groove feels half as fast as the BPM.
+
+?mc What does swing do to a pair of eighth notes?
+* Makes them long-short instead of even
+- Makes them both shorter
+- Turns them into a triplet of three
+- Moves both onto the beat
+= Swing lengthens the first note and shortens the second.
+
+#TAKEAWAYS
+- **Syncopation** = accents off the beat.
+- **Swing** = long-short pairs (close to a triplet feel at full swing).
+- **Half-time** = snare on beat 3: the groove feels half the BPM.

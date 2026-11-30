@@ -1,0 +1,141 @@
+#UNIT P8 | GhostMix | INTERMEDIATE | The channel strip on every track: presets, Auto Level, the seven knobs, every module, and ASSIST
+
+#LESSON P8.1 | Setup, presets and Auto Level | 9
+GhostMix goes in the **first slot of every mixer track** (on vocals: GhostTune first, then GhostMix).
+
+## 1. ON THIS CHANNEL
+Pick what's on the track and the whole chain loads (built from the idowhatever FL template). 24 presets:
+- **Drums**: Kick, Snare, Clap, Hi-Hats, Open Hat / Cymbals, Percussion, Drum Bus
+- **Bass**: 808, Bass
+- **Vocals**: Lead Vocal, Backing Vocals, Ad-libs, Vocal Bus
+- **Music**: Piano / Keys, Synth Lead, Pad, Bells / Pluck, Guitar, Strings, Full Beat (2-track), FX / Risers, Music Bus
+- **Master**, and **Blank** (everything off)
+
+## 2. ARTIST SOUND and STYLE
+**ARTIST SOUND** (19 vibes, same list as GhostTune) sets the full vocal chain on vocal channels, and only the vibe (saturation, space, top end) on others. **STYLE**: PTOWN GHOST (your template), Clean, Bright & Modern, Dark & Heavy.
+
+## 3. AUTO LEVEL
+Play the **loudest part** and press **AUTO LEVEL** (it listens for about 9 seconds):
+- **Step 1** sets the **Input Trim** so every preset's compressor sees about **-20 LUFS**.
+- **Step 2** sets the **Output** so the channel sits at its **target**: e.g. Lead Vocal **-22 LUFS**, 808 **-22.5**, Kick **-23.5**, Hi-Hats **-31**. These leave the master headroom.
+- On the **Master** preset it drives the limiter to the **Master Target** instead (default **-11 LUFS**, range -16 to -6).
+
+> REMEMBER: Leave FL's mixer faders at their default (0 dB) and let Auto Level do the gain staging. Then ride faders for the final balance.
+
+?mc What does AUTO LEVEL's first step set?
+* The Input Trim, so the compressor sees about -20 LUFS
+- The reverb amount
+- The master limiter ceiling
+- The Duck Depth
+= Step 1 = trim (input), step 2 = output to the target.
+
+?mc On the Master preset, what does Auto Level do?
+* Drives the limiter to the Master Target (default -11 LUFS)
+- Turns on the de-esser
+- Mutes the 808
+- Sets the trim to -20 LUFS only
+= Master: limiter drive to the target loudness.
+
+#TAKEAWAYS
+- First slot on every track; pick **ON THIS CHANNEL** (24 presets).
+- ARTIST SOUND for vocal chains; STYLE for overall flavor.
+- **AUTO LEVEL** on the loudest part: trim to -20 LUFS, output to the preset's target.
+
+#LESSON P8.2 | The seven knobs and every module | 12
+## The seven knobs (MIX page)
+Each is an **offset from the preset** (center = the preset; double-click resets):
+- **Punch** (-100 to +100): transient shaper plus a slower compressor attack.
+- **Body**: low shelf up to **+/-4 dB**, plus low-mid.
+- **Bright**: high shelf up to **+/-4 dB**, plus presence **+/-1.5 dB**.
+- **Smooth**: compressor threshold down up to **8 dB**, plus more de-essing.
+- **Grit** (0-100): up to **+18 dB** of saturation drive.
+- **Space**: reverb and delay amount.
+- **Width**: stereo width.
+Meters: input, output, gain reduction, and 3-second loudness against the target. **A/B COMPARE** plays the untouched input, delay- and loudness-matched.
+
+## EQ & DYNAMICS
+- **Gate**: Threshold (-80 to 0 dB), Range (0-40 dB).
+- **Low Cut**: 20-1000 Hz, 12/24/48 dB/oct. **High Cut**: 1-22 kHz.
+- **EQ**: Low Shelf (30-500 Hz, +/-12 dB), Low-Mid bell (80-2000 Hz, Q 0.3-6), High-Mid bell (500 Hz-12 kHz, Q 0.3-6), High Shelf (2-18 kHz).
+- **De-Esser**: Freq 3-12 kHz (6.5 kHz default), Amount 0-100%.
+- **Compressor**: Threshold (-60 to 0 dB), Ratio, Attack (0.1-100 ms), Release (10-1000 ms), Makeup (0-24 dB), **Comp Mix** (parallel, 0-100%).
+- **Transient Shaper**: Attack Punch and Sustain (-100 to +100).
+
+## COLOR & SPACE
+- **Saturation**: Tape, Tube, Fuzz, Hard Clip; Drive (0-36 dB, loudness-matched); Mix.
+- **Stereo**: Mono switch, **Stereo Width** (0-200%), Pan, **Mono Bass** (Off, below 80, 120, 150 or 200 Hz).
+- **Reverb** (convolution): Plate, Room, Hall, Drown (dark); Amount, Pre-delay (0-250 ms), Tone (1-16 kHz).
+- **Delay** (synced 1/32 to 1 bar incl. dotted and triplets): Feedback (0-95%), Amount, Tone, Ping-Pong.
+
+## OUTPUT
+- **Sidechain Duck**: Depth (0-12 dB), Release (30-500 ms), **Duck Source**: Sidechain input or **Linked: Kick** (no routing: it follows whichever GhostMix is set to Kick).
+- **Multiband** compressor: 3 bands split at **150 Hz** and **4 kHz**, each with a threshold (-40 to 0 dB).
+- **Clipper**: Clip Amount (0-6 dB). **Limiter**: Ceiling (-3 to 0 dBTP, true peak), Drive (0-24 dB), Release (20-500 ms), Master Target.
+- **Output** (-24 to +24 dB).
+
+?mc Which knob adds saturation drive?
+* Grit (up to +18 dB)
+- Body
+- Space
+- Smooth
+= Grit = saturation drive.
+
+?mc What's the easiest way to duck the 808 with the kick?
+* Set the 808's Duck Source to "Linked: Kick" and turn on Sidechain Duck
+- Turn up the reverb on the kick
+- Set Mono Bass to 200 Hz on the kick
+- Lower the 808's Low Cut
+= Linked duck follows the Kick's GhostMix with no FL routing.
+
+?mc Where are the multiband compressor's crossovers?
+* 150 Hz and 4 kHz
+- 80 Hz and 8 kHz
+- 300 Hz and 3 kHz
+- 1 kHz only
+= Three bands: below 150 Hz, 150 Hz-4 kHz, above 4 kHz.
+
+> PRODUCER: Typical starting moves: **808**: Mono Bass 120 Hz, Duck 4-6 dB, 90-100 ms release. **Lead vocal**: Low Cut 80-100 Hz, De-Esser 50%, Comp Mix 70-100%. **Master**: Clipper 2-3 dB before the limiter, Ceiling -1 dBTP.
+
+#TAKEAWAYS
+- Seven knobs are **offsets** from the preset: Punch, Body, Bright, Smooth, Grit, Space, Width.
+- Modules: gate, filters, 4-band EQ, de-esser, compressor (with mix), transient shaper, saturation, stereo, reverb, delay, duck, multiband, clipper, limiter.
+- **A/B COMPARE** is level-matched: judge tone, not volume.
+
+#LESSON P8.3 | ASSIST: the mix doctor | 10
+The teal **ASSIST** tab analyzes every GhostMix in your project and turns their knobs for you when you press APPLY.
+
+## How to use it
+1. GhostMix on every track (each set to what's on it), and GhostMix with the **Master** preset on FL's Master.
+2. Open the Master GhostMix > **ASSIST**. Optional: load or drag in **1-3 reference songs**. Without references it compares with a built-in rap/trap balance.
+3. Press **ANALYZE** and play the busiest part (the hook). It captures every track at once for **8, 12 or 20 seconds**.
+4. Read the **SUGGESTIONS**, tick what you want, press **APPLY**. **HEARING: BEFORE / AFTER** flips between old and new settings; **UNDO** puts everything back.
+5. Fixes land in each track's own ASSIST tab: **3 fix bands** (separate from the preset EQ, max +/-6 dB from ASSIST). **Let ASSIST change this track** off = locked.
+
+## What it checks
+- **Kick vs 808**: during kick hits, how much of the 35-130 Hz low end is the 808 -> linked duck (3-8 dB).
+- **Vocal clarity**: the lead vocal's 1.6-5 kHz presence over the beat (aim for 4+ dB) -> boosts and makes room on the biggest maskers.
+- **Sibilance**, **levels vs each preset's target**, **tone vs the reference**, **loudness target**, **stereo bass** below 120 Hz, **width**.
+- **Scores**: Tonal balance, Loudness, Low end, Vocal clarity, Balance.
+
+## Extras on the Master
+- **TRANSLATION CHECK**: PHONE, EARBUDS, CAR, CLUB, MONO. Never saved and auto-off after 2 minutes, so you can't export with it on.
+- **SCAN SONG**: play the whole song; it checks that your hooks lift above the verses.
+
+?mc Where do you press ANALYZE?
+* In the ASSIST tab of the GhostMix on the Master track
+- On the kick's GhostMix
+- In GhostChords
+- In FL's mixer menu
+= The Master GhostMix runs the mix doctor for all linked tracks.
+
+?mc How do you stop ASSIST from ever changing your vocal track?
+* Turn off "Let ASSIST change this track" on that GhostMix
+- Delete GhostMix from the vocal
+- Turn on A/B COMPARE
+- Set Grit to 0
+= That's the per-track lock.
+
+#TAKEAWAYS
+- Master GhostMix > ASSIST > references (optional) > ANALYZE on the hook > APPLY.
+- Checks kick/808 clash, vocal clarity, sibilance, levels, tone, loudness, stereo bass, width.
+- BEFORE/AFTER, UNDO, per-track lock; translation check and SCAN SONG on the master.

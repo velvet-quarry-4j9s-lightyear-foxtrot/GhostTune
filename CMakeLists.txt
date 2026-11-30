@@ -84,3 +84,6 @@ add_subdirectory(GhostDub)
 
 # GhostSplit stem / drum splitter
 add_subdirectory(GhostSplit)
+
+# GhostTheory: music theory course + Ghost plugin lessons (embeds GhostSynth for the sound design lab)
+add_subdirectory(GhostTheory)

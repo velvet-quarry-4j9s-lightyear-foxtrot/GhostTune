@@ -269,4 +269,6 @@ void GhostSynthProcessor::setStateInformation (const void* data, int size)
 }
 
 juce::AudioProcessorEditor* GhostSynthProcessor::createEditor() { return new GhostSynthEditor (*this); }
+#ifndef GHOSTSYNTH_EMBEDDED   // GhostTheory compiles GhostSynth in for its sound design lab
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new GhostSynthProcessor(); }
+#endif

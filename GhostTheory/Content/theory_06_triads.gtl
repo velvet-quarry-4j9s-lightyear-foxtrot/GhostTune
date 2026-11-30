@@ -1,0 +1,182 @@
+#UNIT 6 | Triads | INTERMEDIATE | Major, minor, diminished and augmented chords, inversions, chords in a key, chord symbols
+
+#LESSON 6.1 | Building triads | 9
+A **chord** is three or more notes played together. The basic chord is the **triad**: three notes stacked in **3rds**. Take any note (the **root**), skip a letter, take the next (the **3rd**), skip a letter, take the next (the **5th**). C-E-G, D-F-A, G-B-D.
+@chord C4 E4 G4 :: C major: root C, 3rd E, 5th G
+
+## Four qualities
+The size of each 3rd decides the chord's quality:
+- **Major** = M3 + m3 (root to 5th = P5). Bright: **C E G**
+- **Minor** = m3 + M3 (root to 5th = P5). Dark: **C Eb G**
+- **Diminished** = m3 + m3 (root to 5th = d5). Tense, unstable: **C Eb Gb**
+- **Augmented** = M3 + M3 (root to 5th = A5). Dreamy, unresolved: **C E G#**
+@chord C4 E4 G4 :: Major
+@chord C4 Eb4 G4 :: Minor
+@chord C4 Eb4 Gb4 :: Diminished
+@chord C4 E4 G#4 :: Augmented
+
+> MEMORY TRICK: Major = big 3rd on the bottom. Minor = small 3rd on the bottom. Two smalls = diminished. Two bigs = augmented.
+
+?mc A triad with a minor 3rd on the bottom and a major 3rd on top is...
+* Minor
+- Major
+- Diminished
+- Augmented
+= m3 + M3 = minor.
+
+?ear chord major minor :: Major or minor?
+
+?ear chord major minor :: And this one?
+
+---
+## Spelling triads in any key
+Keep the letters stacked (every other letter), then adjust accidentals to get the right 3rds. **E major** = E G# B (G# because E to G# is a major 3rd). **F# minor** = F# A C#.
+
+?spell chord E :: How is E major spelled?
+
+?spell chord Bbm
+
+?spell chord F#dim
+
+?build chord D :: Play D major on the keyboard.
+
+?build chord Fm :: Play F minor.
+
+?ear chord major minor dim aug :: Which quality?
+
+#TAKEAWAYS
+- Triad = root + 3rd + 5th (stacked 3rds).
+- Major M3+m3, minor m3+M3, diminished m3+m3, augmented M3+M3.
+- Always stack every other letter, then fix the accidentals.
+
+#LESSON 6.2 | Inversions and slash chords | 9
+The **lowest note** of a chord changes its sound a lot, even with the same three notes.
+- **Root position**: the root is lowest (C-E-G).
+- **First inversion**: the **3rd** is lowest (E-G-C). Lighter, less settled.
+- **Second inversion**: the **5th** is lowest (G-C-E). Unstable; it usually leads somewhere.
+@chord C4 E4 G4 :: Root position
+@chord E3 G3 C4 :: First inversion (E in the bass)
+@chord G3 C4 E4 :: Second inversion (G in the bass)
+
+## Slash chords and figured bass
+Pop and jazz write inversions as **slash chords**: chord / bass note. **C/E** = C major with E in the bass. Classical music uses **figured bass** numbers: first inversion is "**6**" (C6 in Roman numerals: I6), second inversion is "**6/4**" (I64).
+
+> WATCH OUT: In Roman numerals, "I6" means first inversion. In chord symbols, "C6" means an added 6th (C E G A). Same digit, different system.
+
+?mc Which note is in the bass for first inversion?
+* The 3rd
+- The root
+- The 5th
+- The 7th
+= First inversion puts the 3rd on the bottom.
+
+?name chord E3 G3 C4 :: What chord is this?
+
+?name chord D3 G3 B3
+
+?build chord G/B :: Play G/B (G major with B as the lowest note).
+
+---
+## Why inversions matter
+Inversions let the bass move **smoothly by step** instead of jumping around. Listen to the bass walk down C - B - A - G - F under these chords:
+@chords C G/B Am Am/G F :: beats=2 :: A stepwise bass line using inversions (C, B, A, G, F)
+
+> PRODUCER: When a chord loop sounds clunky, try inverting the chords so the **top notes** move as little as possible. The bass can still play roots underneath.
+
+?name chord C4 F4 A4 :: Name this chord (lowest note first).
+
+?mc Which chord symbol means "A minor with G in the bass"?
+* Am/G
+- G/Am
+- Am7
+- G/A
+= Chord / bass note.
+
+#TAKEAWAYS
+- Root position, 1st inversion (3rd in bass, "6"), 2nd inversion (5th in bass, "6/4").
+- **Slash chords** show the bass note: C/E.
+- Inversions make bass lines and voicings move smoothly.
+
+#LESSON 6.3 | Chords in a key | 10
+Build a triad on **every note of the major scale**, using only notes from the scale, and you get the seven **diatonic** chords of the key. The pattern of qualities is the same in every major key:
+
+**I - ii - iii - IV - V - vi - vii°**
+**Major - minor - minor - Major - Major - minor - diminished**
+
+Upper-case numerals are major, lower-case are minor, ° is diminished.
+@roman I ii iii IV V vi vii° :: key=C beats=2 :: The seven chords of C major: C Dm Em F G Am Bdim
+
+> MEMORY TRICK: "Major, minor, minor, Major, Major, minor, diminished." In C: three majors (C F G), three minors (Dm Em Am), one diminished (B°).
+
+?mc In any major key, which chords are major?
+* I, IV and V
+- I, ii and V
+- ii, iii and vi
+- I, V and vi
+= I, IV and V are the three major triads.
+
+?mc What's the vi chord in G major?
+* Em
+- E
+- Am
+- C
+= Degree 6 of G major is E; vi is minor: Em.
+
+---
+## Chords in minor keys
+In **natural minor** the pattern shifts: **i - ii° - III - iv - v - VI - VII**. But most minor music borrows the **raised 7th** from harmonic minor for the V chord, making it **major** (and vii° fully diminished), which pulls home much harder.
+@roman i ii° III iv v VI VII :: key=A minor beats=2 :: A natural minor: Am Bdim C Dm Em F G
+@roman i iv V i :: key=A minor beats=3 :: With the major V (E major, from harmonic minor)
+
+?mc In a minor key, which chord is III?
+* The relative major
+- The parallel major
+- A diminished chord
+- The dominant
+= In A minor, III is C: the relative major.
+
+?name roman Dm7 :: key=C :: Roman numeral?
+
+?name roman F :: key=C
+
+?name roman Em :: key=G
+
+?ear progression I-IV-V-I | I-vi-IV-V | I-V-vi-IV :: Which progression?
+
+> PRODUCER: GhostChords colors chords that are "in key" in its ALL CHORDS tab: those are exactly these diatonic chords.
+
+#TAKEAWAYS
+- Major keys: **I ii iii IV V vi vii°** (M m m M M m dim).
+- Natural minor: **i ii° III iv v VI VII**; most music uses a **major V** from harmonic minor.
+- Upper case = major, lower case = minor, ° = diminished.
+
+#LESSON 6.4 | Reading and writing chord symbols | 7
+Lead sheets, chord charts and DAWs use **chord symbols**. The letter is the root; whatever follows describes the quality:
+- **C** = C major
+- **Cm** (or Cmin, C-) = C minor
+- **Cdim** (or C°) = C diminished
+- **Caug** (or C+) = C augmented
+- **Csus4 / Csus2** = the 3rd replaced by a 4th or 2nd (C F G / C D G): open, unresolved
+- **C5** = power chord: root and 5th only (no 3rd, so neither major nor minor)
+@chords Csus4 C Csus2 C :: beats=2 :: Sus chords resolving to C
+@chord C3 G3 C4 :: C5: the power chord
+
+?spell chord Gsus4 :: Spell Gsus4.
+
+?build chord Dsus2 :: Play Dsus2.
+
+?mc What notes make up E5 (a power chord)?
+* E and B
+- E, G# and B
+- E, G and B
+- E and A
+= Power chord = root + 5th.
+
+?build chord random "" m sus4 :: Play this chord.
+
+?build chord random "" m dim :: One more.
+
+#TAKEAWAYS
+- Letter = root. Nothing after it = major. m = minor, dim/° = diminished, aug/+ = augmented.
+- **sus** chords swap the 3rd for a 2nd or 4th.
+- **5** = power chord (root + 5th, no 3rd).

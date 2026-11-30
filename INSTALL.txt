@@ -1,6 +1,6 @@
 GHOST PLUGINS - INSTALL IN FL STUDIO
 ====================================
-This download has eight plugins:
+This download has nine plugins:
   GhostTune    - autotune + vocal FX
   GhostMix     - channel strip: put it on every mixer track and pick what's on it
   GhostChords  - chord generator: moods, "what goes next" builder, bass lines + top lines, drag MIDI into FL
@@ -9,9 +9,10 @@ This download has eight plugins:
   GhostChop    - sample chopper: matches your BPM + key, chops on grid / transients, turntable moves, FX, drag into FL
   GhostDub     - voice to MIDI: sing / hum notes, sing chords, or beatbox drums into your mic (Dubler-style)
   GhostSplit   - stem splitter: songs -> vocals / drums / bass / guitar / piano / other, drums -> kick / snare / hats / perc
+  GhostTheory  - music theory course (beginner to expert) + lessons for every Ghost plugin, with a built-in GhostSynth lab
 
 WINDOWS
-1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop, GhostDub, GhostSplit) into:
+1. Copy all the .vst3 files (GhostTune, GhostMix, GhostChords, GhostDrums, GhostSynth, GhostChop, GhostDub, GhostSplit, GhostTheory) into:
       C:\Program Files\Common Files\VST3
 2. Open FL Studio > Options > Manage plugins > click "Find installed plugins".
 3. Click the stars next to the Ghost plugins to add them to your favorites.
@@ -171,3 +172,18 @@ If DOWNLOAD fails (no internet, or a firewall), download the files on another co
    htdemucs_ft_*_fp16weights.onnx files from huggingface.co/StemSplitio (BEST), and the ONNX Runtime 1.32.0
    archive for your computer from github.com/microsoft/onnxruntime/releases. Put them in one folder and pick it.
 
+GHOSTTHEORY QUICK START  (an instrument: Channel Rack > + > GhostTheory)
+1. LEARN: 19 units / 74 lessons, from your first note to expert (fundamentals, rhythm, scales, intervals, chords,
+   harmony, melody, voice leading, form, modes, chromatic harmony, jazz + blues, groove, counterpoint, post-tonal).
+   Press CONTINUE, or click any lesson. Each page has examples to PLAY, MIDI to DRAG into FL, and questions.
+2. Answer with the on-screen keyboard at the bottom, your MIDI keyboard (select GhostTheory's channel in the Channel Rack),
+   or the TAP button / space bar for rhythm questions. NEXT unlocks once a page's questions are done.
+3. PRACTICE: DAILY REVIEW brings lesson questions back after 1, 3, 7, 16 and 35 days. The drills (intervals,
+   chords, scales, keys, Roman numerals, progressions, cadences, rhythm, melody playback) never run out: EASY/MEDIUM/HARD.
+4. TOOLS: scale + chord explorer (drag the scale or its chords into FL), circle of fifths, and a chord finder
+   (hold notes, it names the chord).
+5. GHOST PLUGINS: a guide to every plugin and knob, plus a sound design course on a real GhostSynth built into the
+   tab. Lab pages have live knobs; the keyboard plays the lab synth there. SAVE AS GHOSTSYNTH PRESET puts your patch in
+   GhostSynth's USER presets. Every step also names the matching Serum control.
+6. PROGRESS: XP, rank, daily streak, per-unit progress, your accuracy per skill. Tick "FL Studio octave names" to
+   see middle C as C5 (FL's naming) instead of C4. Progress is saved per computer, not per project.

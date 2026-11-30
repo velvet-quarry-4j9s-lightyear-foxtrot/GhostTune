@@ -1,0 +1,167 @@
+#UNIT 11 | Phrases and Song Form | INTERMEDIATE | Phrases, periods, sentences, verse-chorus and AABA form, rap song structure, classical forms
+
+#LESSON 11.1 | Phrases, periods and sentences | 9
+Music is organized like language. A **phrase** is a musical sentence that ends with a **cadence**: usually **4 bars** (sometimes 2 or 8). Phrases combine into bigger shapes.
+
+## The period: question and answer
+A **period** is two phrases that start the same way:
+- **Antecedent** (question): ends with a **weak** cadence, usually a **half cadence** (on V).
+- **Consequent** (answer): starts like the antecedent, then ends with a **strong** cadence (**PAC**, V-I).
+@roman I IV I V :: key=C beats=2 :: Antecedent: ends on V (question)
+@roman I IV V I :: key=C beats=2 :: Consequent: same start, ends on I (answer)
+
+?mc In a period, how does the antecedent phrase usually end?
+* With a weak cadence, often a half cadence
+- With a perfect authentic cadence
+- With no chords
+- With a key change
+= Question = open ending (HC). Answer = strong ending (PAC).
+
+---
+## The sentence: idea, repeat, drive, cadence
+A **sentence** (usually 8 bars) is built like a speech:
+1. **Basic idea** (2 bars)
+2. **Repetition** of the basic idea (2 bars), exact or varied
+3. **Continuation** (4 bars): faster ideas, fragments, more harmonic motion
+4. **Cadence** at the end of the continuation
+
+That's **2 + 2 + 4**, and it's exactly how a lot of hooks are built: say it, say it again, then run to the finish.
+@play C4:0.5 E4:0.5 G4:1 G4:0.5 A4:0.5 G4:1 C4:0.5 E4:0.5 G4:1 G4:0.5 A4:0.5 G4:1 A4:0.5 G4:0.5 F4:0.5 E4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 E4:1 D4:1 C4:2 :: bpm=110 :: A sentence: idea, idea again, then a continuation to the cadence
+
+?mc What's the usual layout of a sentence?
+* Basic idea, repetition, continuation + cadence (2+2+4)
+- Antecedent and consequent (4+4)
+- Verse and chorus
+- A A B A
+= 2 bars, 2 bars, 4 bars.
+
+?mc A phrase is defined mainly by...
+* Ending with a cadence
+- Having exactly 4 notes
+- Being in 3/4
+- Using only chord tones
+= A phrase is a complete musical thought that ends with a cadence.
+
+#TAKEAWAYS
+- **Phrase** = musical sentence ending with a cadence (often 4 bars).
+- **Period**: antecedent (weak ending) + consequent (strong ending).
+- **Sentence**: basic idea, repeat, continuation to cadence (**2+2+4**).
+
+#LESSON 11.2 | Song forms | 9
+Songs repeat sections with labels:
+- **Verse**: same music, **new lyrics** each time. Tells the story.
+- **Chorus / hook**: same music **and** same lyrics each time. The main idea; usually the catchiest, fullest part.
+- **Pre-chorus**: builds tension into the chorus.
+- **Bridge**: contrasting section (new chords or melody) usually after the 2nd chorus.
+- **Intro / outro**: beginning and end.
+
+## Common forms
+- **Verse-chorus**: Intro - V - C - V - C - Bridge - C - Outro. Most pop and rap.
+- **AABA** (32-bar form): four 8-bar sections; A (verse) twice, B (the bridge, or "middle eight"), A again. Classic standards and many 1950s-60s songs.
+- **Strophic**: the same music repeated for every verse (hymns, folk, many old blues songs).
+- **12-bar blues**: one 12-bar chord pattern repeated (Unit 15).
+
+?mc Which section usually keeps the same lyrics every time?
+* Chorus (hook)
+- Verse
+- Bridge
+- Intro
+= Verses change lyrics; choruses repeat them.
+
+?mc AABA form has how many bars in the classic 32-bar version?
+* 8 per section: 32 total
+- 4 per section: 16 total
+- 12 per section: 48 total
+- 16 per section: 64 total
+= Four 8-bar sections.
+
+---
+## Energy maps
+Form is also an **energy plan**. Each section should add, remove or change something so the listener stays engaged: drums drop out in a pre-chorus, a new layer enters in the 2nd verse, the bridge strips back, the last chorus hits hardest.
+
+> PRODUCER: GhostMix ASSIST's **SCAN SONG** checks whether your hooks actually get louder and fuller than your verses. If they don't, add a layer to the hook (backing vocals, open hats, a pad) or strip something out of the verse.
+
+?mc What's the main job of a bridge?
+* Contrast before the final chorus
+- Repeat the verse lyrics
+- Introduce the song
+- Fade out
+= New material breaks the repetition so the last chorus feels fresh.
+
+#TAKEAWAYS
+- Verse = new words, same music. Chorus = same words and music.
+- Forms: **verse-chorus**, **AABA**, **strophic**, **12-bar blues**.
+- Form is an **energy map**: change something every section.
+
+#LESSON 11.3 | Rap song structure and hypermeter | 9
+## Bars in rap
+Rap counts structure in **bars** of 4/4. A very common layout:
+- **Intro**: 4-8 bars
+- **Hook**: **8 bars**
+- **Verse**: **16 bars** (sometimes 12, 24 or 32)
+- Hook - Verse - Hook - (Bridge or 3rd verse) - Hook - Outro
+
+## Hypermeter: bars group like beats
+Just as beats group into bars, **bars group into 4s and 8s**. Bar 1 of each 4-bar group feels like a "big downbeat". That's **hypermeter**, and it's why changes (a new drum pattern, a drop) land on bar 1, 5, 9 or 17, not bar 6.
+@grid kick=x.........x..... snare=........x....... hat=x.x.x.x.x.x.x.x. :: bpm=140 loops=4 :: Count the bars: 1 2 3 4, and feel bar 1 come back
+
+?mc How long is a typical rap verse?
+* 16 bars
+- 4 bars
+- 12 beats
+- 64 bars
+= 16 bars is the classic verse length (8 for hooks).
+
+?mc Where should a new section or big change usually land?
+* At the start of a 4- or 8-bar group (bar 1, 5, 9, 17...)
+- In the middle of a bar
+- On bar 6
+- Anywhere at random
+= Hypermeter: changes land on hyper-downbeats.
+
+---
+## Variation inside the loop
+A loop repeated for 16 bars needs small changes every 4 or 8 bars: drop the kick for a bar, add a hat roll on bar 4, mute the melody for the first 2 bars of the verse, add a reverse cymbal before the hook. **Every 4 bars, something changes; every 8, something bigger.**
+
+> TRY IT: In FL, put markers every 4 bars in the Playlist and give yourself one change per marker. It's the fastest way to make a loop feel like a song.
+
+?mc A hat roll that leads into the next section is best placed...
+* In the last bar of a 4- or 8-bar group
+- On beat 1 of bar 1
+- In bar 6 of 8
+- Only in the intro
+= Fills at the end of a group set up the next hyper-downbeat.
+
+#TAKEAWAYS
+- Common rap layout: **8-bar hooks, 16-bar verses**.
+- **Hypermeter**: bars group in 4s and 8s; changes land on bar 1, 5, 9, 17...
+- Change something every 4 bars, something bigger every 8.
+
+#LESSON 11.4 | Classical forms in brief | 8
+You'll meet these names in film scoring, sampling and theory books:
+- **Binary (AB)**: two parts, each usually repeated. Part A often moves to a new key; part B returns home.
+- **Ternary (ABA)**: statement, contrast, return. Lots of songs and arias work this way.
+- **Rondo (ABACA...)**: a main theme keeps coming back between contrasting episodes.
+- **Sonata form**: **exposition** (two main theme groups in contrasting keys), **development** (themes broken up and moved through keys), **recapitulation** (both themes return in the home key). The backbone of symphonies.
+- **Theme and variations**: one theme, then a series of transformed versions.
+
+?mc Which form keeps returning to the same main theme between contrasting sections?
+* Rondo (ABACA)
+- Binary (AB)
+- Strophic
+- Through-composed
+= Rondo's refrain returns again and again.
+
+?mc In sonata form, what happens in the recapitulation?
+* The main themes return in the home key
+- New themes are introduced
+- The music modulates as far as possible
+- It's an improvised cadenza
+= Exposition, development, recapitulation (return home).
+
+> PRODUCER: Sampling classical music? Rondo refrains and sonata themes repeat, so you can usually find a clean, isolated version of the motif you want somewhere in the piece.
+
+#TAKEAWAYS
+- **Binary** AB, **ternary** ABA, **rondo** ABACA.
+- **Sonata form**: exposition, development, recapitulation.
+- **Theme and variations** transforms one idea many times.

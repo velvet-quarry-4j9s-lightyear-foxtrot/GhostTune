@@ -1,0 +1,155 @@
+#UNIT 13 | Secondary Dominants and Modulation | ADVANCED | Applied chords, tonicization, changing keys, and sequences
+
+#LESSON 13.1 | Secondary (applied) dominants | 11
+Every major or minor chord in a key can get its **own dominant** for a moment. A **secondary dominant** is the V (or V7) **of** another chord, written **V/x** ("five of x").
+
+To build one: go **up a perfect 5th from the target chord's root** and make a **major** triad (or dominant 7th).
+- **V/V** in C: the target is G; up a 5th from G is **D**, so V/V = **D major** (D F# A).
+- **V7/vi** in C: the target is Am; up a 5th from A is **E**, so V7/vi = **E7** (E G# B D).
+- **V7/IV** in C: the target is F; up a 5th from F is **C**, so V7/IV = **C7** (C E G Bb).
+@roman I V/V V I :: key=C beats=2 :: V/V: D major leading to G
+@roman I V7/vi vi IV :: key=C beats=2 :: V7/vi: E7 leading to Am
+@roman I V7/IV IV I :: key=C beats=2 :: V7/IV: C7 leading to F
+
+> EAR: The giveaway is a **chromatic note** that acts like a temporary leading tone: F# in D major pulls to G; G# in E7 pulls to A.
+
+?mc What is V/V in G major?
+* A major
+- D major
+- E minor
+- C major
+= V of G is D; V of D is A. So V/V = A (A C# E).
+
+?mc Which note in E7 makes it sound like it's pointing to A minor?
+* G# (a temporary leading tone to A)
+- E
+- B
+- D
+= G# is a half step below A.
+
+---
+## Secondary leading-tone chords
+You can also borrow the **vii°** (or vii°7) of another chord: **vii°7/V** in C = **F#°7** (F# A C Eb), resolving to G.
+@roman I vii°7/V V I :: key=C beats=2 :: F#°7 leading to G
+
+?spell chord D7 :: Spell V7/V in C (D7).
+
+?mc In C major, what is V7/ii?
+* A7
+- D7
+- E7
+- G7
+= ii is Dm; up a 5th from D is A: A7 (A C# E G).
+
+?ear progression I-V/V-V-I | I-IV-V-I | I-vi-ii-V :: Which one uses a secondary dominant?
+
+> PRODUCER: Turn the ii chord into a dominant (Dm to D7 in C) right before V. Gospel, neo-soul and Motown do this constantly, and it makes a plain progression sound "pro".
+
+#TAKEAWAYS
+- **V/x** = major (or dom7) chord a **P5 above** chord x. Built with a chromatic leading tone.
+- Common: **V/V, V7/IV, V7/vi, V7/ii**.
+- **vii°7/x** works too: a diminished 7th a half step below the target.
+
+#LESSON 13.2 | Tonicization and closely related keys | 9
+A secondary dominant **tonicizes** its target: for a beat or two, the target sounds like a temporary tonic. If the music settles in the new key (with a cadence there and some time spent), it's a **modulation**: a real key change.
+
+## Closely related keys
+The keys easiest to move to are the ones whose signatures differ by **at most one accidental**: the relative key, and the keys a 5th above and below (plus their relatives). From C major: **Am, G, Em, F, Dm**. Notice they're the keys of the **diatonic chords** ii, iii, IV, V and vi.
+@circle :: Closely related keys sit next to each other on the circle
+
+?mc Which of these is closely related to C major?
+* E minor
+- E major
+- Ab major
+- F# minor
+= Em differs from C major by one sharp (F#).
+
+?mc A secondary dominant leads to its target for one bar, then the music continues in the home key. That's...
+* Tonicization
+- Modulation
+- A deceptive cadence
+- Modal interchange
+= Brief = tonicization. Settling in = modulation.
+
+#TAKEAWAYS
+- **Tonicization**: a chord becomes home for a moment. **Modulation**: the key really changes.
+- Closely related keys differ by **one accidental**: the keys of ii, iii, IV, V and vi.
+
+#LESSON 13.3 | How to change key | 10
+## Pivot chord modulation
+Find a chord that belongs to **both** keys and use it as a hinge. From C major to G major, **Am** is vi in C and ii in G. Arrive on it in C, then treat it as ii in G and go ii - V - I in the new key.
+@chords C F Am D7 G :: beats=2 :: C major to G major: Am is the pivot (vi in C = ii in G)
+
+## Direct (phrase) modulation
+Just start the next section in the new key, no hinge. Common at the start of a chorus or a new song section.
+
+## The "truck driver" key change
+Repeat the final chorus **a half step or whole step higher**. Cheesy, but it works: pure energy lift. (It's named after shifting gears.)
+@chords C Am F G Db Bbm Gb Ab :: beats=1 :: Last chorus pushed up a half step
+
+## Common-tone modulation
+Hold one note while the chords change around it, then let that note become part of the new key. Smooth and cinematic.
+
+?mc In a pivot chord modulation, the pivot chord...
+* Belongs to both the old and the new key
+- Is always a dominant 7th
+- Is outside both keys
+- Is played twice as loud
+= It's the hinge between keys.
+
+?mc From C major to G major, which chord could be a pivot?
+* Em (iii in C, vi in G)
+- F major
+- Bb major
+- Ab major
+= Em is in both keys. (F isn't in G major; Bb and Ab aren't in either.)
+
+---
+## Hearing a modulation
+After a modulation, the old tonic stops feeling like home and a new chord takes over. A new accidental shows up again and again (F# when moving to G).
+
+?mc Which accidental keeps appearing after moving from C major to G major?
+* F#
+- Bb
+- C#
+- G#
+= G major has one sharp: F#.
+
+?mc A song repeats its last chorus a whole step higher with no transition. That's...
+* A direct "truck driver" modulation
+- A pivot chord modulation
+- A deceptive cadence
+- A secondary dominant
+= Sudden step up = truck driver modulation.
+
+#TAKEAWAYS
+- **Pivot chord**: a chord in both keys hinges the change.
+- **Direct**: just start in the new key. **Truck driver**: up a half/whole step for the last chorus.
+- **Common tone**: hold one note, change everything around it.
+
+#LESSON 13.4 | Sequences | 9
+A **harmonic sequence** repeats a short chord pattern, moving it up or down by the same interval each time. Sequences create momentum and are one of the most-used devices in Baroque music, pop and film.
+
+## The descending-fifths sequence
+Roots keep falling by 5th (or rising by 4th): **I - IV - vii° - iii - vi - ii - V - I**. Every chord pulls to the next, like dominoes. ("Autumn Leaves" and "Fly Me to the Moon" use this motion.)
+@roman I IV vii° iii vi ii V I :: key=C beats=1 :: The full circle-of-fifths sequence in C
+
+## Pachelbel's pattern
+Pachelbel's Canon alternates falling 4ths and rising 2nds: **I - V - vi - iii - IV - I - IV - V**. It has been borrowed by hundreds of pop songs.
+@roman I V vi iii IV I IV V :: key=D beats=1 :: The Pachelbel progression in D
+
+?mc In a descending-fifths sequence, how do the roots move?
+* Down a 5th (or up a 4th) each time
+- Up a step each time
+- Down a 3rd each time
+- They stay on the same note
+= Falling 5ths: C F B E A D G C.
+
+?ear progression I-IV-vii°-iii-vi-ii-V-I | I-V-vi-iii-IV-I-IV-V | I-vi-IV-V :: Which sequence?
+
+> PRODUCER: A 4-chord loop with roots falling in 5ths (vi - ii - V - I) always sounds like it's "going somewhere". Use it for pre-choruses and builds.
+
+#TAKEAWAYS
+- A **sequence** repeats a pattern at a new pitch level.
+- **Descending 5ths**: I IV vii° iii vi ii V I (strongest motion).
+- **Pachelbel**: I V vi iii IV I IV V.

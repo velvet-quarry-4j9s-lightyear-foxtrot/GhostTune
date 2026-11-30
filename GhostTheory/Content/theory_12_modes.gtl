@@ -1,0 +1,179 @@
+#UNIT 12 | Modes and Borrowed Chords | ADVANCED | The seven modes, their signature notes and chords, modal interchange, and the modes of harmonic and melodic minor
+
+#LESSON 12.1 | The seven modes | 10
+Play the C major scale's notes but start and end on **D**, treating D as home, and you get a different scale with its own mood: **D Dorian**. Each of the seven starting points gives a **mode**:
+
+1. **Ionian** (= major): 1 2 3 4 5 6 7
+2. **Dorian**: 1 2 b3 4 5 **6** b7 (minor with a natural 6)
+3. **Phrygian**: 1 **b2** b3 4 5 b6 b7 (minor with a flat 2)
+4. **Lydian**: 1 2 3 **#4** 5 6 7 (major with a sharp 4)
+5. **Mixolydian**: 1 2 3 4 5 6 **b7** (major with a flat 7)
+6. **Aeolian** (= natural minor): 1 2 b3 4 5 b6 b7
+7. **Locrian**: 1 b2 b3 4 **b5** b6 b7 (diminished 5th: very unstable)
+@scale D dorian :: D Dorian: C major's notes, starting on D
+
+> MEMORY TRICK: "**I** **D**on't **P**lay **L**oud **M**usic **A**fter **L**unch": Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian.
+
+?mc Which mode is the same as the natural minor scale?
+* Aeolian
+- Dorian
+- Phrygian
+- Locrian
+= Aeolian = natural minor (6th mode).
+
+?mc Which mode is major with a raised 4th?
+* Lydian
+- Mixolydian
+- Ionian
+- Dorian
+= Lydian: #4.
+
+---
+## Brightest to darkest
+Compare all modes from the **same tonic** and they line up from bright to dark, each one lowering one more note:
+**Lydian > Ionian > Mixolydian > Dorian > Aeolian > Phrygian > Locrian**
+@scale C lydian :: C Lydian (brightest)
+@scale C mixolydian :: C Mixolydian
+@scale C dorian :: C Dorian
+@scale C phrygian :: C Phrygian (very dark)
+
+?spell scale E phrygian :: Which is E Phrygian?
+
+?spell scale G mixolydian
+
+?spell scale D dorian, F lydian, A natural minor :: One of three modes.
+
+?ear scale major dorian phrygian lydian mixolydian :: Which mode?
+
+#TAKEAWAYS
+- Modes = the major scale started on each degree: **I D P L M A L**.
+- Think of each as major or minor with **one signature note** changed.
+- Bright to dark: **Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian**.
+
+#LESSON 12.2 | Signature notes and modal chords | 10
+A mode only sounds like itself if you **emphasize its signature note** and stay centered on its tonic. The easiest way is a two-chord vamp that features that note.
+
+- **Dorian** (natural 6): **i - IV**. In D Dorian: Dm - G. The B in G major is the bright surprise in a minor key.
+- **Mixolydian** (b7): **I - bVII**. In G Mixolydian: G - F. Rock and funk.
+- **Lydian** (#4): **I - II**. In F Lydian: F - G. Dreamy, floating (film and video-game scores).
+- **Phrygian** (b2): **i - bII**. In E Phrygian: Em - F. Dark, tense: metal, drill, flamenco.
+@chords Dm G :: beats=4 :: Dorian vamp: i - IV
+@chords G F :: beats=4 :: Mixolydian vamp: I - bVII
+@chords F G :: beats=4 :: Lydian vamp: I - II
+@chords Em F :: beats=4 :: Phrygian vamp: i - bII
+
+?mc Which vamp shows off the Dorian mode?
+* i - IV (e.g. Dm - G)
+- I - bVII
+- i - bII
+- I - II
+= Dorian's natural 6 is the 3rd of the IV chord.
+
+?mc A beat in E minor keeps moving to an F major chord. Which mode is it hinting at?
+* Phrygian (the b2)
+- Lydian
+- Dorian
+- Mixolydian
+= F is the bII of E: Phrygian.
+
+---
+## Modes in hip-hop
+- **Phrygian** and **harmonic minor** dominate dark trap and drill: that half step from b2 down to 1 is pure menace.
+- **Dorian** gives lo-fi, jazz rap and neo-soul their "hopeful minor" sound.
+- **Mixolydian** shows up in G-funk and West Coast beats.
+@roman i bII :: key=E minor beats=4 :: Drill-style Phrygian movement (Em - F)
+@play E4:0.5 F4:0.5 E4:1 B3:0.5 C4:0.5 B3:1 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:2 :: bpm=72 :: A dark Phrygian melody leaning on F
+
+?ear progression i-IV | I-bVII | i-bII :: Dorian, Mixolydian or Phrygian vamp?
+
+?build scale D dorian :: Play D Dorian.
+
+#TAKEAWAYS
+- **Dorian** i-IV, **Mixolydian** I-bVII, **Lydian** I-II, **Phrygian** i-bII.
+- Lean on the **signature note** and keep the tonic clear.
+- Phrygian = drill/dark trap; Dorian = lo-fi/neo-soul; Mixolydian = funk.
+
+#LESSON 12.3 | Modal interchange (borrowed chords) | 10
+**Modal interchange** (or **modal mixture**) means borrowing chords from the **parallel** key or mode. In a major key, the most-borrowed chords come from the parallel **minor**:
+- **iv** (minor four): bittersweet, the most emotional chord in pop. In C: **Fm**.
+- **bVI**: epic, cinematic. In C: **Ab**.
+- **bVII**: rock, anthem. In C: **Bb**.
+- **bIII**: bold, unexpected. In C: **Eb**.
+@roman I IV iv I :: key=C beats=2 :: IV to iv: the heartbreak move
+@roman I bVI bVII I :: key=C beats=2 :: bVI - bVII - I: the "victory" cadence
+
+?mc In C major, which borrowed chord is "iv"?
+* F minor
+- F major
+- A minor
+- D minor
+= iv comes from C minor: F Ab C.
+
+?mc bVII in G major is...
+* F major
+- F# diminished
+- E minor
+- C major
+= Down a whole step from G: F (borrowed from G minor/Mixolydian).
+
+---
+## The other direction: Picardy third
+Minor music sometimes ends on a **major** tonic chord: the **Picardy third**. It sounds like light breaking through.
+@roman i iv V I :: key=A minor beats=2 :: Ending a minor progression on A major (Picardy third)
+
+?ear progression I-IV-I-IV | I-IV-iv-I | I-bVI-bVII-I :: Which one uses borrowed chords?
+
+?mc Which progression contains borrowed chords in C major?
+* C - Ab - Bb - C
+- C - F - G - C
+- C - Am - F - G
+- C - Dm - G - C
+= Ab (bVI) and Bb (bVII) come from C minor.
+
+> PRODUCER: Got a major-key loop that sounds too happy? Swap the IV for **iv** on its second appearance. Instant emotion, and it works on almost any sample.
+
+?build chord Fm :: Play iv in C major (F minor).
+
+#TAKEAWAYS
+- Borrow from the **parallel minor**: **iv, bVI, bVII, bIII**.
+- IV - iv - I is the bittersweet move; bVI - bVII - I is the triumphant one.
+- **Picardy third**: a minor piece ending on a major tonic.
+
+#LESSON 12.4 | Modes of harmonic and melodic minor | 11
+Major isn't the only scale with modes. Start harmonic minor and melodic minor on each degree and you get scales that show up all over modern music, film and jazz.
+
+## Harmonic minor's 5th mode: Phrygian dominant
+Start A harmonic minor on its 5th degree (E) and you get **E Phrygian dominant**: 1 b2 **3** 4 5 b6 b7. It's Phrygian with a **major 3rd**, the sound of flamenco, Middle-Eastern music, and countless "evil" trap melodies. It fits perfectly over the **V chord of a minor key**.
+@scale E phrygian dominant :: E Phrygian dominant (5th mode of A harmonic minor)
+@chords E Am :: beats=2 :: Over E (V) going to Am (i)
+
+## Melodic minor's modes
+- **Lydian dominant** (4th mode): 1 2 3 #4 5 6 b7. Bright but bluesy; fits a dominant 7th chord with a #11. (The "Simpsons theme" sound.)
+- **Altered** (7th mode, "super Locrian"): 1 b2 b3 b4 b5 b6 b7. Every tension a dominant chord can have (b9, #9, #11, b13): the jazz "outside" sound over V7 (Unit 15).
+@scale C lydian dominant :: C Lydian dominant
+@scale G altered :: G altered (7th mode of Ab melodic minor)
+
+?mc Phrygian dominant is which mode of harmonic minor?
+* 5th
+- 2nd
+- 4th
+- 7th
+= Start harmonic minor on degree 5: Phrygian dominant.
+
+?mc What's the difference between Phrygian and Phrygian dominant?
+* Phrygian dominant has a major 3rd
+- Phrygian dominant has a raised 7th
+- Phrygian has a #4
+- There's no difference
+= 1 b2 3 4 5 b6 b7 vs 1 b2 b3 4 5 b6 b7.
+
+?spell scale A phrygian dominant :: Which is A Phrygian dominant?
+
+?ear scale phrygian "phrygian dominant" "harmonic minor" :: Which dark scale is it?
+
+> TRY IT: Make a beat in D minor and write the melody over the A chord (V) using A Phrygian dominant (A Bb C# D E F G). That raised C# leading into D is the "evil" trap sound.
+
+#TAKEAWAYS
+- **Phrygian dominant** (5th of harmonic minor): 1 b2 3 4 5 b6 b7. Dark, exotic, over V in minor.
+- **Lydian dominant** (4th of melodic minor): bright and bluesy.
+- **Altered** (7th of melodic minor): all the tensions over V7.

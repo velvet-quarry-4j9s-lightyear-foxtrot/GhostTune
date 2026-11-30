@@ -1,0 +1,220 @@
+#UNIT 1 | Notes and the Keyboard | BEGINNER | Pitch, the musical alphabet, the keyboard, half and whole steps, reading the staff
+
+#LESSON 1.1 | Pitch and the musical alphabet | 6
+Every melody you've ever hummed is built from **pitches**: how high or low a sound is. Physically, pitch is how fast something vibrates. The A above middle C vibrates **440 times per second (440 Hz)**, and that's the note most of the world tunes to.
+
+Here's the first big idea: when you **double** a frequency, you get the "same" note, just higher. A at 440 Hz and A at 880 Hz sound so alike that we give them the same name. That distance is called an **octave**.
+@play A3 A4 A5 :: Three A's: 220 Hz, 440 Hz, 880 Hz. Same name, different height.
+
+## Only seven letters
+Western music names notes with just seven letters: **A B C D E F G**. After G it starts over at A. That's the **musical alphabet**, and it loops forever in both directions.
+@play C4 D4 E4 F4 G4 A4 B4 C5:2 :: The musical alphabet starting on C (the white keys)
+
+> MEMORY TRICK: There's no H in music (in English-speaking countries). If you can count to seven, you can name every white key.
+
+?mc What letter comes right after G in the musical alphabet?
+* A
+- H
+- F
+- C
+= The alphabet loops: ... E F G A B C ...
+
+---
+## Going down
+The alphabet runs backwards just as easily: G F E D C B A G... You'll do this constantly when you count down to find a bass note or an interval.
+
+?mc Counting DOWN from D, which three letters come next?
+* C B A
+- E F G
+- C D E
+- B A G
+= Down from D: C, B, A. After A it wraps around to G.
+
+?mc Two notes have the same letter name but one is twice the frequency of the other. What's that distance called?
+* An octave
+- A half step
+- A scale
+- A chord
+= Doubling the frequency gives the same note one octave up.
+
+> PRODUCER: When you pitch an 808 up "an octave" in FL, you're doubling its frequency. +12 semitones on any pitch knob = one octave.
+
+#TAKEAWAYS
+- Pitch = how high or low a note is (vibration speed, in Hz).
+- Notes use seven letters, **A to G**, then repeat.
+- Doubling the frequency = the same note an **octave** higher.
+
+#LESSON 1.2 | The keyboard map | 7
+The piano keyboard is the best picture of music theory ever invented, and it's exactly what FL Studio's piano roll shows on its left edge. Learn this map and everything else gets easier.
+
+## Find C with the black keys
+Black keys come in groups of **two** and **three**. That pattern repeats every octave. **C is always the white key just left of a group of two black keys.** F is just left of a group of three.
+@keys C4 F4 :: C sits left of the two black keys, F left of the three
+
+> MEMORY TRICK: "C for Couple": the two black keys. "F for Few more": the three.
+
+?build notes C :: Play any C on the keyboard below (click it or use your MIDI keyboard).
+
+---
+## The white keys spell the alphabet
+Start on C and walk right on the white keys: C D E F G A B, then C again. Twelve keys (seven white, five black) make one octave, then the pattern repeats.
+@keys C4 D4 E4 F4 G4 A4 B4 :: One octave of white keys
+
+?build notes F :: Now find and play any F.
+
+?build notes A :: Play any A. (Hint: it's between the 2nd and 3rd key of the three-black-key group.)
+
+---
+## Octave numbers (and FL Studio's twist)
+To say *which* C you mean, we add a number. **Middle C** (near the middle of an 88-key piano) is **C4** in scientific pitch notation, the system used in theory books. Each new octave starts on C: B3 is right below C4, and D4 is right above it.
+
+> FL STUDIO: FL's piano roll calls middle C **C5**, one number higher than theory books. It's the same key (MIDI note 60); only the label differs. GhostTheory uses C4. Turn on "FL Studio octave names" in PROGRESS if you'd rather see FL's numbers.
+
+@keys C3 C4 C5 :: C3, C4 (middle C), C5 in theory names. FL Studio calls these C4, C5 and C6.
+
+?mc In theory books, middle C is C4. What does FL Studio's piano roll call the same key?
+* C5
+- C3
+- C4
+- C6
+= FL labels MIDI note 60 as C5. Different label, same note.
+
+?mc Which white key is directly to the left of a group of THREE black keys?
+* F
+- C
+- B
+- G
+= C is left of the 2-group, F is left of the 3-group.
+
+#TAKEAWAYS
+- Black keys come in groups of 2 and 3. **C** is left of the 2, **F** is left of the 3.
+- 12 keys (7 white + 5 black) make one octave.
+- Middle C = **C4** in theory, **C5** in FL Studio (MIDI note 60 either way).
+
+#LESSON 1.3 | Half steps, whole steps, sharps and flats | 8
+## The half step
+A **half step** (also called a **semitone**) is the smallest distance on the keyboard: from one key to the very next key, black or white, with nothing in between. In FL's piano roll, it's one row.
+@play C4 C#4 D4 D#4 E4 F4 F#4 G4 :: Moving up in half steps (the chromatic scale)
+
+Two spots have **no black key** between white keys: **E to F** and **B to C**. Those are natural half steps.
+@interval E4 F4 :: E to F: a half step with no black key between
+@interval B3 C4 :: B to C: the other natural half step
+
+## The whole step
+A **whole step** (whole tone) = two half steps. Skip exactly one key. C to D is a whole step (skipping C#). E to F#  is a whole step (skipping F).
+@interval C4 D4 :: C to D: a whole step
+
+?mc How many half steps make a whole step?
+* 2
+- 1
+- 3
+- 12
+= A whole step is two half steps (skip one key).
+
+?mc Which pair of white keys is only a HALF step apart?
+* E and F
+- C and D
+- F and G
+- A and B
+= E-F and B-C have no black key between them.
+
+---
+## Sharps, flats and naturals
+A black key gets its name from the white key next to it:
+- **Sharp (#)** = raise by a half step. The black key right of C is **C#**.
+- **Flat (b)** = lower by a half step. That same black key is also **Db** (the key left of D).
+- **Natural** = cancels a sharp or flat.
+
+So one black key has two names. Notes that sound the same but are spelled differently are **enharmonic**: C# = Db, F# = Gb, A# = Bb.
+@keys C#4 Eb4 F#4 Ab4 Bb4 :: The five black keys: C#/Db, D#/Eb, F#/Gb, G#/Ab, A#/Bb
+
+> WATCH OUT: White keys can be sharp or flat too. E# is the same key as F, and Cb is the same key as B. They exist because every scale uses each letter once, as you'll see in Unit 3.
+
+?build notes Bb :: Play a B-flat (one half step below B).
+
+?build notes F# :: Play an F-sharp.
+
+?mc Which is the enharmonic name for G#?
+* Ab
+- Gb
+- A#
+- F#
+= G# is a half step above G, which is the same key as a half step below A: Ab.
+
+---
+## Count half steps like a producer
+Everything in theory comes down to counting half steps. Try it: from C up to E is **4** half steps (C#, D, D#, E). From A up to C is **3**.
+
+?mc How many half steps from C up to G?
+* 7
+- 5
+- 6
+- 8
+= C# D D# E F F# G: seven half steps. You'll meet this distance again as the "perfect 5th".
+
+?mc A sample is in A. You transpose it **+3 semitones** in FL. What note is it in now?
+* C
+- B
+- C#
+- D
+= A, A#, B, C: three half steps up lands on C.
+
+> PRODUCER: Every pitch knob in FL (channel pitch, Fruity Pitcher, Newtone) counts in semitones. +12 = up an octave, +7 = up a perfect fifth, -5 = down a fourth.
+
+#TAKEAWAYS
+- **Half step** = next key. **Whole step** = skip one key (2 half steps).
+- E-F and B-C are half steps with no black key between.
+- **#** raises, **b** lowers. Same key, different spelling = **enharmonic** (C# = Db).
+
+#LESSON 1.4 | Reading notes on the staff | 10
+You don't need to read sheet music to make beats, but reading it lets you learn from any book, chart or video, and it makes theory easier to see. Let's learn just enough to read pitch.
+
+## The staff
+The **staff** is five lines and four spaces. Higher on the staff = higher pitch. Each line and each space is one letter of the alphabet, so stepping from a line to the next space is moving one letter.
+@staff treble C4 D4 E4 F4 G4 A4 B4 C5 :: The alphabet walking up the treble staff
+
+## Treble clef (the G clef)
+The **treble clef** curls around the 2nd line from the bottom and marks it as **G4** (the G above middle C). It's used for melodies, vocals and the right hand on piano.
+- **Lines** (bottom to top): **E G B D F**: "**E**very **G**ood **B**oy **D**oes **F**ine".
+- **Spaces** (bottom to top): **F A C E**: spells "FACE".
+@staff treble E4 G4 B4 D5 F5 :: Lines: E G B D F
+@staff treble F4 A4 C5 E5 :: Spaces: F A C E
+
+?name note treble :: Name this note.
+
+?name note treble
+
+---
+## Bass clef (the F clef)
+The **bass clef**'s two dots sit around the 4th line from the bottom and mark it as **F3**. It's for bass lines, 808s and the left hand.
+- **Lines**: **G B D F A**: "**G**ood **B**oys **D**o **F**ine **A**lways".
+- **Spaces**: **A C E G**: "**A**ll **C**ows **E**at **G**rass".
+@staff bass G2 B2 D3 F3 A3 :: Lines: G B D F A
+@staff bass A2 C3 E3 G3 :: Spaces: A C E G
+
+?name note bass :: Name this bass clef note.
+
+?name note bass
+
+---
+## Ledger lines and the grand staff
+Notes above or below the staff get short extra lines called **ledger lines**. **Middle C** sits on one ledger line: just below the treble staff, or just above the bass staff. Piano music uses both staves at once, joined together: the **grand staff**.
+@staff grand C3 E3 G3 C4 E4 G4 C5 :: Middle C lives on a ledger line between the two staves
+
+> TIP: You don't have to sight-read fast. Being able to work out a note by counting lines (E G B D F) is plenty for theory.
+
+?name note treble ledger :: This one may sit on a ledger line. Count up or down from a line you know.
+
+?name note bass ledger
+
+?mc On the grand staff, where does middle C (C4) sit?
+* On a ledger line between the treble and bass staves
+- On the middle line of the treble staff
+- On the top line of the bass staff
+- In the bottom space of the treble staff
+= Middle C takes one ledger line below the treble staff or above the bass staff.
+
+#TAKEAWAYS
+- Treble lines **E G B D F**, spaces **F A C E**. The clef marks **G4**.
+- Bass lines **G B D F A**, spaces **A C E G**. The clef marks **F3**.
+- **Ledger lines** extend the staff; middle C sits on one between the staves.

@@ -1,0 +1,297 @@
+#UNIT SD1 | Sound Design 1: How a Synth Works | BEGINNER | Signal flow, waveforms and harmonics, oscillators and wavetables (with live GhostSynth knobs)
+
+#LESSON SD1.1 | The signal flow | 7
+Every subtractive or wavetable synth (GhostSynth, Serum, Vital, Massive, Sylenth...) follows the same path:
+
+**Oscillators** (make a raw tone) -> **Filter** (shape the tone) -> **Amp** (shape the volume over time) -> **FX** (space, grit, width)
+
+...and **modulators** (envelopes, LFOs, macros, velocity) move the knobs automatically while you play.
+
+Learn this path once and every synth makes sense. The knobs on these pages control a **real GhostSynth** built into GhostTheory: press **LOAD + PLAY**, turn the knobs, and play the keyboard at the bottom.
+@synth preset=Init notes="C3 E3 G3" beats=2 :: The Init patch: one saw oscillator, open filter, simple envelope
+@knobs a_pos flt_cutoff flt_res e1_a e1_r rev_mix :: Oscillator shape, filter, envelope, reverb: the whole path in six knobs
+
+> SERUM: The same path in Serum: OSC A/B/C (+ SUB and NOISE) -> FILTER -> ENV 1 (always the volume) -> FX rack. Modulators: ENV 2-4, LFO 1-10, macros, velocity, mod wheel.
+
+?mc In what order does sound usually flow through a synth?
+* Oscillators -> filter -> amp -> FX
+- FX -> filter -> oscillators -> amp
+- Amp -> oscillators -> FX -> filter
+- Filter -> FX -> amp -> oscillators
+= Make the tone, shape it, shape its volume, then add effects.
+
+?mc What do modulators (envelopes, LFOs) do?
+* Move other knobs automatically over time
+- Make the raw tone
+- Add reverb
+- Save presets
+= Modulation = automatic knob movement.
+
+#TAKEAWAYS
+- **Oscillator -> Filter -> Amp -> FX**, with **modulators** moving knobs.
+- It's the same path in GhostSynth, Serum and almost every synth.
+
+#LESSON SD1.2 | Waveforms and harmonics | 9
+Every pitched sound is a **fundamental** (the note you hear) plus **harmonics** (quieter tones at 2x, 3x, 4x... the frequency). The mix of harmonics is the **timbre**: why a flute and a trumpet playing the same note sound different.
+
+## The four classic waveforms
+- **Sine**: only the fundamental. Pure, round: sub-bass, 808s, soft tones.
+- **Triangle**: odd harmonics, very quiet. Soft, flute-like: plugg leads.
+- **Saw**: every harmonic. Bright and buzzy: leads, supersaws, strings, brass.
+- **Square**: odd harmonics, strong. Hollow, woody: chiptune, clarinet-like, plucky basses.
+@synth preset=Init flt_on=0 a_pos=0 notes="C3" beats=2 :: Sine (Basic Shapes, Position 0)
+@synth preset=Init flt_on=0 a_pos=0.333 notes="C3" beats=2 :: Triangle (Position 0.33)
+@synth preset=Init flt_on=0 a_pos=0.667 notes="C3" beats=2 :: Saw (Position 0.67)
+@synth preset=Init flt_on=0 a_pos=1 notes="C3" beats=2 :: Square (Position 1)
+@knobs a_pos :: Sweep Position slowly while holding a note: sine -> triangle -> saw -> square
+
+?mc Which waveform contains only the fundamental, no harmonics?
+* Sine
+- Saw
+- Square
+- Triangle
+= Sine = pure fundamental.
+
+?mc Which waveform is brightest, with every harmonic?
+* Saw
+- Sine
+- Triangle
+- Square
+= Saw contains all harmonics (1/n strength).
+
+?mc Square and triangle waves contain only which harmonics?
+* Odd harmonics (1, 3, 5, 7...)
+- Even harmonics only
+- No harmonics
+- Every harmonic
+= Both are odd-harmonic; triangle's are much quieter.
+
+> PRODUCER: Rule of thumb: **sine for subs, saw for brightness, square for hollow, triangle for soft**. Most patches start from one of these.
+
+#TAKEAWAYS
+- Timbre = the mix of **harmonics** above the fundamental.
+- Sine (pure), triangle (soft, odd), saw (bright, all), square (hollow, odd).
+- On GhostSynth's Basic Shapes table: Position 0 / 0.33 / 0.67 / 1.
+
+#LESSON SD1.3 | Oscillators, wavetables and pitch | 9
+## Wavetables
+A **wavetable** is a stack of single-cycle waveforms (**frames**). **Position** chooses a frame, and moving it morphs smoothly between them. That's how one oscillator can go from dark to bright, or "talk" (formant tables).
+@synth preset=Init a_table=Harmonic_Sweep a_pos=0.1 flt_on=0 notes="C3" beats=3 :: Harmonic Sweep: Position adds harmonics one by one
+@knobs a_table a_pos a_level :: Try other tables (Formant Vowels, Growl, Glass...) and sweep Position
+
+GhostSynth has 20 tables plus **IMPORT WAV**: Serum-format tables (2048-sample frames) load frame by frame, and any other sound is sliced into 64 frames.
+
+## Pitch controls
+- **Octave** (+/-3): jumps of 12 semitones.
+- **Semi** (+/-12): semitone steps. **+7** stacks a 5th, **+12** an octave: classic for thick leads.
+- **Fine** (+/-100 cents): small offsets for chorus-like beating between oscillators.
+@synth preset=Init b_on=1 b_pos=0.667 b_semi=7 b_level=0.5 notes="C3" beats=2 :: Osc B a 5th above Osc A (+7 semitones)
+@knobs b_on b_oct b_semi b_fine b_level :: Osc B pitch and level
+
+> SERUM: Serum's oscillator has the same controls: **WT POS** (Position), **OCT / SEM / FIN / CRS** (octave, semitone, fine, coarse), **LEVEL**, **PAN**. Serum's factory "Basic Shapes" table goes sine -> triangle -> saw -> square, just like GhostSynth's.
+
+?mc What does a wavetable oscillator's Position knob do?
+* Chooses (and morphs between) frames of the wavetable
+- Sets the volume
+- Changes the octave
+- Pans the sound
+= Position = where you are inside the table.
+
+?mc Osc B set to +7 semitones above Osc A plays...
+* A perfect 5th above
+- An octave above
+- A major 3rd above
+- The same note
+= 7 semitones = perfect 5th (Unit 5 of the theory course).
+
+#TAKEAWAYS
+- A **wavetable** = frames; **Position** morphs between them.
+- **Octave / Semi / Fine** tune each oscillator; +7 = 5th, +12 = octave.
+- Serum: WT POS, OCT, SEM, FIN, CRS, LEVEL, PAN.
+
+#LESSON SD1.4 | Unison and warp | 10
+## Unison: one oscillator, many voices
+**Unison** stacks copies of the oscillator, slightly **detuned** and spread across the stereo field. It's the "supersaw" sound behind trance, rage leads and huge pads.
+- **Unison** (1-8 voices).
+- **Detune**: how far apart they're tuned. In GhostSynth, 0.2 = about +/-7 cents, 0.5 = +/-28, 1.0 = +/-80.
+- **Unison Blend**: level of the outer (most detuned) voices compared with the center.
+- **Unison Width**: stereo spread.
+@synth preset=Init a_uni=1 notes="C4 E4 G4" beats=2 :: One voice
+@synth preset=Init a_uni=7 a_detune=0.45 a_blend=0.8 a_width=0.9 notes="C4 E4 G4" beats=2 :: Seven voices, Detune 0.45: a supersaw
+@knobs a_uni a_detune a_blend a_width :: Unison controls
+
+> WATCH OUT: Wide unison on **bass** smears the low end and collapses in mono. Keep bass and 808s at 1-2 voices (or put the wide part an octave up).
+
+## Warp: bend the waveform
+**Warp** reshapes the waveform before you hear it:
+- **Sync**: hard-sync sweep: aggressive, vocal "yoi" sounds.
+- **Bend**: squeezes the wave's shape: brighter or darker.
+- **PWM**: pulse-width style narrowing: nasal, classic analog.
+- **Mirror**: folds the wave into itself.
+- **FM (other osc)**: the other oscillator modulates this one's phase: metallic, bell-like, growly.
+@synth preset=Init a_warp=Sync a_warpamt=0.4 flt_on=0 notes="C3" beats=2 :: Sync warp at 0.4
+@knobs a_warp a_warpamt :: Choose a warp and sweep the amount
+
+?mc What does unison do?
+* Stacks detuned copies of an oscillator for a wider, thicker sound
+- Raises the pitch by an octave
+- Adds reverb
+- Filters the sound
+= Unison = several slightly detuned voices.
+
+?mc Why keep unison low on 808s?
+* Detuned low voices smear the bass and can cancel in mono
+- 808s can't use unison
+- It makes them too quiet
+- It changes the key
+= Low end wants to be focused and mono.
+
+> SERUM: Serum's unison section: **UNISON** (voices), **DETUNE**, **BLEND**, **WIDTH** (plus MODE, STACK, RANGE in Serum 2). Warp modes include **Sync**, **Bend**, **PWM**, **Mirror**, **FM (from another osc)** and many more; Serum 2 lets you use two warps at once.
+
+#TAKEAWAYS
+- Unison: voices, **Detune**, **Blend**, **Width**. Great for leads and pads; keep bass narrow.
+- Warp: Sync, Bend, PWM, Mirror, FM.
+- Serum: UNISON / DETUNE / BLEND / WIDTH and WARP.
+
+#UNIT SD2 | Sound Design 2: Filter, Envelopes and Modulation | INTERMEDIATE | Shape the tone, shape it over time, make it move
+
+#LESSON SD2.1 | The filter | 10
+The **filter** removes frequencies. It's the most important tone control on a synth.
+- **Low-pass** (LP): keeps lows, cuts highs. Darker as you lower **Cutoff**. The default for basses, pads, plucks.
+- **High-pass** (HP): keeps highs, cuts lows. Thins a sound out.
+- **Band-pass** (BP): keeps a band around the cutoff. Telephone, nasal.
+- **Notch**: cuts a narrow band. Phasey movement when swept.
+- **12 vs 24**: the slope. 24 dB/oct cuts more steeply (darker, more "synthy") than 12.
+- **Dirty LP**: a driven low-pass with extra saturation.
+@synth preset=Init flt_type=Low-pass_24 flt_cutoff=500 flt_res=0.2 notes="C3" beats=3 :: Low-pass 24 at 500 Hz
+@knobs flt_type flt_cutoff flt_res flt_drive :: Sweep Cutoff while holding a note
+
+## Resonance and drive
+- **Resonance** boosts frequencies right at the cutoff: a whistling peak. Moderate (0.2-0.4) adds character; high values squeal.
+- **Drive** saturates the signal going into the filter: thicker, grittier.
+
+?mc A low-pass filter...
+* Keeps the lows and cuts the highs
+- Keeps the highs and cuts the lows
+- Only cuts one narrow band
+- Makes the sound louder at all frequencies
+= LP lets low frequencies pass.
+
+?mc What does resonance do?
+* Boosts the frequencies right around the cutoff
+- Lowers the cutoff
+- Adds reverb
+- Detunes the oscillators
+= A peak at the cutoff frequency.
+
+---
+## Key tracking
+**Key Track** moves the cutoff with the note: at 1.0, the cutoff rises an octave for every octave you play, so high notes aren't duller than low ones.
+@knobs flt_key :: Key Track (0 = fixed cutoff, 1 = follows the keyboard 100%)
+
+> SERUM: Serum's filter: **CUTOFF**, **RES**, **DRIVE**, **FAT** (and type-specific knobs), **PAN**, **MIX**, with routing switches for SUB / A / B / C / NOISE. Types like **Low 12 / Low 24**, **MG Low** (ladder, close to Dirty LP), **High**, **Band**, **Notch**. Key tracking is a mod-matrix route in Serum: **NOTE# -> Cutoff**.
+
+?mc Why turn up Key Track?
+* So the cutoff follows the note and high notes stay bright
+- To add vibrato
+- To make the synth mono
+- To slow the attack
+= Key tracking keeps brightness consistent across the keyboard.
+
+#TAKEAWAYS
+- LP darkens, HP thins, BP isolates, Notch phases; 24 dB/oct is steeper than 12.
+- **Resonance** = peak at cutoff; **Drive** = grit into the filter.
+- **Key Track** keeps tone even across octaves.
+
+#LESSON SD2.2 | Envelopes: ADSR | 11
+An **envelope** shapes something over the length of a note. The classic is **ADSR**:
+- **Attack**: time to reach full level after the key is pressed.
+- **Decay**: time to fall from full to the sustain level.
+- **Sustain**: the level held while the key stays down (a level, not a time).
+- **Release**: time to fade to silence after the key is released.
+
+**Env 1** controls GhostSynth's **volume**. Its shape decides what kind of sound it is:
+- **Pluck**: A 0.001 s, D 0.3-0.6 s, **S 0**, R 0.2-0.4 s.
+- **Pad**: **A 0.8-2 s**, D 1 s, S 0.8, **R 2-3 s**.
+- **Lead**: A 0.005 s, D 1 s, S 0.8, R 0.3 s.
+- **808**: A 0.001 s, **D 2-4 s**, S 0.25-0.5, R 0.3 s.
+@synth preset=Init e1_a=0.001 e1_d=0.4 e1_s=0 e1_r=0.3 notes="C4" beats=1 :: Pluck envelope
+@synth preset=Init e1_a=1.5 e1_d=1 e1_s=0.8 e1_r=2.5 a_uni=4 a_detune=0.25 notes="C3 G3 E4" beats=4 :: Pad envelope
+@knobs e1_a e1_d e1_s e1_r :: Env 1 (volume)
+
+?mc Which ADSR stage is a level rather than a time?
+* Sustain
+- Attack
+- Decay
+- Release
+= Sustain is the level held while the key is down.
+
+?mc A pluck usually has a sustain of...
+* 0 (it dies away while you hold the key)
+- 1 (full level)
+- 0.8
+- It has no envelope
+= No sustain: it decays to silence.
+
+---
+## Envelopes as modulators: the filter pluck
+**Env 2** is wired to the filter through **Filter Env**. A fast Env 2 (A 0.001, D 0.25, S 0) with Filter Env at +0.6 opens the filter at the start of each note and closes it quickly: the classic **plucky filter sweep**.
+@synth preset=Init flt_type=Low-pass_24 flt_cutoff=400 flt_res=0.25 flt_env=0.6 e2_a=0.001 e2_d=0.25 e2_s=0 e1_a=0.001 e1_d=0.6 e1_s=0 e1_r=0.3 notes="C4 E4 G4" beats=1 :: Filter-envelope pluck
+@knobs flt_cutoff flt_env e2_d e2_s :: Try longer Env 2 decays for a slower sweep
+
+## The 808 pitch punch
+**Env 3** routed to **Pitch (all)** in the MOD MATRIX with a 35 ms decay makes each note start a few semitones high and drop: the "knock" at the front of an 808 (amount 0.4 = about 5 semitones).
+@synth preset=808_Clean_Sub notes="C2" beats=2 :: 808 Clean Sub: Env 3 -> Pitch gives the punch
+@knobs e3_d m1_amt :: Env 3 decay and the pitch-punch amount (mod slot 1)
+
+> SERUM: **ENV 1** is always Serum's amp envelope (**ATK, HOLD, DEC, SUS, REL**). For a filter pluck, drag **ENV 2** onto **CUTOFF**. For an 808 punch, drag **ENV 3** onto the oscillator's **pitch (CRS/SEM)** with a short decay. Serum shows times in ms and sustain in dB (0.4 linear = about -8 dB).
+
+#TAKEAWAYS
+- **ADSR**: attack, decay, sustain (level), release.
+- Env 1 = volume: pluck (S 0), pad (slow A/R), 808 (long D).
+- Env 2 -> filter for plucks; Env 3 -> pitch for 808 punch.
+
+#LESSON SD2.3 | LFOs and the mod matrix | 11
+## LFOs
+An **LFO** (low-frequency oscillator) is a slow, repeating wave that moves a knob back and forth: vibrato (pitch), wobble (cutoff), tremolo (volume), sweeping pads (wavetable position).
+- **Shape**: Sine, Triangle, Saw up, Saw down, Square, Random steps, Random smooth.
+- **Rate**: 0.01-30 Hz, or **Sync** to the tempo with a **Division** (4 bars down to 1/32, dotted and triplet).
+- **Retrigger**: restart the LFO on every note (on = every note wobbles the same way).
+@synth preset=Init flt_type=Low-pass_24 flt_cutoff=300 flt_res=0.45 l1_sync=1 l1_div=1/8 m1_src=LFO_1 m1_dst=Cutoff m1_amt=0.6 a_uni=2 a_detune=0.2 mono=1 notes="C2" beats=4 :: LFO 1 synced at 1/8 -> Cutoff: a wobble bass
+@knobs l1_shape l1_div l1_sync m1_amt flt_cutoff :: Change the Division for faster or slower wobbles
+
+## The mod matrix
+The **MOD MATRIX** routes any **Source** to any **Destination** with an **Amount** (-1 to +1). 8 slots.
+- Sources: Env 2, Env 3, LFO 1, LFO 2, **Velocity**, **Mod wheel**, Macro 1-4, **Note** (key position), **Random** (per note).
+- Destinations: A/B Position, A/B Warp, pitches, levels, Cutoff, Resonance, Filter Drive, A/B Detune, Pan, Volume, LFO rates, and FX amounts (Dist Drive, Delay Mix, Reverb Mix, Chorus Mix, Hyper Amount).
+- Ranges at Amount 1.0: **Cutoff +/-7 octaves**, **Pitch (all) +/-12 semitones**, **A/B Pitch +/-24 semitones**, Position full range.
+
+?mc What does an LFO synced to 1/8 on the cutoff create?
+* A rhythmic wobble, eight per bar
+- A pitch drop
+- A longer release
+- More unison voices
+= Synced LFO -> cutoff = wobble.
+
+?mc You want harder key presses to sound brighter. Which route?
+* Velocity -> Cutoff (positive amount)
+- LFO 1 -> Pan
+- Env 3 -> Pitch
+- Random -> Volume
+= Velocity source, cutoff destination.
+
+---
+## Vibrato and movement
+Vibrato is a sine LFO at 5-6 Hz on pitch with a tiny amount: 0.004-0.006 on A Pitch is about 10-15 cents, felt more than heard. Slow LFOs (0.1-0.3 Hz) on Position make pads evolve.
+@synth preset=Init a_table=Spectral_Pad a_pos=0.3 l1_rate=0.2 m1_src=LFO_1 m1_dst=A_Position m1_amt=0.3 e1_a=1 e1_r=2 notes="C3 G3 D4" beats=6 :: A slow LFO on Position: an evolving pad
+@knobs l1_rate m1_amt :: LFO rate and depth
+
+## Macros
+**Macro 1-4** are sources too: map one macro to several destinations (cutoff + reverb + distortion) and you've built a performance knob. That's how the presets' Tone/Shape/Space/Grit knobs work.
+
+> SERUM: Serum has **LFO 1-10** (MODE: FREE, RETRIG, ENVELOPE; RATE or BPM sync; RISE, DELAY, SMOOTH; draw any shape), **8 macros**, and a **MATRIX** (SOURCE, AMOUNT, DESTINATION, AUX SOURCE, curve). Drag-and-drop from a modulator onto any knob does the same thing as a matrix slot.
+
+#TAKEAWAYS
+- **LFO**: shape, rate or synced division, retrigger. Wobble = synced LFO -> cutoff.
+- **Mod matrix**: source -> destination -> amount (cutoff +/-7 oct, pitch +/-12 st at 1.0).
+- **Macros** turn several routes into one performance knob.

@@ -1,0 +1,183 @@
+#UNIT 3 | The Major Scale and Keys | BEGINNER | Whole and half steps, scale degrees, key signatures, the circle of fifths
+
+#LESSON 3.1 | Building the major scale | 8
+A **scale** is a set of notes in order, from one note (the **tonic**) up to the same note an octave higher. The **major scale** is the foundation of Western music: almost every other scale is described as "the major scale with a few changes".
+
+## The recipe: W W H W W W H
+Every major scale uses this pattern of **whole** (W) and **half** (H) steps:
+**W - W - H - W - W - W - H**
+Start on C and follow it, and you get only the white keys: C D E F G A B C.
+@scale C major :: C major: W W H W W W H
+
+> MEMORY TRICK: Two wholes, a half, three wholes, a half. "2-1-3-1".
+
+?mc What's the step pattern of the major scale?
+* W W H W W W H
+- W H W W H W W
+- W W W H W W H
+- H W W W H W W
+= Two whole, one half, three whole, one half.
+
+---
+## The rule of letters
+Build a major scale on any note and you'll need sharps or flats to keep the pattern. One rule keeps the spelling right: **use every letter once, in order.** That's why G major has F#, not Gb.
+@scale G major :: G major: one sharp (F#)
+@scale F major :: F major: one flat (Bb)
+
+?spell scale D major :: Which is the D major scale?
+
+?spell scale Bb major
+
+?build scale A major :: Play every note of A major on the keyboard (any order).
+
+> WATCH OUT: F# major contains **E#**, not F. The letter rule wins: F# G# A# B C# D# **E#**. E# is the same key as F, but it keeps one-letter-per-note intact.
+
+?spell scale F# major :: The tricky one: F# major.
+
+#TAKEAWAYS
+- Major scale = **W W H W W W H**.
+- Use **every letter once**: it decides whether a note is a sharp or a flat.
+- C major is all white keys.
+
+#LESSON 3.2 | Scale degrees and their jobs | 8
+Each note of a scale has a number (its **scale degree**) and a name that describes its job. Theory talks in degrees because they work in **every key**: "degree 5" is G in C major, D in G major, Eb in Ab major.
+
+- **1 Tonic**: home. Music feels finished here.
+- **2 Supertonic**: just above the tonic.
+- **3 Mediant**: halfway between tonic and dominant. Decides major vs minor.
+- **4 Subdominant**: the 5th below the tonic.
+- **5 Dominant**: the strongest pull back home.
+- **6 Submediant**: halfway down to the subdominant.
+- **7 Leading tone**: a half step below the tonic; it "leads" up to it.
+
+Singers often use **solfège**: **do re mi fa sol la ti do**. Same idea: do = 1, sol = 5, ti = 7.
+@play C4 D4 E4 F4 G4 A4 B4 C5:2 :: do re mi fa sol la ti do
+
+?mc Which scale degree is the dominant?
+* 5
+- 4
+- 7
+- 3
+= Degree 5 = dominant. It pulls strongly back to 1.
+
+?mc In G major, which note is the leading tone?
+* F#
+- F
+- G
+- E
+= The 7th degree of G major is F#, a half step below G.
+
+---
+## Hearing the pull
+Some degrees feel stable (1, 3, 5) and some want to move. Listen to the leading tone (7) itching to rise to 1, and 4 wanting to fall to 3.
+@play C4 E4 G4 B4:2 C5:2 :: Ti wants to resolve up to do
+@play G4 F4:2 E4:2 :: Fa leans down to mi
+
+?mc Which degree of the scale is "home"?
+* 1 (tonic)
+- 5 (dominant)
+- 7 (leading tone)
+- 4 (subdominant)
+= The tonic is home; everything else is heard in relation to it.
+
+?playback C4 D4 E4 C4 :: Play back: do re mi do (in C).
+
+?playback G4 F4 E4 D4 C4 :: Play back this descending line: sol fa mi re do.
+
+#TAKEAWAYS
+- Degrees **1-7**: tonic, supertonic, mediant, subdominant, dominant, submediant, leading tone.
+- Solfège: do re mi fa sol la ti.
+- **1 3 5** feel stable; **7** pulls up to 1, **4** leans down to 3.
+
+#LESSON 3.3 | Key signatures | 9
+Writing the same sharps or flats on every note gets old fast. A **key signature** at the start of each line says "these notes are always sharp (or flat)". A piece in **D major** has F# and C# in its signature; every F and C is played sharp unless marked otherwise.
+@staff treble D4 E4 F#4 G4 A4 B4 C#5 D5 :: key=D major :: D major with its signature (F# and C#)
+
+## Order of sharps and flats
+Sharps are always added in the same order: **F C G D A E B**. Flats go the reverse way: **B E A D G C F**.
+
+> MEMORY TRICK: Sharps: "**F**ather **C**harles **G**oes **D**own **A**nd **E**nds **B**attle." Flats: "**B**attle **E**nds **A**nd **D**own **G**oes **C**harles' **F**ather."
+
+?mc Which sharp always comes first in a key signature?
+* F#
+- C#
+- G#
+- B#
+= Order of sharps: F C G D A E B.
+
+?mc What's the order of flats?
+* B E A D G C F
+- F C G D A E B
+- E A D G C F B
+- B A G F E D C
+= Flats are the sharps backwards.
+
+---
+## Reading the key from the signature
+- **Sharp keys**: the last sharp is the leading tone, so the key is a **half step above the last sharp**. Last sharp G#? Key = A major.
+- **Flat keys**: the **second-to-last flat** is the key. Flats Bb Eb Ab? Key = Eb major. (One flat = F major: just memorize that one.)
+
+?keysig E major
+
+?keysig Ab major
+
+?spell key A major :: Which sharps are in A major, in order?
+
+?spell key Eb major
+
+?mc A signature has four sharps (F# C# G# D#). What major key is it?
+* E major
+- D major
+- B major
+- A major
+= Last sharp D#; a half step up is E.
+
+#TAKEAWAYS
+- Sharps: **F C G D A E B**. Flats: **B E A D G C F**.
+- Sharp key = half step above the last sharp. Flat key = the second-to-last flat.
+- One flat = F major (memorize it).
+
+#LESSON 3.4 | The circle of fifths | 9
+Line up all 12 major keys so each one is a **perfect 5th** (7 half steps) above the last, and they form a circle. Going **clockwise** (up a 5th) adds **one sharp**. Going **counterclockwise** (down a 5th, which is up a 4th) adds **one flat**.
+@circle :: Click any key to hear its tonic chord
+
+C (0) - G (1#) - D (2#) - A (3#) - E (4#) - B (5#) - F#/Gb (6) - Db (5b) - Ab (4b) - Eb (3b) - Bb (2b) - F (1b) - back to C.
+
+?mc Going one step clockwise on the circle of fifths does what to the key signature?
+* Adds one sharp (or removes a flat)
+- Adds one flat
+- Adds two sharps
+- Nothing changes
+= Clockwise = up a 5th = one more sharp.
+
+?mc Which key is one step counterclockwise from C?
+* F major (1 flat)
+- G major (1 sharp)
+- A minor
+- Bb major
+= Counterclockwise = down a 5th: C to F.
+
+---
+## Why producers love the circle
+- **Neighbors on the circle are closely related keys.** They share six of their seven notes, so switching between them sounds smooth.
+- **Chords next to each other on the circle sound good in a row.** Roots that fall by 5ths (D - G - C) are the strongest progressions in music; you'll meet them again in Unit 7.
+- The **inner ring** holds each key's relative minor (same signature): C and Am, G and Em, F and Dm.
+@chords Dm G C :: beats=4 :: Roots falling a 5th each time: the strongest motion in harmony
+
+?keysig random
+
+?keysig random
+
+?mc Which two keys share a key signature?
+* C major and A minor
+- C major and C minor
+- G major and D major
+- F major and B minor
+= Relative keys share a signature (C major and A minor have no sharps or flats).
+
+> PRODUCER: Making a medley, transition or remix? Moving to a key **one step** around the circle (or to the relative minor) almost always sounds natural.
+
+#TAKEAWAYS
+- Keys a **5th** apart sit next to each other; clockwise adds sharps, counterclockwise adds flats.
+- Neighbors on the circle share 6 of 7 notes: smooth key changes.
+- The inner ring is each key's **relative minor**.

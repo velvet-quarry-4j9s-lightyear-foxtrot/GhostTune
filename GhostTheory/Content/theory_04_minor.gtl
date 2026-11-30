@@ -1,0 +1,160 @@
+#UNIT 4 | Minor Scales | BEGINNER | Natural, harmonic and melodic minor, relative and parallel keys, minor in trap
+
+#LESSON 4.1 | The natural minor scale | 8
+Minor keys sound darker, sadder or more tense than major. Most trap, drill, emo rap and R&B lives in minor.
+
+The **natural minor** scale's pattern is **W H W W H W W**. Start on A and you get all white keys again: A B C D E F G A.
+@scale A natural minor :: A natural minor: W H W W H W W
+
+Compare it to major starting on the same note. Minor has a **lowered 3rd, 6th and 7th** (b3, b6, b7).
+@scale C major :: C major
+@scale C natural minor :: C natural minor: Eb, Ab and Bb instead of E, A and B
+
+> EAR: The **3rd** is the biggest clue. C-E (major 3rd) sounds bright. C-Eb (minor 3rd) sounds dark.
+
+?mc What's the step pattern of natural minor?
+* W H W W H W W
+- W W H W W W H
+- W H W W H W+H H
+- H W W H W W W
+= Natural minor: W H W W H W W.
+
+?spell scale E natural minor :: Which is E natural minor?
+
+?spell scale C natural minor
+
+?ear scale major "natural minor" :: Major or natural minor?
+
+#TAKEAWAYS
+- Natural minor = **W H W W H W W**.
+- Compared to major on the same tonic: **b3, b6, b7**.
+- The 3rd decides the color: major 3rd bright, minor 3rd dark.
+
+#LESSON 4.2 | Relative and parallel keys | 8
+## Relative minor
+Every major key has a **relative minor** that uses **exactly the same notes and key signature**, just starting on a different note. The relative minor starts on the **6th degree** of the major scale, which is **3 half steps below** the major tonic.
+- C major and **A minor**: no sharps or flats
+- G major and **E minor**: one sharp
+- Eb major and **C minor**: three flats
+@chords C Am :: beats=4 :: C major and A minor share every note
+
+?mc What's the relative minor of F major?
+* D minor
+- F minor
+- A minor
+- C minor
+= Down 3 half steps from F: E, Eb, D. D minor (one flat).
+
+?mc What's the relative major of E minor?
+* G major
+- E major
+- C major
+- B major
+= Up 3 half steps from E: G. Both have one sharp.
+
+---
+## Parallel minor
+The **parallel minor** shares the same **tonic** but a different signature: C major and **C minor** (three flats). Borrowing chords from the parallel minor is one of the most emotional moves in pop (Unit 12).
+@chords C F C :: beats=2 :: In C major
+@chords Cm Fm Cm :: beats=2 :: The same moves in C minor (parallel)
+
+?keysig C minor
+
+?keysig B minor
+
+?mc C major and C minor are...
+* Parallel keys (same tonic)
+- Relative keys (same notes)
+- Enharmonic keys
+- The same key
+= Same tonic, different notes: parallel.
+
+> PRODUCER: A sample in a major key can often be flipped dark by moving to its relative minor and making the **6th degree** your new home chord. Same notes, new center.
+
+#TAKEAWAYS
+- **Relative** keys share notes and signature; the minor starts 3 half steps below the major.
+- **Parallel** keys share a tonic (C major / C minor).
+- Major's 6th degree = its relative minor's tonic.
+
+#LESSON 4.3 | Harmonic and melodic minor | 9
+Natural minor has a problem: its 7th degree is a **whole step** below the tonic, so it doesn't pull home strongly. Composers fixed that in two ways.
+
+## Harmonic minor: raise the 7th
+**Harmonic minor** raises the 7th a half step, creating a real **leading tone**. In A minor, G becomes **G#**. This gives minor keys a major V chord (E major in A minor), which pulls hard back to the tonic.
+@scale A harmonic minor :: A harmonic minor: G# instead of G
+
+The raised 7th leaves a gap of **3 half steps** between the 6th and 7th (F to G#): the **augmented 2nd**. That gap is the "exotic", "evil" or Middle-Eastern sound you hear in so many dark trap melodies.
+@interval F4 G#4 :: The augmented 2nd: F to G# (3 half steps, but spelled as a 2nd)
+
+?spell scale D harmonic minor :: Which is D harmonic minor?
+
+?mc Harmonic minor is natural minor with which change?
+* Raised 7th
+- Raised 6th and 7th
+- Lowered 2nd
+- Raised 3rd
+= Raise degree 7 to make a leading tone.
+
+---
+## Melodic minor: raise the 6th and 7th
+Singers found the augmented 2nd awkward, so **melodic minor** raises **both the 6th and 7th** going up. In classical music it goes back to natural minor coming down. In jazz and modern music, it uses the raised notes both ways (called "jazz minor").
+@scale A melodic minor :: A melodic minor (ascending): F# and G#
+
+?ear scale "natural minor" "harmonic minor" "melodic minor" :: Which minor scale is it?
+
+?spell scale G melodic minor
+
+?mc Why does harmonic minor raise the 7th?
+* To create a leading tone that pulls up to the tonic
+- To make the scale sound major
+- To avoid the augmented 2nd
+- To remove a sharp
+= The raised 7th is a half step below the tonic: the leading tone.
+
+#TAKEAWAYS
+- **Harmonic minor** = natural minor + raised 7 (leading tone). Has an augmented 2nd (b6 to 7).
+- **Melodic minor** = natural minor + raised 6 and 7 going up (jazz uses it both ways).
+- Raised 7 gives minor keys a strong **major V** chord.
+
+#LESSON 4.4 | Minor in trap and rap | 8
+Trap, drill and emo rap lean heavily on minor. Here's what that looks like in a real beat.
+
+## Keys producers love
+You'll hear lots of beats in **C minor, F minor, G minor, A minor and E minor**. There's no magic key: what matters is where your 808 sits. An 808 in F or G has a strong fundamental (roughly 44-49 Hz in the lowest common octave) that hits hard on big speakers without disappearing on small ones.
+
+## The 808 follows the roots
+The simplest rule in trap: **the 808 plays the root of each chord** (the chord's letter name), with slides and extra notes for movement.
+@roman i VI III VII :: key=A minor beats=4 :: The classic minor loop: Am - F - C - G (i - VI - III - VII)
+@play A1:2 A1:1 A1:1 F1:4 C2:4 G1:4 :: bpm=90 :: A matching bass line: the roots of each chord
+
+?mc In a beat looping Am - F - C - G, what notes should the 808 hit first in each bar?
+* A, F, C, G
+- A, A, A, A
+- C, E, G, B
+- G, C, F, A
+= The 808 usually follows the chord roots.
+
+---
+## Harmonic minor melodies
+Raise the 7th in the melody (G# in A minor) for that dark, cinematic sound. It's especially strong right before the melody lands on the tonic.
+@play A4:0.5 B4:0.5 C5:0.5 B4:0.5 G#4:1 A4:2 :: bpm=100 :: A minor melody using the raised 7th (G#)
+@roman i iv V i :: key=A minor beats=4 :: With a major V chord (E major) borrowed from harmonic minor
+
+?ear progression i-VI-III-VII | i-iv-V-i | i-VII-VI-VII :: Which minor progression is it?
+
+?mc Which scale gives a minor melody its "evil" augmented-2nd sound?
+* Harmonic minor
+- Natural minor
+- Major
+- Major pentatonic
+= Harmonic minor's b6 to raised 7 is an augmented 2nd.
+
+?build chord Am :: Play an A minor chord (A C E).
+
+> TRY IT: Drag the i - VI - III - VII loop into FL, put an 808 on the roots, and add a melody that uses G# right before landing on A.
+@drag roman i VI III VII :: key=A minor beats=4 :: A minor loop (drag into the piano roll)
+
+#TAKEAWAYS
+- Trap leans on minor keys; choose a key that suits your 808's range.
+- The 808 follows the **chord roots**.
+- Harmonic minor's **raised 7th** gives melodies their dark pull.

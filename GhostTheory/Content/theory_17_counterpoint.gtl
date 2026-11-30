@@ -1,0 +1,111 @@
+#UNIT 17 | Counterpoint | EXPERT | Writing independent lines that sound great together: species counterpoint, suspensions, and the fugue
+
+#LESSON 17.1 | First species: note against note | 10
+**Counterpoint** is the art of combining **independent melodies**. Bach's fugues, a bass line against a vocal, two synth lines weaving around each other: all counterpoint.
+
+The classic training method is **species counterpoint** (from Fux's 1725 textbook *Gradus ad Parnassum*): write a line against a given melody (the **cantus firmus**) under stricter rules, then loosen them species by species.
+
+## First species rules (note against note)
+- Every interval between the voices is a **consonance**: unison, 3rd, 5th, 6th, octave (and their compounds). No 2nds, 4ths, 7ths or tritones.
+- **Begin and end on perfect consonances** (unison, 5th or octave), and end with a step into the final note in both voices.
+- **No parallel 5ths or octaves**, and don't move into a perfect interval by similar motion in both voices.
+- Prefer **contrary motion** and **imperfect consonances** (3rds and 6ths) in the middle.
+- Mostly **steps**, with a few leaps (balanced by steps back).
+@play C4+C5:2 D4+B4:2 F4+A4:2 E4+C5:2 D4+B4:2 C4+C5:3 :: bpm=80 :: A short first-species example (cantus below, counterpoint above)
+
+?mc Which interval is NOT allowed between the voices in first species?
+* A perfect 4th
+- A major 6th
+- A minor 3rd
+- A perfect 5th
+= The 4th counts as a dissonance in two-voice counterpoint.
+
+?mc How should a first-species exercise begin and end?
+* On a perfect consonance (unison, 5th or octave)
+- On a 3rd
+- On a 2nd
+- On any interval
+= Perfect consonances frame the exercise.
+
+?mc Two voices move from a 5th to another 5th in the same direction. That's...
+* Parallel 5ths (forbidden)
+- Contrary motion
+- A suspension
+- Oblique motion
+= Parallel perfect intervals are avoided.
+
+#TAKEAWAYS
+- Counterpoint = independent lines that fit together.
+- First species: **consonances only**, perfect at the start and end, no parallel 5ths/8ves.
+- Prefer **contrary motion** and 3rds/6ths.
+
+#LESSON 17.2 | Second to fifth species: dissonance under control | 11
+Each species lets in a little more motion and dissonance, always with rules for handling it:
+- **Second species** (2 notes against 1): the strong beat must be consonant; the weak beat can be a **passing tone** (a dissonance approached and left by step in the same direction).
+- **Third species** (4 against 1): more passing tones and **neighbor tones**, plus classic figures like the **cambiata**.
+- **Fourth species** (syncopation): the upper note is tied over the beat, creating **suspensions**: a consonance becomes dissonant when the lower voice moves, then **resolves down by step**. Classic suspensions above the bass: **7-6**, **4-3**, **9-8** (and **2-3** in the bass).
+- **Fifth species** (florid): a free mix of everything, closest to real music.
+@play E4+G4:2 D4+G4:2 D4+F4:2 C4+E4:2 :: bpm=70 :: A 4-3 suspension: G is held as the lower voice moves to D (a 4th), then falls to F (a 3rd)
+@chords Csus4 C Gsus4 G :: beats=2 :: 4-3 suspensions in chord form
+
+?mc In fourth species, how does a suspension resolve?
+* Down by step
+- Up by leap
+- It stays forever
+- Up by step
+= Suspensions resolve down by step (except the 2-3 bass suspension).
+
+?mc In second species, where may a dissonant passing tone appear?
+* On the weak beat, approached and left by step
+- On the strong beat
+- Anywhere
+- Only at the final cadence
+= Strong beats stay consonant; weak beats can pass.
+
+---
+## Why producers should care
+Counterpoint is how to write a **countermelody** that doesn't fight your hook: move in **contrary motion**, sit a **3rd or 6th** away on strong beats, move when the hook holds (and hold when it moves), and use suspensions to create tension that resolves on the next chord.
+
+> TRY IT: Take a 2-bar hook. Write a second line that only moves when the hook holds a long note. You've just written a rhythmic counterpoint (and an ad-lib/instrument call-and-response).
+
+?mc A good countermelody usually...
+* Moves when the main melody holds, in mostly contrary motion
+- Copies the main melody exactly
+- Moves in parallel octaves with it
+- Plays every note at the same time as it
+= Independence: rhythmic and directional contrast.
+
+#TAKEAWAYS
+- 2nd species: weak-beat **passing tones**. 3rd: passing and **neighbors**.
+- 4th species: **suspensions** (7-6, 4-3, 9-8) resolve **down by step**.
+- Countermelodies: contrary motion, 3rds/6ths on strong beats, move when the hook holds.
+
+#LESSON 17.3 | The fugue | 9
+A **fugue** is counterpoint's most famous form. One short theme, the **subject**, is passed between voices:
+1. **Exposition**: voice 1 states the subject alone. Voice 2 enters with the **answer** (the subject moved to the dominant), while voice 1 continues with a **countersubject**. Each new voice enters the same way.
+2. **Episodes**: passages built from fragments of the subject, usually sequences that modulate.
+3. **Middle entries**: the subject returns in other keys.
+4. **Final entries**: back in the home key, often with **stretto** (entries overlapping).
+
+A **real answer** copies the subject exactly at the 5th; a **tonal answer** adjusts a note or two to stay in key.
+
+?mc In a fugue, what is the "answer"?
+* The subject restated in another voice, usually at the dominant
+- The final cadence
+- A new unrelated theme
+- The bass line
+= Answer = subject at the 5th (real or tonal).
+
+?mc What is stretto?
+* Subject entries overlapping each other
+- A slow introduction
+- A key change to the relative minor
+- The end of the exposition
+= Entries pile up before the previous one finishes.
+
+> PRODUCER: Layering a melody's **copy delayed by one or two bars** in another register is a quick "canon" (strict imitation, the fugue's simpler cousin). It works great for synth arps and vocal chops.
+
+#TAKEAWAYS
+- Fugue: **subject**, **answer** (at the 5th), **countersubject**, **episodes**.
+- **Real** vs **tonal** answer; **stretto** = overlapping entries.
+- A delayed copy of a line in another register = a **canon**.

@@ -1,0 +1,209 @@
+#UNIT 15 | Jazz, Blues and Neo-Soul Harmony | ADVANCED | Shell voicings, ii-V-I, substitutions, chord-scale theory and the blues
+
+#LESSON 15.1 | Jazz voicings | 10
+Jazz harmony treats **seventh chords as the basic chord** (triads sound unfinished). Pianists rarely play all the notes in root position; they use voicings that carry the color and leave room for the bass.
+
+## Shell voicings
+The **3rd** and **7th** decide a chord's quality (major 7, dominant, minor 7...). The **root** goes to the bass player. So the most basic voicing is a **shell**: root + 3rd + 7th, or root + 7th + 3rd.
+@chord D3 F3 C4 :: Dm7 shell: root, 3rd, 7th
+@chord G2 F3 B3 :: G7 shell: root, 7th, 3rd
+@chord C3 E3 B3 :: Cmaj7 shell: root, 3rd, 7th
+
+## Rootless voicings
+With a bass player (or 808) covering the root, the keys play **3-5-7-9** or **7-9-3-5**. This is the neo-soul and lo-fi keyboard sound.
+@chord F3 A3 C4 E4 :: Dm9 rootless (3 5 7 9) over an imagined D in the bass
+@chord F3 A3 B3 E4 :: G13 rootless (7 9 3 13)
+
+?mc Which two notes most define a seventh chord's quality?
+* The 3rd and the 7th
+- The root and the 5th
+- The 5th and the 9th
+- The root and the 9th
+= 3rd: major or minor. 7th: major or minor 7th.
+
+?mc In a rootless voicing, who plays the root?
+* The bass (or the 808)
+- Nobody: it's implied by the drums
+- The singer
+- The top note of the keys
+= Rootless voicings leave the root to the bass.
+
+?build chord Cmaj7 :: Play Cmaj7.
+
+#TAKEAWAYS
+- In jazz, the **7th chord** is the basic chord.
+- **Shells** = root + 3rd + 7th. **Rootless** = 3 5 7 9 (bass covers the root).
+- The **3rd and 7th** carry the chord's identity.
+
+#LESSON 15.2 | The ii-V-I | 10
+The **ii-V-I** is the most important progression in jazz: predominant, dominant, tonic, all with sevenths and roots falling in 5ths.
+- **Major**: **iim7 - V7 - Imaj7**. In C: **Dm7 - G7 - Cmaj7**.
+- **Minor**: **iiø7 - V7(b9) - im**. In C minor: **Dm7b5 - G7b9 - Cm7** (or Cm6, Cm(maj7)).
+@roman ii7 V7 Imaj7 :: key=C beats=2 :: Major ii-V-I
+@chords Dm7b5 G7b9 Cm7 :: beats=2 :: Minor ii-V-i
+
+## Guide tones
+Follow the **3rds and 7ths** through a ii-V-I and they move by **half step or not at all**: Dm7's C (7th) falls to B (3rd of G7); G7's F (7th) falls to E (3rd of Cmaj7). These **guide tones** are the smoothest possible line and a perfect starting point for a melody.
+@play F4+C5:2 F4+B4:2 E4+B4:4 :: bpm=90 :: Guide tones only: the whole progression in two voices
+
+?mc What are the chords of a ii-V-I in F major?
+* Gm7 - C7 - Fmaj7
+- Dm7 - G7 - Cmaj7
+- Gm7 - C7 - F7
+- Am7 - D7 - Gmaj7
+= ii = Gm7, V = C7, I = Fmaj7.
+
+?mc In a minor ii-V-i, what's the ii chord's quality?
+* Half-diminished (m7b5)
+- Minor 7th
+- Major 7th
+- Dominant 7th
+= ii in minor is half-diminished: Dm7b5 in C minor.
+
+?ear progression ii7-V7-Imaj7 | Imaj7-vi7-ii7-V7 | iii7-vi7-ii7-V7 :: Which jazz progression?
+
+---
+## ii-Vs everywhere
+Jazz tunes chain ii-Vs into many keys. Any target chord can get its own **ii-V**: to tonicize Fmaj7 in C, play **Gm7 - C7 - Fmaj7**.
+@chords Cmaj7 Gm7 C7 Fmaj7 Fm7 Bb7 Cmaj7 :: beats=2 :: ii-V into IV, then a borrowed ii-V back home
+
+?spell chord Gm7
+
+?spell chord C7
+
+> PRODUCER: The **iii7 - vi7 - ii7 - V7** chain (Em7 Am7 Dm7 G7 in C) is the classic R&B turnaround. Loop it with rootless voicings and a lazy swing for instant neo-soul.
+
+#TAKEAWAYS
+- **Major**: iim7 - V7 - Imaj7. **Minor**: iiø7 - V7(b9) - im.
+- **Guide tones** (3rds and 7ths) move by half step or stay.
+- Any chord can be approached by its own **ii-V**.
+
+#LESSON 15.3 | Substitutions | 11
+## Tritone substitution
+A dominant 7th can be replaced by the dominant 7th a **tritone** away. **G7** becomes **Db7**. They share the same tritone (**B/F** in G7 = **Cb/F** in Db7), so they resolve the same way, but the bass now slides down by **half step** to the tonic.
+@chords Dm7 G7 Cmaj7 :: beats=2 :: Normal ii-V-I
+@chords Dm7 Db7 Cmaj7 :: beats=2 :: With a tritone sub: the bass goes D - Db - C
+
+?mc What is the tritone substitute for G7?
+* Db7
+- D7
+- C#m7
+- F7
+= A tritone above G is Db (C#): Db7 shares G7's B and F.
+
+?mc Why does the tritone sub work?
+* It shares the same tritone (3rd and 7th) as the original dominant
+- It has the same root
+- It's in the same key signature
+- It has no 3rd
+= G7's B-F = Db7's F-Cb.
+
+---
+## Backdoor ii-V
+Instead of Dm7 - G7 - C, approach the tonic from the **bVII7**, borrowed from the parallel minor: **Fm7 - Bb7 - Cmaj7**. It sounds soulful and nostalgic.
+@chords Fm7 Bb7 Cmaj7 :: beats=2 :: Backdoor ii-V into C
+
+## Passing diminished chords
+Connect two diatonic chords with a **diminished 7th** a half step between them: **Cmaj7 - C#°7 - Dm7**. The C#°7 works like a vii°7/ii.
+@chords Cmaj7 C#dim7 Dm7 G7 :: beats=2 :: A passing diminished chord
+
+## Diatonic substitution
+Chords that share **two notes** can replace each other: **I, iii and vi** (tonic family) and **IV and ii** (predominant family).
+
+?mc The "backdoor" ii-V in C major is...
+* Fm7 - Bb7 - C
+- Dm7 - G7 - C
+- Dm7 - Db7 - C
+- Am7 - D7 - G
+= Borrowed iv7 and bVII7 resolving to I.
+
+?ear progression ii7-V7-Imaj7 | ii7-bII7-Imaj7 :: Normal ii-V-I or tritone sub?
+
+#TAKEAWAYS
+- **Tritone sub**: replace V7 with the dom7 a tritone away (G7 to Db7). Bass moves by half step.
+- **Backdoor ii-V**: iv7 - bVII7 - I.
+- **Passing dim7** chords and **diatonic subs** (I/iii/vi, IV/ii) add movement.
+
+#LESSON 15.4 | Chord-scale theory | 10
+**Chord-scale theory** pairs each chord with a scale for improvising or writing melodies. The scale includes all the chord tones plus the best-sounding tensions.
+- **Imaj7**: **Ionian** (major), or **Lydian** for a brighter, floating sound (#11 instead of the clashing 4th).
+- **iim7**: **Dorian**.
+- **V7** (unaltered): **Mixolydian**.
+- **V7#11**: **Lydian dominant**.
+- **V7 alt** (b9 #9 #11 b13): **altered scale**.
+- **V7b9**: **half-whole diminished**.
+- **m7b5**: **Locrian** (or Locrian #2).
+@scale D dorian :: Over Dm7: D Dorian
+@scale G mixolydian :: Over G7: G Mixolydian
+@scale C major :: Over Cmaj7: C Ionian
+
+> WATCH OUT: Some scale notes are **avoid notes**: they clash when held over the chord. The classic one is the **4th over a major 7th chord** (F over Cmaj7), a half step above the 3rd. Pass through it; don't land on it.
+
+?mc Which scale is usually paired with a minor 7th chord on ii?
+* Dorian
+- Phrygian
+- Aeolian
+- Locrian
+= iim7 = Dorian.
+
+?mc Over a V7 chord with b9, #9 and b13 tensions, which scale fits?
+* The altered scale
+- Mixolydian
+- Ionian
+- Major pentatonic
+= Altered = 7th mode of melodic minor: all the tensions.
+
+?spell scale G altered :: Which is the G altered scale?
+
+?spell scale C half-whole diminished :: Which is C half-whole diminished?
+
+#TAKEAWAYS
+- Imaj7 Ionian/Lydian, iim7 Dorian, V7 Mixolydian, m7b5 Locrian.
+- Altered dominants: **altered scale** or **half-whole diminished**.
+- Watch the **avoid note** (4th over maj7).
+
+#LESSON 15.5 | The blues | 11
+The **blues** is the root of rock, R&B, hip-hop, funk and jazz. Its harmony breaks classical rules: **every chord can be a dominant 7th**, including the tonic.
+
+## The 12-bar blues
+- **Bars 1-4**: I7 - I7 - I7 - I7
+- **Bars 5-8**: IV7 - IV7 - I7 - I7
+- **Bars 9-12**: V7 - IV7 - I7 - V7 (the last V7 is the **turnaround** back to the top)
+
+Common variation: **IV7 in bar 2** (the "quick change").
+@roman I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7 :: key=A beats=4 bpm=110 :: 12-bar blues in A (each chord = one bar)
+
+?mc In a basic 12-bar blues, which chord is in bars 5 and 6?
+* IV7
+- V7
+- I7
+- vi7
+= Bars 5-6: IV7, then back to I7 for bars 7-8.
+
+?mc What's unusual about blues harmony compared to classical harmony?
+* Even the tonic chord is usually a dominant 7th
+- It has no V chord
+- It's always in minor
+- It only uses triads
+= I7, IV7 and V7: all dominants.
+
+---
+## The blues scale
+The **blues scale** is minor pentatonic plus the **b5** ("blue note"): **1 b3 4 b5 5 b7**. Played over a **major** blues, the b3 against the chord's major 3rd is the sound of the blues itself.
+@scale A blues :: A blues scale: A C D Eb E G
+@play A3:0.5 C4:0.5 D4:0.5 Eb4:0.5 E4:1 G4:0.5 A4:1.5 :: bpm=100 :: A blues lick using the blue note (Eb)
+
+## Minor blues and jazz blues
+- **Minor blues**: i7 - iv7 - i7 / iv7 - i7 / bVI7 - V7 - i7.
+- **Jazz blues**: adds ii-Vs (e.g. a ii-V in bars 9-10, and turnarounds).
+
+?spell scale E blues :: Which is the E blues scale?
+
+?ear scale "minor pentatonic" blues major :: Minor pentatonic, blues or major?
+
+> PRODUCER: Sampling soul and funk? Most of it is blues-based: dominant 7th chords and the blues scale. Your melody over a sample will sit right if you use the **minor pentatonic** of the sample's key (or the blues scale for grit).
+
+#TAKEAWAYS
+- 12-bar blues: **I7 I7 I7 I7 | IV7 IV7 I7 I7 | V7 IV7 I7 V7**.
+- **Blues scale** = minor pentatonic + b5 (1 b3 4 b5 5 b7).
+- Blues harmony: dominant 7ths everywhere; minor 3rds over major chords.

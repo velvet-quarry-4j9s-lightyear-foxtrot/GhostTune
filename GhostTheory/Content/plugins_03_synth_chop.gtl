@@ -1,0 +1,192 @@
+#UNIT P3 | GhostSynth | BEGINNER | The wavetable synth: presets, macros, and every page and knob
+
+#LESSON P3.1 | GhostSynth tour: presets and macros | 7
+GhostSynth is an **instrument** (Channel Rack > + > GhostSynth): a wavetable synth in the style of Serum, built for rap, trap and hyperpop sounds.
+
+## Five pages
+- **MAIN**: preset browser, the 4 **MACRO** knobs, both oscillators' wavetables, and **QUICK EDIT**.
+- **OSC + FILTER**: everything about the two oscillators, the sub, the noise and the filter.
+- **ENV + LFO**: three envelopes, two LFOs, and the voice settings (mono, glide...).
+- **MOD MATRIX**: 8 slots routing any source to any destination, plus the macros.
+- **FX**: Hyper, Distortion, Chorus, Delay, Reverb, EQ.
+
+## 61 presets in 11 categories
+Init, 808s (8), Bass (6), Leads (10), Plucks (8), Keys (6), Pads (8), Bells (4), Arps (3), FX (4), Strings & Brass (3). **SAVE** stores your own sounds (Documents / ptwn.ghst / GhostSynth Presets) and they show up under **USER**.
+
+## Macros: four knobs that do the most
+Each preset maps its macros to several parameters at once. Typical sets:
+- 808s: **Tone, Grit, Sub, Squash** (squash = Hyper)
+- Leads: **Brightness, Width, Distortion, Space**
+- Most others: **Tone, Shape, Space, Grit**
+@synth preset=808_Classic notes="C2" beats=3 :: The 808 Classic preset loaded into the lab (this tab has a real GhostSynth inside)
+@knobs macro1 macro2 macro3 macro4 :: Turn the macros and play C1-C2 on the keyboard below
+
+?mc What do the 808 presets' macros control?
+* Tone, Grit, Sub, Squash
+- Attack, Decay, Sustain, Release
+- Brightness, Width, Distortion, Space
+- Cutoff, Resonance, Drive, Mix
+= 808s: Tone, Grit, Sub, Squash.
+
+?mc Where are your saved GhostSynth sounds listed?
+* Under USER in the preset browser
+- In FL's mixer
+- In GhostChords
+- They can't be reloaded
+= SAVE puts them in Documents / ptwn.ghst / GhostSynth Presets, listed under USER.
+
+---
+## QUICK EDIT
+The bottom of the MAIN page has the ten knobs you'll touch most: **Cutoff, Resonance, Attack, Decay, Sustain, Release, Glide, Unison detune, Reverb, Delay**.
+@knobs flt_cutoff flt_res e1_a e1_d e1_s e1_r glide a_detune rev_mix delay_mix :: The QUICK EDIT knobs (live)
+
+> TIP: For 808 slides, use any 808 preset (they're **mono with glide**) and **overlap** the notes in FL's piano roll. With Legato on, only overlapping notes glide.
+
+?mc How do you make an 808 glide in GhostSynth?
+* Use a mono preset with glide and overlap the notes in the piano roll
+- Turn the reverb up
+- Use the chorus
+- Press SAVE
+= Mono + glide; overlapping notes slide (Legato).
+
+#TAKEAWAYS
+- Pages: MAIN, OSC + FILTER, ENV + LFO, MOD MATRIX, FX.
+- 61 presets; macros do several things at once; SAVE -> USER.
+- 808 slides: mono + glide + overlapping notes.
+
+#LESSON P3.2 | Every GhostSynth knob | 12
+## OSC A and OSC B (OSC + FILTER page)
+- **Wavetable**: 20 built-in tables (Basic Shapes, Pulse Width, Analog Stack, Harmonic Sweep, Formant Vowels, Digital Grit, FM Bells, Hollow Square, Organ Drawbars, Sync Sweep, Growl, Soft Pluck, Choir Ah, Wavefold, Spectral Pad, 808 Sub, Glass, Reese, Vocal Talk, Noise Cycle) or **IMPORT WAV** (Serum-style 2048-sample tables load frame by frame).
+- **Position**: where you are inside the table (0-1). On Basic Shapes: 0 sine, 0.33 triangle, 0.67 saw, 1 square.
+- **Warp** + **Warp Amount**: Off, Sync, Bend, PWM, Mirror, FM (other osc). Bends the waveform for new tones.
+- **Octave** (-3 to +3), **Semi** (-12 to +12), **Fine** (-100 to +100 cents).
+- **Level**, **Pan**.
+- **Unison** (1-8 voices), **Detune** (spread; 0.2 = about +/-7 cents, 0.5 = +/-28, 1.0 = +/-80), **Unison Blend** (level of the outer voices), **Unison Width** (stereo spread).
+
+## SUB, NOISE, FILTER
+- **Sub**: Sine, Triangle or Square, one or two octaves down, with its own level.
+- **Noise**: White, Pink or Vinyl crackle, with level.
+- **Filter**: Low-pass 12, Low-pass 24, High-pass 12, High-pass 24, Band-pass, Notch, Dirty LP. **Cutoff** (20 Hz-20 kHz), **Resonance**, **Drive**, **Key Track** (cutoff follows the note), **Filter Env** (how much **Envelope 2** opens or closes the cutoff, up to +/-7 octaves).
+
+## ENV + LFO
+- **Env 1** = volume (Attack, Decay, Sustain, Release). **Env 2** = filter + mod. **Env 3** = mod.
+- **LFO 1 / LFO 2**: Shape (Sine, Triangle, Saw up, Saw down, Square, Random steps, Random smooth), **Rate** (0.01-30 Hz) or **Sync** + **Division** (4 bars down to 1/32, with dotted and triplet values), **Retrigger**. Route them in the MOD MATRIX.
+- **VOICE**: Mono, Legato, Glide (0-2 s), Always glide, Bend range (0-24 semitones), Velocity sensitivity.
+
+## MOD MATRIX
+8 slots: **Source** (Env 2, Env 3, LFO 1, LFO 2, Velocity, Mod wheel, Macro 1-4, Note, Random) -> **Destination** (positions, warps, pitches, levels, cutoff, resonance, drive, detunes, pan, volume, LFO rates, and FX amounts) with an **Amount** from -1 to +1.
+
+## FX (in this order)
+**Hyper** (multiband squash, OTT-style) -> **Distortion** (Tube, Hard clip, Wavefold, Bitcrush, Downsample; Drive, Mix) -> **Chorus** (Rate, Depth, Mix) -> **Delay** (synced Time, Feedback, Ping-pong, Tone, Mix) -> **Reverb** (Size, Damping, Width, Mix) -> **EQ** (Low shelf at 150 Hz, High shelf at 6 kHz, +/-12 dB).
+
+?mc Which envelope controls GhostSynth's volume?
+* Env 1
+- Env 2
+- Env 3
+- LFO 1
+= Env 1 is the amp envelope; Env 2 drives Filter Env; Env 3 is free for modulation.
+
+?mc On the Basic Shapes table, which Position gives a saw wave?
+* About 0.67
+- 0
+- 0.33
+- 1
+= 0 sine, 0.33 triangle, 0.67 saw, 1 square.
+
+?mc What is GhostSynth's "Hyper" effect?
+* A multiband squash (OTT-style compressor)
+- A unison chorus
+- A reverb
+- A pitch shifter
+= In GhostSynth, Hyper = multiband squash. (Serum's "Hyper" is a different, chorus-like effect.)
+
+> SERUM: Most of these names match Serum. The Sound Design units in this tab teach each section properly, with live knobs and the exact Serum equivalent.
+
+#TAKEAWAYS
+- OSC: table, position, warp, pitch, level/pan, unison (voices, detune, blend, width).
+- Filter Env = **Env 2** amount; Env 1 = volume; Env 3 = spare.
+- FX order: Hyper -> Distortion -> Chorus -> Delay -> Reverb -> EQ.
+
+#UNIT P4 | GhostChop | INTERMEDIATE | Sample chopping: BPM and key matching, chop modes, pads, turntable moves, FX and flips
+
+#LESSON P4.1 | GhostChop workflow | 8
+GhostChop is an **instrument** (Channel Rack > + > GhostChop).
+
+## Load and match
+1. Drag a sample onto GhostChop (or **LOAD SAMPLE**). It detects the **BPM** and **key**. Wrong BPM? Click it to type it, or use **/2** and **x2**.
+2. **MATCH PROJECT BPM** (on by default) plays the sample at your FL tempo.
+   - **MODE**: **Stretch - Beats** (drums, loops), **Stretch - Tonal** (melodic samples), **Repitch (vinyl)** (pitch rides with speed: the classic chipmunk soul sound).
+   - **SPEED**: 1/2x half-time, 3/4x, 1x, 1.5x, 2x double-time.
+3. **MATCH KEY** moves the sample to the **TARGET KEY** (or "Follow GhostChords"). **PITCH** (-24 to +24 semitones) and **FINE** (-100 to +100 cents) for manual moves.
+
+## Chop
+4. **CHOP BY**: **Grid** (1/64 up to 4 bars, with dotted and triplet values), **Transients** (with SENSITIVITY), **Equal slices** (2-64), or **Manual**. **GRID OFFSET** shifts the grid; **SNAP TO ZERO** avoids clicks; **MIN LENGTH** (20-1000 ms) stops tiny slices.
+5. On the waveform: **click** = play that chop, **drag a marker** = move it, **double-click** = add one, **right-click a marker** = delete it.
+
+?mc Which MODE makes the pitch rise and fall with the speed, like speeding up a record?
+* Repitch (vinyl)
+- Stretch - Beats
+- Stretch - Tonal
+- Match Key
+= Repitch = vinyl behavior; Stretch modes keep pitch while changing tempo.
+
+?mc Your sample is a melodic loop. Which stretch mode keeps it sounding best?
+* Stretch - Tonal
+- Stretch - Beats
+- Repitch (vinyl)
+- Equal slices
+= Tonal for melodic material, Beats for drums.
+
+---
+## Play the chops
+- **PADS**: pad 1 = **C5 in FL's piano roll** (middle C), then up chromatically. Banks **A-D** = 64 chops.
+- **First Pad Note** changes where pad 1 starts. **Voice Mode**: Mono (chop cuts the previous one) or Poly (layer). **Trigger Mode**: One-shot or Gate (hold). **Velocity Sensitivity**.
+- **CHOP SETTINGS** (selected chop): pitch, reverse, fade in/out, loop, turntable stop, spin-up, tone, gain, pan, mute.
+
+#TAKEAWAYS
+- Load -> BPM/key detected -> MATCH PROJECT BPM (Beats / Tonal / Repitch) -> MATCH KEY.
+- CHOP BY Grid, Transients, Equal slices or Manual; edit markers on the waveform.
+- Pads start at FL's C5; per-chop settings for pitch, reverse, fades, turntable.
+
+#LESSON P4.2 | Turntable, FX and flips | 8
+## Turntable
+- Drag the **record** to **scratch**.
+- Hold **TAPE STOP** to brake (Tape Stop Time 0.05-4 s), **SPIN BACK** for a backspin (Spin-up Time 0.02-2 s), hold **STUTTER** to repeat (rates 1/4 to 1/32 including triplets).
+- They're **automatable** in FL: draw a tape stop right before your drop.
+
+## FX RACK
+- **Filter**: Off, Low-pass, High-pass, Band-pass, with cutoff and resonance.
+- **Lo-fi**: Bit Depth (4-16 bit), Downsample, Mix.
+- **Vinyl + tape**: Tape Saturation, Vinyl Crackle, Wow + Flutter, Hiss.
+- **Delay** (synced 1/16 to 1 bar, Feedback, Ping-pong, Mix) and **Reverb** (Size, Damping, Mix).
+- **Width** (0-200%), **Low EQ** and **High EQ** (+/-12 dB), **Output** (-24 to +12 dB).
+
+## Presets
+Clean Chop, Boom Bap Flip, Soul Chop (chipmunk), Lo-fi Tape, Slowed + Reverb, Plugg Chop, Drill Flip, Trap Loop, Stutter Glitch, Vaporwave, Telephone, Underwater, Dusty Vinyl, Reverse Dream...
+
+## FLIP + EXPORT
+Pick a flip style (**In order, Flip, Boom bap, Bounce, Stutter, Reverse order, Half-time, Random**), hit **NEW PATTERN** until it slaps, then:
+- drag **FLIP (MIDI)** onto GhostChop's own piano roll, or
+- drag **FLIP (AUDIO)** or **WHOLE SAMPLE** onto the Playlist,
+- or drag any single **PAD** out as audio.
+
+?mc How do you get one chop out of GhostChop as an audio file?
+* Drag its PAD out into FL
+- Press TAPE STOP
+- Change the Chop Grid
+- Right-click the record
+= Pads drag out as audio.
+
+?mc Which effect brakes the sample to a stop like a turntable losing power?
+* TAPE STOP
+- STUTTER
+- SPIN BACK
+- Hiss
+= Tape stop = brake; spin back = backspin.
+
+> PRODUCER: Classic flip: **Repitch (vinyl)** at 1.5x or 2x for the soul chipmunk sound, chop on **Transients**, then play the chops in a new order and add Tape Saturation 0.25.
+
+#TAKEAWAYS
+- Turntable: scratch, TAPE STOP, SPIN BACK, STUTTER (all automatable).
+- FX RACK: filter, lo-fi, vinyl + tape, delay, reverb, width/EQ/output.
+- FLIP + EXPORT: style -> NEW PATTERN -> drag FLIP (MIDI) or FLIP (AUDIO).

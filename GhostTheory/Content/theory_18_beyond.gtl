@@ -1,0 +1,158 @@
+#UNIT 18 | Beyond Tonality | EXPERT | Symmetric scales, quartal harmony, upper structures, pitch-class sets, twelve-tone rows and negative harmony
+
+#LESSON 18.1 | Symmetric scales | 9
+Scales built from a **repeating pattern** don't favor one note as home, which makes them sound floating, eerie or futuristic.
+- **Whole-tone scale**: six whole steps (C D E F# G# Bb). Dreamy, "flashback" sound. Only **two** different whole-tone scales exist.
+- **Octatonic (diminished) scale**: alternating half and whole steps, eight notes.
+  - **Half-whole**: C Db Eb E F# G A Bb. Fits a **dominant 7th with b9** (C7b9).
+  - **Whole-half**: C D Eb F Gb Ab A B. Fits a **diminished 7th** chord.
+  - Only **three** different octatonic scales exist.
+@scale C whole tone :: C whole-tone
+@scale C half-whole diminished :: C half-whole diminished
+@scale C whole-half diminished :: C whole-half diminished
+
+?mc How many different whole-tone scales are there?
+* 2
+- 12
+- 6
+- 3
+= It repeats every whole step, so only 12 / 6 = 2 distinct sets of notes.
+
+?mc Which scale fits a dominant 7th chord with a b9?
+* Half-whole diminished
+- Whole-half diminished
+- Whole-tone
+- Major pentatonic
+= Half-whole contains the root, 3rd, 5th, b7 and b9 (plus #9, #11, 13).
+
+?ear scale major "whole tone" "half-whole diminished" :: Major, whole-tone or diminished?
+
+#TAKEAWAYS
+- **Whole-tone**: 6 whole steps (2 exist). Dreamy.
+- **Octatonic**: alternating H-W or W-H (3 exist). H-W over **7b9**, W-H over **dim7**.
+- Symmetric scales have no single tonic: floating, eerie, futuristic.
+
+#LESSON 18.2 | Quartal harmony and upper structures | 10
+## Stacking 4ths
+Build chords from **4ths** instead of 3rds and you get **quartal** harmony: open, modern, ambiguous. Miles Davis's "So What" voicing (three 4ths with a major 3rd on top: E A D G B) is the famous example; it's all over modal jazz, film scores and lo-fi.
+@chord D3 G3 C4 F4 :: Quartal stack: D G C F
+@chord E3 A3 D4 G4 B4 :: The "So What" voicing: three 4ths and a major 3rd
+
+## Upper-structure triads
+Play a **triad over a different bass note** and the combination makes a rich extended chord. This is how pianists voice altered dominants quickly:
+- **D major over C7** (D F# A over C E Bb) = **C13#11**
+- **Ab major over C7** (Ab C Eb over C E Bb) = **C7#9b13** (C7 alt)
+@chord C3 E3 Bb3 D4 F#4 A4 :: D/C7: an upper structure making C13#11
+@chord C3 E3 Bb3 Ab4 C5 Eb5 :: Ab/C7: an upper structure making C7(#9, b13)
+
+?mc A chord built by stacking 4ths is called...
+* Quartal
+- Tertian
+- Diminished
+- Chromatic
+= Quartal = 4ths. Tertian = 3rds (normal chords).
+
+?mc A D major triad played over a C7 chord produces which tensions?
+* 9, #11 and 13
+- b9, #9 and b13
+- Only the 5th
+- 11 and b13
+= D = 9th, F# = #11, A = 13th of C.
+
+> PRODUCER: Quartal chords are perfect for **pads under a busy vocal**: no 3rd means no clash with the singer, and the open sound fills space without mud.
+
+#TAKEAWAYS
+- **Quartal** chords stack 4ths: open and modern ("So What").
+- **Upper structures**: a triad over a 7th chord = instant extensions.
+- D/C7 = C13#11; Ab/C7 = C7#9b13.
+
+#LESSON 18.3 | Pitch-class sets | 11
+For music without a key (much 20th-century classical music, some film and experimental music), theorists use **pitch-class set theory**: math for groups of notes.
+
+## Integer notation
+Number the 12 pitch classes from C: **C=0, C#=1, D=2, ... A=9, A#=10 (t), B=11 (e)**. Octave and spelling don't matter: Db, C# and any C# in any octave are all **1**.
+
+## Normal order and prime form
+- **Normal order**: the set arranged in its **most compact** ascending order. C major triad {0, 4, 7}.
+- **Prime form**: transpose to start on 0, and choose between the set and its **inversion**, whichever is more packed to the left. Major and minor triads are inversions of each other, so both have prime form **(037)**.
+- Sets with the same prime form belong to the same **set class**: they're the same shape, just moved or flipped.
+
+Examples:
+- Major / minor triad: **(037)**
+- Augmented triad: **(048)**
+- Diminished triad: **(036)**
+- Dominant 7th and half-diminished 7th: **(0258)**
+- Minor 7th and major 6th: **(0358)**
+
+?mc In integer notation, what number is G?
+* 7
+- 5
+- 6
+- 8
+= C=0, so G (7 half steps up) = 7.
+
+?mc Why do major and minor triads share the prime form (037)?
+* They're inversions of each other (the same shape flipped)
+- They have the same notes
+- They're in the same key
+- Prime form ignores the 3rd
+= Inverting a major triad's intervals gives a minor triad.
+
+?mc What's the prime form of an augmented triad?
+* (048)
+- (037)
+- (036)
+- (0258)
+= Major 3rds: 0, 4, 8.
+
+#TAKEAWAYS
+- Pitch classes 0-11 (C=0, t=10, e=11).
+- **Normal order** = most compact; **prime form** = most packed of the set and its inversion, starting on 0.
+- Triads (037), aug (048), dim (036), dom7 & half-dim (0258).
+
+#LESSON 18.4 | Twelve-tone rows and negative harmony | 11
+## Twelve-tone technique
+Arnold Schoenberg's **twelve-tone** method orders all 12 pitch classes into a **row** (no repeats) and builds a piece from it. The row appears in four forms, each at any transposition:
+- **P** (prime): the row itself
+- **R** (retrograde): backwards
+- **I** (inversion): every interval flipped
+- **RI** (retrograde inversion): inversion backwards
+These 48 forms are organized in a **twelve-tone matrix**.
+
+?mc What is the retrograde of a row?
+* The row played backwards
+- The row upside down
+- The row transposed up a 5th
+- The row with every other note removed
+= R = backwards. I = intervals inverted.
+
+---
+## Negative harmony
+**Negative harmony** (popularized by Jacob Collier, from Ernst Levy's theory) mirrors every note around an **axis** halfway between the **tonic and the dominant**. In C, the axis sits between **E and Eb**, so: C <-> G, D <-> F, E <-> Eb, A <-> Bb, B <-> Ab.
+
+Mirror a chord and you get its "negative":
+- **G7** (G B D F) becomes **D F Ab C** = **Dm7b5** (or Fm6). So V7 - I becomes **iv-ish - I**: Fm6 to C, a soulful plagal sound.
+- **C major** becomes **C minor** (C E G -> G Eb C).
+@chords G7 C :: beats=2 :: Normal: G7 to C
+@chords Dm7b5 C :: beats=2 :: Negative: G7 mirrored becomes Dm7b5 (= Fm6), then C
+
+?mc In C, what's the negative-harmony mirror of G?
+* C
+- D
+- F
+- G
+= C and G mirror each other around the E/Eb axis.
+
+?mc G7 mirrored in C major becomes...
+* Dm7b5 (the same notes as Fm6)
+- Db7
+- G minor
+- Cmaj7
+= G->C, B->Ab, D->F, F->D: D F Ab C.
+
+> PRODUCER: Negative harmony is a reharm toy. Take a loop, mirror one or two chords, and you'll often land on beautiful borrowed chords (iv, bVI, bVII) that you'd never have picked by habit.
+
+#TAKEAWAYS
+- Twelve-tone rows: **P, R, I, RI**, 48 forms in the matrix.
+- **Negative harmony** mirrors notes around the axis between tonic and dominant (E/Eb in C).
+- Negative of **V7** in C = **Dm7b5 / Fm6**: an instant soulful reharm.

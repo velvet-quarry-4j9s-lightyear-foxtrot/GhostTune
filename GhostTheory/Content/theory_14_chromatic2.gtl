@@ -1,0 +1,158 @@
+#UNIT 14 | Chromatic Harmony | ADVANCED | The Neapolitan, augmented sixth chords, common-tone diminished chords, chromatic mediants and film-score harmony
+
+#LESSON 14.1 | The Neapolitan sixth | 9
+The **Neapolitan** is a major chord built on the **lowered 2nd degree** (**bII**), usually in **first inversion**, so it's called the **Neapolitan sixth (N6)**. In C minor: **Db major** (Db F Ab) with **F in the bass**.
+
+Its job is **predominant**: it leads to V, often through a cadential 6/4 (the tonic chord in second inversion, then V). The b2 falls down to the leading tone (Db to B: a diminished 3rd), a dramatic, sorrowful line.
+@roman i N6 V7 i :: key=C minor beats=2 :: i - N6 - V7 - i in C minor
+@chords Cm Db/F G7 Cm :: beats=2 :: Same thing as chord symbols: Db/F is the Neapolitan sixth
+
+?mc What chord is the Neapolitan in C minor?
+* Db major
+- D minor
+- Bb major
+- D diminished
+= Major triad on b2: Db F Ab.
+
+?mc What's the usual function of the Neapolitan?
+* Predominant (it leads to V)
+- Tonic
+- Dominant
+- It ends pieces
+= N6 replaces iv or ii° before V.
+
+?spell chord Db :: Spell the Neapolitan of C (Db major).
+
+> PRODUCER: The bII (Neapolitan) in root position is the same chord as Phrygian's bII: the drill and dark-trap staple. Classical composers used it for tragedy; trap uses it for menace.
+
+#TAKEAWAYS
+- **N6** = major triad on **b2**, usually in first inversion (bass = 4th degree).
+- Predominant: leads to **V** (often through a cadential 6/4).
+- Same chord as the Phrygian **bII**.
+
+#LESSON 14.2 | Augmented sixth chords | 11
+**Augmented sixth chords** are predominants built around one interval: an **augmented 6th** between **b6** (le) in the bass and **#4** (fi) above. Both notes push outward by half step to the **octave on 5** (sol): b6 goes down, #4 goes up. In C: **Ab** and **F#** expand to **G** and **G**.
+
+Three "nationalities", all built on le-do-fi in C (Ab C F#):
+- **Italian (It+6)**: Ab - C - F#
+- **French (Fr+6)**: Ab - C - **D** - F#
+- **German (Ger+6)**: Ab - C - **Eb** - F#
+@roman It+6 V :: key=C minor beats=2 :: Italian sixth to V
+@roman Fr+6 V :: key=C minor beats=2 :: French sixth to V
+@roman Ger+6 V :: key=C minor beats=2 :: German sixth to V
+
+> MEMORY TRICK: All three share Ab-C-F#. Italian adds nothing (simplest, like an espresso). French adds D (re). German adds Eb (me): it's the richest, like a dominant 7th.
+
+?mc Where do the two notes of the augmented 6th resolve?
+* Outward by half step to an octave on scale degree 5
+- Inward to a unison on the tonic
+- Both up a whole step
+- They stay where they are
+= b6 down to 5, #4 up to 5.
+
+?mc Which augmented sixth chord includes scale degree 2 (re)?
+* French
+- Italian
+- German
+- None of them
+= Fr+6 = le, do, re, fi.
+
+---
+## The German sixth's secret
+The **Ger+6** sounds exactly like a **dominant 7th**: Ab-C-Eb-F# is enharmonic to **Ab7** (Ab C Eb Gb). That's a powerful modulation trick: treat it as Ab7 and go to Db, or treat Ab7 as a Ger+6 and go to G.
+
+Classical composers usually move Ger+6 to a **cadential 6/4** (the tonic chord in second inversion) before V, to avoid parallel 5ths between Ab-Eb and G-D.
+@roman Ger+6 i64 V i :: key=C minor beats=2 :: Ger+6 to the cadential 6/4 (i64), then V and i
+
+?mc The German sixth in C sounds the same as which chord?
+* Ab7
+- C7
+- F#7
+- Eb7
+= Ab C Eb F# = Ab C Eb Gb (F# = Gb).
+
+?ear progression It+6-V | iv-V | ii°-V :: Which predominant is it?
+
+#TAKEAWAYS
+- Built on **le (b6)** in the bass with **fi (#4)**: an augmented 6th that expands to **sol**.
+- **It+6** le-do-fi, **Fr+6** + re, **Ger+6** + me.
+- Ger+6 is enharmonic to a **dominant 7th**: a modulation pivot.
+
+#LESSON 14.3 | Common-tone diminished chords and chromatic mediants | 10
+## Common-tone diminished 7th (CT°7)
+A **CT°7** decorates a chord with a diminished 7th that **shares one note** with it (the root of the chord it decorates). It's a neighbor chord, not a dominant. In C: **C - D#°7 - C** (D# F# A C, holding C). Classic in ragtime, show tunes and gospel.
+@chords C D#dim7 C :: beats=2 :: CT°7 embellishing C (C stays, the others move by half step)
+
+?mc What does a common-tone diminished 7th share with the chord it decorates?
+* The root (a common tone)
+- Its bass note only
+- Nothing
+- All four notes
+= CT°7 holds the root and moves the other voices by step.
+
+---
+## Chromatic mediants
+Two chords of the **same quality** whose roots are a **3rd apart** but **not in the same key** are **chromatic mediants**. C major to **E major**, or C major to **Ab major**. They share just **one** note, so the shift sounds magical, epic or eerie: the sound of film scores and space movies.
+@chords C E C Ab C :: beats=2 :: C - E - C - Ab - C: chromatic mediants
+
+## Neo-Riemannian moves
+Film composers think in three tiny transformations that change one note by a step:
+- **P (Parallel)**: C major to C minor (E moves to Eb).
+- **R (Relative)**: C major to A minor (G moves to A).
+- **L (Leading-tone exchange)**: C major to E minor (C moves to B).
+Chain them (P then L, L then P...) and you get eerie, floating progressions that never settle in one key.
+@chords C Cm Ab Abm E Em C :: beats=2 :: A chain of P and L moves (each chord changes one or two notes)
+
+?mc Which Neo-Riemannian move turns C major into A minor?
+* R (relative)
+- P (parallel)
+- L (leading-tone exchange)
+- None of these
+= C E G to A C E: G moves to A. That's R.
+
+?mc C major to E major is an example of...
+* A chromatic mediant
+- A secondary dominant
+- A plagal cadence
+- A Neapolitan
+= Same quality, roots a 3rd apart, outside the key.
+
+> PRODUCER: For a cinematic intro, try **i - bVI - i - III** with all major chords where possible (Cm - Ab - Cm - E). It's the "epic trailer" sound.
+
+#TAKEAWAYS
+- **CT°7** shares the root of the chord it decorates; it's a neighbor chord.
+- **Chromatic mediants**: same quality, roots a 3rd apart, one common tone.
+- **P, R, L** change one note by step: chain them for film-score movement.
+
+#LESSON 14.4 | Equal divisions and the augmented triad | 9
+Some chords divide the octave into **equal parts**, so they have no single "home":
+- **Augmented triad**: three **major 3rds** (C E G#). Divides the octave in three. C+ = E+ = G#+ (same notes).
+- **Diminished 7th**: four **minor 3rds** (C Eb Gb A). Divides it in four. Only **three** different dim7 chords exist.
+- **Whole-tone scale**: six whole steps. Only **two** exist.
+@chord C4 E4 G#4 :: C augmented = E augmented = G# augmented
+@chord C4 Eb4 Gb4 A4 :: C°7: four minor 3rds (enharmonically also Eb°7, Gb°7, A°7)
+
+Because they're symmetrical, these chords can resolve in many directions: one dim7 can act as the vii°7 of **four** different keys.
+
+?mc How many different diminished 7th chords are there (counting enharmonic spellings as the same)?
+* 3
+- 12
+- 4
+- 6
+= Each dim7 repeats every minor 3rd, so 12 / 4 = 3.
+
+?mc An augmented triad divides the octave into...
+* Three equal major 3rds
+- Four minor 3rds
+- Two tritones
+- Six whole steps
+= C - E - G# - (C): three major 3rds.
+
+?ear chord major minor dim aug :: Quality check: which triad?
+
+?spell chord Abaug
+
+#TAKEAWAYS
+- **Aug triad** = 3 major 3rds (4 transpositions). **Dim7** = 4 minor 3rds (3 exist).
+- Symmetric chords have no fixed tonic and can resolve many ways.
+- One dim7 can be vii°7 of four different keys.

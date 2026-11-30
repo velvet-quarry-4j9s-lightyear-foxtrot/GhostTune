@@ -1,0 +1,124 @@
+#UNIT 10 | Voice Leading and Voicing | INTERMEDIATE | Moving chords smoothly, the classic rules, and voicing chords that sound expensive in a beat
+
+#LESSON 10.1 | Voices, ranges and spacing | 8
+Think of every chord as a group of singers, each singing one line. That's **voice leading**: how each note of one chord moves to a note of the next. Classical harmony uses four voices, **SATB**:
+- **Soprano** (top): about **C4 to G5**
+- **Alto**: about **G3 to D5**
+- **Tenor**: about **C3 to G4**
+- **Bass** (bottom): about **E2 to C4**
+
+## Spacing rules
+- Keep **adjacent upper voices** (soprano-alto, alto-tenor) within an **octave**.
+- Tenor and bass can be further apart.
+- Big gaps at the bottom, close notes at the top: that's how the harmonic series sounds, and it's why low thirds sound muddy.
+@chord C3 G3 E4 C5 :: Well spaced: wide at the bottom, closer at the top
+@chord C2 E2 G2 C3 :: Badly spaced: close intervals low down = mud
+
+?mc Which voices should stay within an octave of each other?
+* Adjacent upper voices (soprano-alto, alto-tenor)
+- Bass and tenor
+- Bass and soprano
+- Only soprano and bass
+= Upper neighbors stay within an octave; tenor-bass can be wider.
+
+?mc Why do close 3rds in a low register sound muddy?
+* Low frequencies close together beat and blur
+- They're out of tune
+- Low notes can't be major
+- It's against the law
+= Low intervals need space; keep 3rds above about C3.
+
+#TAKEAWAYS
+- Think in **voices** (SATB). Each note moves to a note of the next chord.
+- Upper neighbors within an **octave**; wide at the bottom, close at the top.
+- Keep close intervals out of the low register.
+
+#LESSON 10.2 | Motion and the classic rules | 10
+## Four kinds of motion between two voices
+- **Parallel**: both move the same direction by the **same interval** (e.g. 5th to 5th).
+- **Similar**: same direction, different intervals.
+- **Contrary**: opposite directions. The strongest, most independent motion.
+- **Oblique**: one voice holds, the other moves.
+
+## The rules
+- **No parallel 5ths or octaves.** Two voices moving in parallel perfect 5ths or octaves lose their independence and sound hollow (in classical style).
+- **Resolve the leading tone up** to the tonic (when it's in the top voice especially).
+- **Resolve chordal 7ths down** by step.
+- **Double the root** of root-position triads. **Never double the leading tone.**
+- Keep **common tones** (notes shared by both chords) in the same voice, and move the others by the **smallest** step possible.
+@chords C F :: beats=2 :: C to F: keep the common tone C, move the rest by step
+
+?mc Which motion is generally avoided in classical voice leading?
+* Parallel perfect 5ths and octaves
+- Contrary motion
+- Oblique motion
+- Stepwise motion
+= Parallel P5/P8 destroy independence of voices.
+
+?mc Which note should never be doubled in a V chord?
+* The leading tone (its 3rd)
+- The root
+- The 5th
+- Any note can be doubled
+= Doubling the leading tone creates parallel octaves when both resolve.
+
+---
+## Why the rules exist
+These rules were written for voices, but they explain why some keyboard parts sound smooth and others sound clunky. Hear the same progression two ways:
+@chords C Am F G :: beats=2 center=62 :: Smooth: voice-led (each voice moves as little as possible)
+@play C4+E4+G4:2 A3+C4+E4:2 F4+A4+C5:2 G4+B4+D5:2 :: bpm=90 :: Clunky: every chord in root position, jumping around
+
+> REMEMBER: Producers break the parallel-5ths rule all the time on purpose: power chords and octave-doubled synths are nothing but parallel 5ths and octaves. Know the rule, then choose.
+
+?mc Two voices move in opposite directions. That's...
+* Contrary motion
+- Parallel motion
+- Oblique motion
+- Similar motion
+= Opposite directions = contrary.
+
+?mc When going from C to F, which note can stay in the same voice?
+* C (it's in both chords)
+- E
+- G
+- A
+= C is common to C major (C E G) and F major (F A C).
+
+#TAKEAWAYS
+- Motion: **parallel, similar, contrary, oblique**. Contrary is strongest.
+- No parallel 5ths/8ves (classical); leading tone up, 7ths down; don't double the leading tone.
+- Keep **common tones**, move the rest by the smallest step.
+
+#LESSON 10.3 | Voicing chords for beats | 9
+In a beat, voice leading turns into **voicing**: which octave each note goes in and how they spread out. A few habits make loops sound produced:
+
+- **Bass alone down low.** Root in the 808 or bass (below about C3). Keep the keys/pads above it, so the low end stays clean.
+- **Top note = the melody of the chords.** Listen to the highest note of each chord: it should move smoothly (or stay put).
+- **Inversions over roots.** Let the bass play roots while the keys use inversions that move by step.
+- **Spread voicings for pads**: root-5th-3rd (open) sounds bigger than root-3rd-5th (closed).
+- **Leave room for the vocal.** Avoid stacking chord tones in the 1-3 kHz vocal range (roughly C5-C7 for keys) when someone's rapping.
+@chords Am F C G :: beats=4 center=64 :: Voice-led keys over roots (play the bass from the chords' letters)
+@chord A2 E3 C4 G4 B4 :: Am9 spread voicing: bass, 5th, 3rd, 7th, 9th
+
+> PRODUCER: In FL's piano roll, drag single chord notes up or down an octave until the top line moves smoothly. GhostChords' Smooth voicing does this for you.
+
+?mc Where should the root/808 usually sit compared to the chords?
+* Alone, below the chords
+- In the same octave as the chords
+- Above the melody
+- Nowhere: leave roots out entirely
+= A clear low end comes from the bass alone down low.
+
+?mc Which voicing of a C major chord usually sounds bigger on a pad?
+* C - G - E (spread)
+- C - E - G (close)
+- C - C - C
+- E - G - C (inverted close)
+= Open/spread voicings sound wider.
+
+?build chord Fmaj7 :: Play an Fmaj7 voicing: try root low, then A, E and C above.
+
+#TAKEAWAYS
+- Bass alone down low; chords above.
+- Watch the **top note**: it's the chords' melody.
+- **Spread** voicings sound bigger; leave space for vocals.

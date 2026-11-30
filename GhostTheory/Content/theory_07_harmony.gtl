@@ -1,0 +1,181 @@
+#UNIT 7 | Harmony and Progressions | INTERMEDIATE | Roman numerals, chord functions, cadences, and the progressions behind pop and trap
+
+#LESSON 7.1 | Roman numerals: chords that work in every key | 8
+Saying "C, Am, F, G" only helps in C major. Saying **I - vi - IV - V** describes the same progression in **every** key. That's why musicians think in Roman numerals: once you know a progression's numerals, you can play it anywhere and spot it in other songs.
+@roman I vi IV V :: key=C beats=2 :: I - vi - IV - V in C major
+@roman I vi IV V :: key=Eb beats=2 :: The same numerals in Eb: completely different chords, same feel
+
+## Reading the numerals
+- **Upper case** = major (IV), **lower case** = minor (vi).
+- **°** = diminished (vii°), **+** = augmented (III+).
+- An accidental in front moves the root: **bVII** in C major is Bb (a chord from outside the key).
+
+?mc In D major, what chord is IV?
+* G
+- Gm
+- A
+- Em
+= Degree 4 of D major is G; IV is major.
+
+?mc A song goes Am - F - C - G in A minor. What are the numerals?
+* i - VI - III - VII
+- vi - IV - I - V
+- i - iv - v - VII
+- I - VI - III - VII
+= In A minor: A = i, F = VI, C = III, G = VII. (In C major the same chords are vi - IV - I - V.)
+
+---
+## Transposing with numerals
+To move a progression to a new key, keep the numerals and swap the scale. **ii - V - I** in C is Dm - G - C; in F it's Gm - C - F; in A it's Bm - E - A.
+@roman ii V I :: key=F beats=2 :: ii - V - I in F
+
+?name roman Bm :: key=D
+
+?name roman A :: key=D
+
+?name roman Gm7 :: key=F
+
+> PRODUCER: GhostChords and FL's piano roll both show chord names. Write the numerals under them and you'll start seeing the same 5 or 6 progressions everywhere.
+
+#TAKEAWAYS
+- Numerals describe progressions in **every key** (I vi IV V works anywhere).
+- Upper = major, lower = minor, ° = diminished, b/# = borrowed root.
+- To transpose: keep the numerals, change the key.
+
+#LESSON 7.2 | Tonic, predominant, dominant | 9
+Chords have **jobs** (functions). Western harmony mostly cycles through three:
+- **Tonic (T)**: home, rest. **I** (and **vi**, which shares two notes with I).
+- **Predominant (PD)**: moving away, setting up tension. **IV** and **ii**.
+- **Dominant (D)**: maximum tension that wants to go home. **V** (and **vii°**).
+
+The most common shape of a phrase is **T - PD - D - T**: home, away, tension, home.
+@roman I IV V I :: key=G beats=2 :: T - PD - D - T
+@roman I ii V I :: key=G beats=2 :: Same journey with ii as the predominant
+
+## Why V pulls to I
+V contains the **leading tone** (the 3rd of V, degree 7), a half step below the tonic. In G major, the V chord D-F#-A has F#, which wants to rise to G. That one note gives the dominant its pull.
+@chords D G :: beats=2 :: V to I in G: F# rises to G
+
+?mc Which chords usually have predominant function?
+* IV and ii
+- I and vi
+- V and vii°
+- iii and vi
+= IV and ii set up the dominant.
+
+?mc Why does V want to resolve to I?
+* It contains the leading tone, a half step below the tonic
+- It has the same root as I
+- It's a minor chord
+- It's the loudest chord
+= The leading tone pulls up to the tonic.
+
+---
+## The circle progression
+Roots falling by **5ths** are the strongest motion in harmony: vi - ii - V - I. Each chord acts like a mini dominant of the next.
+@roman vi ii V I :: key=C beats=2 :: Falling 5ths: Am - Dm - G - C
+@roman I vi ii V :: key=C beats=2 :: The classic turnaround: I - vi - ii - V
+
+?ear progression I-IV-V-I | I-ii-V-I | I-vi-ii-V :: Which progression?
+
+?mc Label the functions in I - IV - V - I.
+* T - PD - D - T
+- T - D - PD - T
+- PD - T - D - T
+- T - T - D - T
+= IV is predominant, V is dominant.
+
+#TAKEAWAYS
+- **Tonic** (I, vi), **Predominant** (IV, ii), **Dominant** (V, vii°).
+- Phrases usually go **T - PD - D - T**.
+- V pulls to I because of the **leading tone**.
+
+#LESSON 7.3 | Cadences: how phrases end | 9
+A **cadence** is the chord move that ends a phrase, like punctuation in a sentence.
+- **Perfect authentic cadence (PAC)**: V - I, both in root position, with the **tonic in the top voice**. A full stop.
+- **Imperfect authentic cadence (IAC)**: V - I, but weaker (3rd or 5th on top, or an inversion). A comma that still lands.
+- **Half cadence (HC)**: ends **on V**. A question mark: "to be continued..."
+- **Plagal cadence**: IV - I. The "amen" sound.
+- **Deceptive cadence**: V - **vi** instead of V - I. A surprise: you expect home and get the relative minor.
+@roman I IV V I :: key=C beats=2 :: Ends with an authentic cadence (V - I)
+@roman I vi ii V :: key=C beats=2 :: Ends with a half cadence (on V)
+@roman I IV V vi :: key=C beats=2 :: Deceptive cadence (V - vi)
+@roman I V I IV I :: key=C beats=2 :: Plagal ending (IV - I, "amen")
+
+?mc A phrase ends on the V chord. Which cadence is that?
+* Half cadence
+- Perfect authentic cadence
+- Plagal cadence
+- Deceptive cadence
+= Ending on V leaves the phrase open: a half cadence.
+
+?mc What makes a cadence "deceptive"?
+* V goes to vi instead of I
+- IV goes to I
+- It ends on V
+- I goes to V
+= Expect I, get vi.
+
+---
+## Hear them
+Listen to how each phrase ends. Is it final, open, a surprise, or an "amen"?
+
+?ear cadence PAC HC :: Final or open?
+
+?ear cadence PAC HC deceptive :: Which cadence?
+
+?ear cadence PAC HC deceptive plagal
+
+> PRODUCER: Hooks often end on a **half cadence** (V) so the loop feels like it has to repeat. A **deceptive cadence** at the end of a bridge is a great way to delay the final chorus.
+
+#TAKEAWAYS
+- **PAC**: V-I, tonic on top (final). **IAC**: weaker V-I.
+- **HC**: ends on V (open). **Plagal**: IV-I ("amen"). **Deceptive**: V-vi (surprise).
+- Cadences are punctuation: full stops, commas, question marks.
+
+#LESSON 7.4 | The progressions behind pop and trap | 10
+A small number of chord loops (theorists call them **schemas**) power a huge share of popular music. Learn these and you'll recognize half the songs you hear.
+
+## Four-chord loops (all use I, IV, V and vi)
+- **Doo-wop**: **I - vi - IV - V**. 1950s and '60s pop, still everywhere.
+- **Singer/songwriter**: **vi - IV - I - V** or **I - V - vi - IV**. The most common loop of the last 30 years. In minor it reads **i - VI - III - VII**.
+- **Hopscotch**: **IV - V - vi - I** (in minor: VI - VII - i - III).
+@roman I vi IV V :: key=C beats=2 :: Doo-wop
+@roman I V vi IV :: key=C beats=2 :: Singer/songwriter (I - V - vi - IV rotation)
+@roman vi IV I V :: key=C beats=2 :: Singer/songwriter (vi - IV - I - V rotation)
+@roman IV V vi I :: key=C beats=2 :: Hopscotch
+
+> EAR: These loops are **tonally ambiguous**: vi - IV - I - V can sound like C major or A minor. The melody and bass decide which chord feels like home.
+
+?ear progression I-vi-IV-V | I-V-vi-IV | IV-V-vi-I :: Which loop?
+
+---
+## Trap and rap loops
+Trap usually thinks in **minor** and loves short loops: two, three or four chords, repeated, leaving space for the 808 and vocals.
+- **i - VI - III - VII**: the singer/songwriter loop in minor (Am - F - C - G).
+- **i - VI - VII**: dark and driving.
+- **i - iv**: just two chords, moody.
+- **i - VI** or **i - VII**: minimal; let the melody do the work.
+- **i - VII - VI - V**: the "Andalusian" descent (Am - G - F - E), with a major V for drama.
+@roman i VI VII :: key=C minor beats=4 :: i - VI - VII in C minor
+@roman i iv :: key=F minor beats=4 :: i - iv in F minor
+@roman i VII VI V :: key=A minor beats=2 :: Andalusian descent: Am - G - F - E
+
+?mc Which progression is the singer/songwriter loop written in minor?
+* i - VI - III - VII
+- i - iv - V - i
+- i - VII - VI - V
+- i - ii° - V - i
+= vi - IV - I - V in major = i - VI - III - VII in minor.
+
+?ear progression i-VI-III-VII | i-iv-V-i | i-VII-VI-V :: Which minor progression?
+
+?ear progression I-vi-IV-V | I-V-vi-IV | vi-IV-I-V | IV-V-vi-I
+
+> TRY IT: Drag one of these loops into FL. Play the 808 on the roots, then try putting a different chord first. Rotating a loop changes which chord feels like home.
+@drag roman i VI III VII :: key=G minor beats=4 :: G minor singer/songwriter loop
+
+#TAKEAWAYS
+- **Doo-wop** I-vi-IV-V, **singer/songwriter** vi-IV-I-V / I-V-vi-IV, **hopscotch** IV-V-vi-I.
+- Minor versions power trap: **i-VI-III-VII**, i-VI-VII, i-iv, i-VII-VI-V.
+- Rotating a loop (starting on a different chord) changes where home feels.

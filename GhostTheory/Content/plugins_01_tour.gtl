@@ -1,0 +1,61 @@
+#UNIT P0 | Start Here | BEGINNER | How the Ghost plugins fit together in FL Studio
+
+#LESSON P0.1 | The Ghost toolkit | 5
+The Ghost plugins cover a whole song in FL Studio, from the first idea to the master:
+- **GhostChords** (instrument): chord progressions, bass lines and top lines by mood. Drag them into the piano roll.
+- **GhostDrums** (instrument): drum and 808 patterns by style (trap, drill, rage, plugg, Jersey club, boom bap...).
+- **GhostSynth** (instrument): a wavetable synth with 61 presets: 808s, basses, leads, plucks, keys, pads, bells.
+- **GhostChop** (instrument): sample chopper: BPM and key match, chops, turntable moves, flips.
+- **GhostDub** (effect on your mic): sing, hum or beatbox and it turns into MIDI.
+- **GhostTune** (effect on your vocal): autotune plus a full vocal chain and 66 presets.
+- **GhostSplit** (instrument): splits songs into stems, or a drum loop into kick, snare, hats and perc.
+- **GhostMix** (effect on every mixer track): a channel strip with presets per instrument, plus ASSIST to fix the whole mix.
+- **GhostTheory** (instrument): this course, with a built-in GhostSynth for the sound design units.
+- **GhostCut** (not a plugin): the AI music-video editor that runs in your browser.
+
+## Instrument or effect?
+- **Instruments** load in the **Channel Rack** (+ button): GhostChords, GhostDrums, GhostSynth, GhostChop, GhostSplit, GhostTheory.
+- **Effects** load in a **mixer slot**: GhostTune and GhostMix on the track's insert, GhostDub on the track your mic comes into.
+
+?mc Where do you load GhostChords in FL Studio?
+* In the Channel Rack (it's an instrument)
+- In a mixer insert slot
+- On the master track only
+- In the Playlist
+= Instruments go in the Channel Rack; effects go in mixer slots.
+
+?mc Which plugin turns your singing or beatboxing into MIDI?
+* GhostDub
+- GhostTune
+- GhostChop
+- GhostSplit
+= GhostDub is voice-to-MIDI. GhostTune corrects the pitch of the audio itself.
+
+---
+## GhostLink: the plugins talk to each other
+**GhostLink** shares your key and chords between the plugins, with nothing to wire up in FL (it's a tiny shared file in your user folder).
+- **GhostChords**: keep "Send to Ghost plugins" ticked.
+- **GhostTune**: tick "Follow GhostChords": key and scale follow your progression.
+- **GhostDrums**: tick "808 follows GhostChords": the 808 plays each chord's root in time.
+- **GhostDub** and **GhostChop** can follow the key too.
+
+## A fast workflow
+1. **GhostChords**: pick a mood, build a progression, drag CHORDS, BASS and TOP LINE into FL.
+2. **GhostSynth**: put the chords on a pad or keys preset, the top line on a lead, the bass on an 808 preset.
+3. **GhostDrums**: generate a pattern, drag each lane onto your samples (or the 808 lane onto GhostSynth).
+4. Record vocals through **GhostTune**; hum new melodies with **GhostDub**.
+5. **GhostMix** on every track, Auto Level, then **ASSIST** on the master.
+
+?mc What does GhostLink do?
+* Shares your key and chords between the Ghost plugins
+- Links FL Studio to the internet
+- Records your screen
+- Sidechains the kick to the 808
+= It's a shared key/chord channel between plugins.
+
+> TIP: Every lesson in this tab has questions too. They go into your Daily Review (PRACTICE tab), so the knob names stick.
+
+#TAKEAWAYS
+- Instruments in the **Channel Rack**; GhostTune, GhostMix and GhostDub in **mixer slots**.
+- **GhostLink** shares key and chords: Chords -> Tune, Drums, Dub, Chop.
+- Workflow: Chords -> Synth -> Drums -> Tune/Dub -> Mix.

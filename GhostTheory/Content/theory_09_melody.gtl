@@ -1,0 +1,186 @@
+#UNIT 9 | Melody and Hooks | INTERMEDIATE | Contour, motifs, non-chord tones, pentatonic hooks and writing toplines over a loop
+
+#LESSON 9.1 | Steps, leaps and contour | 8
+A melody is a path through pitches. Two kinds of moves make up every melody:
+- **Steps**: to the next scale note (a 2nd). Smooth, singable, the default.
+- **Leaps**: a 3rd or bigger. Dramatic, attention-grabbing.
+@play C4 D4 E4 F4 G4:2 :: bpm=100 :: Stepwise: smooth
+@play C4 G4 E4 C5:2 :: bpm=100 :: Leaps: dramatic
+
+## Contour
+The overall shape is the **contour**: arch (up then down), wave, descending, or ascending. Great melodies usually have one clear **high point** that arrives once, near the climax of the phrase.
+
+## Leap, then step back
+After a big leap, good melodies usually move **by step in the opposite direction**, filling the gap. Your ear expects it.
+@play C4 A4 G4 F4 E4:2 :: bpm=100 :: Leap up a 6th, then step back down
+
+?mc After a large upward leap, what usually sounds most natural?
+* Stepping back down
+- Another leap up
+- Repeating the top note forever
+- A leap of an octave down
+= Gap-fill: a leap is usually followed by steps in the other direction.
+
+?mc What's a "step" in a melody?
+* Moving to the next note of the scale (a 2nd)
+- Moving an octave
+- Repeating a note
+- Any move up
+= Steps are 2nds; anything bigger is a leap.
+
+?playback C4 D4 E4 G4 E4 :: Play this melody back.
+
+?playback random :: key=C len=4 :: A random 4-note melody in C. Listen and play it back.
+
+#TAKEAWAYS
+- **Steps** are smooth; **leaps** are dramatic.
+- Plan a **contour** with one high point.
+- Follow a big leap with **steps the other way**.
+
+#LESSON 9.2 | Motifs and development | 9
+Catchy melodies aren't long strings of new notes. They take a short idea (a **motif**, often 2-5 notes) and **repeat and vary** it. Repetition makes it memorable; variation keeps it interesting.
+
+## Ways to develop a motif
+- **Repetition**: play it again, exactly.
+- **Sequence**: repeat it starting on a different note (up or down a step is common).
+- **Inversion**: flip its direction (up becomes down).
+- **Rhythmic change**: same notes, new rhythm (or shifted to start on a different beat).
+- **Fragmentation**: use just part of it.
+@play E4:0.5 G4:0.5 A4:1 E4:0.5 G4:0.5 A4:1 :: bpm=100 :: Motif + repetition
+@play E4:0.5 G4:0.5 A4:1 F4:0.5 A4:0.5 B4:1 G4:0.5 B4:0.5 C5:2 :: bpm=100 :: Motif in sequence (moved up a step each time)
+@play E4:0.5 G4:0.5 A4:1 C5:0.5 A4:0.5 G4:1 :: bpm=100 :: Motif, then its inversion
+
+> PRODUCER: Most hooks follow **A A B A** or **A A A B** at the phrase level: the same idea twice or three times, then a twist. If your hook doesn't stick, try repeating its first half instead of writing new notes.
+
+?mc Repeating a motif starting on a different pitch is called...
+* A sequence
+- An inversion
+- A cadence
+- An augmentation
+= Sequence = same shape, new starting note.
+
+?mc A melody goes up C-E-G, then later appears as C-A-F. That's...
+* Inversion (same intervals, opposite direction)
+- Repetition
+- Sequence
+- Fragmentation
+= Up a 3rd twice became down a 3rd twice.
+
+---
+## The phrase-level pattern
+Hear how this 4-bar hook uses the same motif three times and changes the ending:
+@play A4:0.5 C5:0.5 A4:0.5 G4:1.5 A4:0.5 C5:0.5 A4:0.5 G4:1.5 A4:0.5 C5:0.5 A4:0.5 G4:1.5 E4:0.5 G4:0.5 A4:3 :: bpm=95 :: A A A B: three repeats, one answer
+
+?playback A4 C5 A4 G4 :: Play back the motif.
+
+?mc Why do hooks repeat so much?
+* Repetition makes them memorable; small variation keeps them interesting
+- Repeating is easier than writing new notes
+- Rules say you must repeat four times
+- Repetition hides wrong notes
+= Repetition = recognition. Variation = interest.
+
+#TAKEAWAYS
+- A **motif** is a short idea; hooks repeat and vary it.
+- Develop with **repetition, sequence, inversion, rhythm changes, fragmentation**.
+- Phrase patterns like **A A A B** make hooks stick.
+
+#LESSON 9.3 | Chord tones and non-chord tones | 11
+At any moment, melody notes are either **chord tones** (notes of the current chord) or **non-chord tones** (NCTs) that add motion and tension. Strong beats usually get chord tones; NCTs decorate between them.
+
+## The common non-chord tones
+- **Passing tone**: fills a 3rd by step in one direction (C - **D** - E over C major).
+- **Neighbor tone**: steps away and comes back (E - **F** - E).
+- **Suspension**: a note **held over** from the previous chord that clashes, then **resolves down by step** (4-3 and 7-6 are classics).
+- **Appoggiatura**: **leaps** to a dissonance on a strong beat, then resolves by step. Very expressive.
+- **Anticipation**: arrives early: a note of the **next** chord played just before it.
+- **Escape tone**: steps away, then leaps back the other way.
+- **Pedal point**: one note held (often in the bass) while chords change above it.
+@play C4:1 D4:1 E4:2 :: bpm=90 :: Passing tone: D between C and E
+@play E4:1 F4:1 E4:2 :: bpm=90 :: Neighbor tone: F decorating E
+@chords Csus4 C :: beats=2 :: Suspension: F (the 4th) resolves down to E (4-3)
+
+?mc A note held over from the previous chord that clashes, then resolves down by step, is a...
+* Suspension
+- Passing tone
+- Anticipation
+- Pedal point
+= Prepared, held, resolved down: suspension.
+
+?mc A melody goes E - F - E over a C chord. What is F?
+* A neighbor tone
+- A passing tone
+- A chord tone
+- An appoggiatura
+= Step away and back: neighbor tone.
+
+---
+## Hearing tension and release
+NCTs on strong beats feel emotional (appoggiaturas are the sound of "longing"). NCTs on weak beats feel smooth and natural.
+@play A4:1 G4:2 :: bpm=80 :: An appoggiatura: A leans on G (over a C chord)
+@play D4:0.75 E4:0.25 E4:2 :: bpm=90 :: An anticipation: E arrives just before its chord
+
+?mc A melody leaps to a dissonant note on beat 1, then steps down to a chord tone. That's...
+* An appoggiatura
+- A passing tone
+- A neighbor tone
+- An escape tone
+= Leap in, step out, on a strong beat: appoggiatura.
+
+?mc Over a C major chord (C E G), which melody note is a non-chord tone?
+* D
+- C
+- E
+- G
+= D isn't in C major's triad.
+
+> TRY IT: Play a C chord with your left hand and hold it. With your right, land on E on beat 1, then try each NCT type around it. Notice how strong-beat dissonance feels emotional.
+
+#TAKEAWAYS
+- Strong beats: mostly **chord tones**. NCTs decorate.
+- **Passing**, **neighbor**, **suspension** (resolves down), **appoggiatura** (leap in, step out), **anticipation**, **escape**, **pedal**.
+- Dissonance on a strong beat = emotion.
+
+#LESSON 9.4 | Pentatonic hooks and toplines | 10
+## The pentatonic cheat code
+The **pentatonic** scales drop the two notes most likely to clash: **major pentatonic** = 1 2 3 5 6 (no 4 or 7), **minor pentatonic** = 1 b3 4 5 b7 (no 2 or b6). Almost any note sounds good over the whole progression, which is why so many vocal hooks, guitar riffs and trap melodies use them.
+@scale C major pentatonic :: C major pentatonic: C D E G A
+@scale A minor pentatonic :: A minor pentatonic: A C D E G (same notes as C major pentatonic)
+
+?spell scale E minor pentatonic :: Which is E minor pentatonic?
+
+?build scale G major pentatonic :: Play G major pentatonic.
+
+---
+## Writing a topline over a loop
+A **topline** is the vocal melody (or lead) over a beat. A reliable method:
+1. **Loop the chords.** Hum freely over them for a few minutes and record it.
+2. **Find the rhythm first.** Hooks live on their rhythm; the words' natural stresses should land on strong beats.
+3. **Land chord tones on the downbeats** (the 1 of each bar). Decorate in between.
+4. **Repeat** the best two-bar idea (A A A B) and change the ending.
+5. **Call and response**: leave gaps for ad-libs or an instrument answer.
+@roman i VI III VII :: key=A minor beats=4 :: Loop the chords...
+@play E5:1.5 D5:0.5 C5:1 A4:1 C5:1.5 A4:0.5 G4:2 E5:1.5 D5:0.5 C5:1 A4:1 G4:1 A4:3 :: bpm=90 :: ...and a pentatonic topline over it (A minor pentatonic)
+
+> PRODUCER: Record a hum with **GhostDub** in NOTES mode and drag the take into FL. Set its key to your beat's key and turn on Snap To Key: your hum becomes clean MIDI you can put on any synth.
+
+?mc Which notes are missing from the major pentatonic compared to the major scale?
+* 4 and 7
+- 2 and 6
+- 3 and 7
+- 1 and 5
+= Major pentatonic = 1 2 3 5 6.
+
+?mc Where should strong chord tones usually land in a hook?
+* On the downbeats (strong beats)
+- Only on the "e" and "a"
+- Only on rests
+- It doesn't matter
+= Chord tones on strong beats anchor the melody to the harmony.
+
+?playback random :: key=A minor len=5 :: Play back a 5-note line in A minor.
+
+#TAKEAWAYS
+- **Major pentatonic** 1 2 3 5 6; **minor pentatonic** 1 b3 4 5 b7. Hard to play a wrong note.
+- Topline: loop, hum, **rhythm first**, chord tones on downbeats, repeat with a twist.
+- Leave space for call and response.

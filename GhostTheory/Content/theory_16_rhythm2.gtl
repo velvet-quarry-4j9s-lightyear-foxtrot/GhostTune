@@ -1,0 +1,120 @@
+#UNIT 16 | Advanced Rhythm and Groove | EXPERT | Tresillo, polyrhythm, hemiola, odd meters, metric modulation, micro-timing and trap hi-hat programming
+
+#LESSON 16.1 | Tresillo, polyrhythm and hemiola | 10
+## Tresillo: 3 + 3 + 2
+Split 8 eighth notes (or 16th-steps grouped in pairs) into **3 + 3 + 2** and you get the **tresillo**, a rhythm from Afro-Cuban music that drives reggaeton, dancehall, moombahton and a lot of modern pop and trap 808 patterns.
+@grid kick=x..x..x.x..x..x. snare=....x.......x... hat=x.x.x.x.x.x.x.x. :: bpm=96 :: Tresillo kick: 3 + 3 + 2 (steps 1, 4, 7)
+@rhythm e. e. e e. e. e :: bpm=96 :: The tresillo as a rhythm: dotted 8th, dotted 8th, 8th
+
+?tap e. e. e e. e. e :: bpm=80 :: Tap the tresillo (3 + 3 + 2, twice).
+
+---
+## Polyrhythm
+A **polyrhythm** plays two different even divisions at the same time. **3 against 2** (three evenly spaced notes in the time of two) is the most common; **4 against 3** is next.
+@grid kick=x.......x....... hat/t=x.......x.......x....... :: bpm=70 :: 3 against 2: three evenly spaced hats against the kick's two
+
+> TRY IT: Say "**nice cup of tea**" evenly: "nice" and "of" fall together with the 2-beat, while "nice", "cup", "tea" spread the 3. It's the 3:2 polyrhythm.
+
+## Hemiola
+A **hemiola** regroups beats so **three groups of two** briefly feel like **two groups of three** (or the reverse). In 6/8, accents on 1, 3 and 5 make the bar feel like 3/4 for a moment. Baroque composers used it at cadences; modern producers use it in fills.
+
+?mc What's the tresillo grouping?
+* 3 + 3 + 2
+- 2 + 2 + 2 + 2
+- 4 + 4
+- 3 + 2 + 3
+= Eight units grouped 3 + 3 + 2.
+
+?mc A hemiola makes...
+* Groups of two feel like groups of three (or the reverse) for a moment
+- The tempo double
+- The key change
+- The music stop
+= Temporary regrouping of beats.
+
+#TAKEAWAYS
+- **Tresillo** = 3+3+2: the backbone of reggaeton and many 808 patterns.
+- **Polyrhythm** = two divisions at once (3:2, 4:3).
+- **Hemiola** = 2s heard as 3s (or the reverse) for a moment.
+
+#LESSON 16.2 | Odd meters and metric modulation | 9
+## Odd meters
+Meters like **5/4** and **7/8** group beats unevenly. The trick is to feel them as combinations of 2s and 3s:
+- **5/4** = 3 + 2 (or 2 + 3). ("Take Five", the "Mission: Impossible" theme)
+- **7/8** = 2 + 2 + 3 (or 3 + 2 + 2). Common in Balkan music, prog and some alt-rap.
+@rhythm q q q q q q q q q q :: bpm=150 countin=5 bar=5 :: 5/4 felt as 3 + 2: ONE two three FOUR five
+@rhythm q q q q q q q q q q q q q q :: bpm=260 countin=7 bar=7 :: 7/8 (each click here is one eighth note) felt as 2 + 2 + 3
+
+?mc How are odd meters like 7/8 usually felt?
+* As groups of 2s and 3s (like 2+2+3)
+- As seven equal accented beats
+- As 4/4 with one beat missing
+- They can't be felt
+= Break the bar into 2s and 3s.
+
+---
+## Metric modulation
+**Metric modulation** changes tempo by making a subdivision of the old tempo the new beat. If triplet 8ths at 90 BPM become the new 8ths, the new tempo is **135 BPM** (90 x 3/2). Producers do a version of this with **half-time / double-time switches**: the BPM stays, but the snare placement changes the felt tempo.
+
+?mc At 100 BPM, you make the eighth-note triplet the new eighth note. What's the new tempo?
+* 150 BPM
+- 200 BPM
+- 75 BPM
+- 133 BPM
+= 3 triplet-8ths per beat become 2 8ths per beat: 100 x 3/2 = 150.
+
+?mc A beat switches from snares on 2 and 4 to a snare on beat 3 only. What happened?
+* It went to a half-time feel
+- It modulated to a new key
+- It went to 3/4
+- It doubled the BPM
+= Same BPM, half the felt tempo.
+
+#TAKEAWAYS
+- Odd meters = groups of **2s and 3s** (5/4 = 3+2, 7/8 = 2+2+3).
+- **Metric modulation**: a subdivision becomes the new beat.
+- Half-time/double-time switches change the felt tempo without changing BPM.
+
+#LESSON 16.3 | Groove, micro-timing and hi-hat programming | 11
+## Micro-timing
+A quantized grid is perfectly even. Grooves that feel human are slightly **off the grid** on purpose:
+- **Swing**: delaying every second 8th or 16th (Unit 2).
+- **Laid-back**: snares or claps a few milliseconds **late** feel relaxed (common in neo-soul and lo-fi).
+- **Pushed**: hats a hair **early** feel urgent.
+- **Unquantized feel** (J Dilla's style): hats and kicks played by hand with their natural drift, sometimes with different parts swung differently.
+@grid kick=x.....x...x..... snare=....x.......x... hat=x.xxx.x.x.xxx.x. :: bpm=88 :: A boom-bap groove (swing it in FL for the real feel)
+
+> FL STUDIO: Nudge single notes off the grid by holding **Alt** while dragging in the piano roll (it turns off snapping). Or set swing on the Channel Rack per pattern.
+
+## Programming trap hi-hats
+The trap hat is a rhythm instrument with a vocabulary:
+- **Base pattern**: straight 8ths or 16ths.
+- **Rolls**: bursts of **1/16 triplets** (6 per beat) or **1/32s** (8 per beat), usually at the end of a phrase or before a snare.
+- **Pitch moves**: rolls pitched up or down a few semitones (an octave for drama) in the piano roll.
+- **Velocity**: accent the first of each group; ramp rolls up or down.
+- **Gaps and triplet fills** break up the loop.
+@grid hat=x.x.x.x.x.x.x.x. hat/32=........................xxxxxxxx :: bpm=140 :: 8ths with a 1/32 roll on beat 4
+@grid hat=x.x.x.x.x.x.x.x. hat/t=..................xxxxxx kick=x.........x..... snare=........x....... :: bpm=140 :: 8ths plus a 1/16-triplet roll on beat 4
+
+?mc A 1/16-triplet hat roll plays how many hits per beat?
+* 6
+- 4
+- 8
+- 3
+= Triplet 16ths: 6 per beat. 32nds: 8 per beat.
+
+?mc Making a snare hit a few milliseconds late usually makes a groove feel...
+* Laid-back and relaxed
+- Rushed and urgent
+- Out of key
+- Faster
+= Late = laid-back; early = pushing.
+
+?tap s s s s e e q q :: bpm=80 :: Tap it: four 16ths, two 8ths, two quarters.
+
+?tap e e3 e3 e3 q q :: bpm=75 :: An 8th, then a triplet burst, then two quarters.
+
+#TAKEAWAYS
+- Groove lives **off the grid**: swing, laid-back snares, pushed hats.
+- Trap hats: base 8ths/16ths + **1/16-triplet** and **1/32** rolls, pitch moves, velocity ramps.
+- In FL, **Alt**-drag to place notes off the grid.
