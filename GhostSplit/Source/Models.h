@@ -24,15 +24,23 @@ inline const char* runtimeFileName()
     return "libonnxruntime.so";
    #endif
 }
-constexpr const char* kOrtVersion = "1.32.0";
+/** ONNX Runtime release used per platform. Microsoft stopped shipping Intel-Mac builds after 1.22,
+    so Intel Macs get 1.22.0 (GhostSplit only needs API 11, i.e. ORT 1.11+). */
+#if JUCE_MAC && ! (defined (__aarch64__) || defined (__arm64__))
+constexpr const char* kOrtVersion = "1.22.0";
+#else
+constexpr const char* kOrtVersion = "1.31.1";
+#endif
 /** The official ONNX Runtime release archive for this platform, and the library inside it. */
 inline juce::String runtimeArchiveUrl()
 {
     const juce::String v (kOrtVersion), base = "https://github.com/microsoft/onnxruntime/releases/download/v" + v + "/";
    #if JUCE_WINDOWS
     return base + "onnxruntime-win-x64-" + v + ".zip";
+   #elif JUCE_MAC && (defined (__aarch64__) || defined (__arm64__))
+    return base + "onnxruntime-osx-arm64-" + v + ".tgz";
    #elif JUCE_MAC
-    return base + "onnxruntime-osx-universal2-" + v + ".tgz";
+    return base + "onnxruntime-osx-x86_64-" + v + ".tgz";
    #else
     return base + "onnxruntime-linux-x64-" + v + ".tgz";
    #endif

@@ -268,7 +268,7 @@ static void testArchiveExtract()
     auto tmp = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("gsp_arch"); tmp.deleteRecursively(); tmp.createDirectory();
     juce::MemoryBlock payload; { juce::Random r (2); for (int i = 0; i < 300000; ++i) { const char c = (char) r.nextInt (256); payload.append (&c, 1); } }
     // tar.gz with a decoy entry first, then the library, plus a symlink pointing at it
-    auto tgz = tmp.getChildFile ("onnxruntime-osx-universal2-1.32.0.tgz");
+    auto tgz = tmp.getChildFile ("onnxruntime-osx-arm64-1.31.1.tgz");
     {
         juce::FileOutputStream fo (tgz);
         juce::GZIPCompressorOutputStream gz (fo, 6, juce::GZIPCompressorOutputStream::windowBitsGZIP);
@@ -280,20 +280,20 @@ static void testArchiveExtract()
             const int pad = (int) ((512 - data.getSize() % 512) % 512); juce::HeapBlock<char> z ((size_t) pad + 1, true); gz.write (z, (size_t) pad);
         };
         juce::MemoryBlock decoy ("decoy decoy", 11), none;
-        entry ("onnxruntime-osx-universal2-1.32.0/include/onnxruntime_c_api.h", decoy, '0');
-        entry ("onnxruntime-osx-universal2-1.32.0/lib/libonnxruntime.dylib", none, '2');
-        entry ("onnxruntime-osx-universal2-1.32.0/lib/libonnxruntime.1.32.0.dylib", payload, '0');
+        entry ("onnxruntime-osx-arm64-1.31.1/include/onnxruntime_c_api.h", decoy, '0');
+        entry ("onnxruntime-osx-arm64-1.31.1/lib/libonnxruntime.dylib", none, '2');
+        entry ("onnxruntime-osx-arm64-1.31.1/lib/libonnxruntime.1.31.1.dylib", payload, '0');
         char end[1024] {}; gz.write (end, 1024);
     }
     auto out1 = tmp.getChildFile ("a.bin");
-    CHECK (extractMember (tgz, "lib/libonnxruntime.1.32.0.dylib", out1), "tgz extract");
+    CHECK (extractMember (tgz, "lib/libonnxruntime.1.31.1.dylib", out1), "tgz extract");
     juce::MemoryBlock got; out1.loadFileAsData (got);
     CHECK (got == payload, "tgz payload intact (" << (int) got.getSize() << " bytes)");
     // zip
-    auto zipF = tmp.getChildFile ("onnxruntime-win-x64-1.32.0.zip");
+    auto zipF = tmp.getChildFile ("onnxruntime-win-x64-1.31.1.zip");
     {
         auto src = tmp.getChildFile ("onnxruntime.dll"); src.replaceWithData (payload.getData(), payload.getSize());
-        juce::ZipFile::Builder b; b.addFile (src, 6, "onnxruntime-win-x64-1.32.0/lib/onnxruntime.dll");
+        juce::ZipFile::Builder b; b.addFile (src, 6, "onnxruntime-win-x64-1.31.1/lib/onnxruntime.dll");
         juce::FileOutputStream fo (zipF); b.writeToStream (fo, nullptr);
     }
     auto out2 = tmp.getChildFile ("b.bin");
