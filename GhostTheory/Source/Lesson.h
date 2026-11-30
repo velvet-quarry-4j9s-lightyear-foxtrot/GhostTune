@@ -6,7 +6,7 @@
 //   Paragraph text. **bold** works. Blank line = new paragraph.
 //   ## Sub heading
 //   - bullet
-//   > TIP: callout (TIP, REMEMBER, PRODUCER, WATCH OUT, EAR, FL STUDIO, SERUM, TRY IT)
+//   > TIP: callout (TIP, REMEMBER, PRODUCER, WATCH OUT, EAR, FL STUDIO, ANY SYNTH, TRY IT)
 //   @play C4 D4 E4:2 C4+E4+G4:2 :: label melody (note:beats, + joins notes into a chord)
 //   @chord C4 E4 G4 :: label             one block chord
 //   @chords Am F C G :: key=Am beats=4 bpm=90 :: label     chord symbols, voice-led

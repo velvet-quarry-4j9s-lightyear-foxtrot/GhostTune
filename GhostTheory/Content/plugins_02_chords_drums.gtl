@@ -125,7 +125,7 @@ GhostDrums is an **instrument** (Channel Rack > + > GhostDrums). It generates dr
 ## Drag into FL
 - Drag a lane's **name** (KICK, SNARE, HI-HAT...) onto that sample's channel. Drum notes land on **C5** (FL's name for middle C) so samples play at their own pitch.
 - **ALL DRUMS** = one file in General MIDI (for FPC or drum kits).
-- **808 NOTES FOR**: **FL sampler (C4-B4)** for an 808 sample tuned to C in FL's sampler, **Mid (C3-B3)**, or **Synth 808 (C2-B2)** for GhostSynth or Serum 808 patches (they're built to play low).
+- **808 NOTES FOR**: **FL sampler (C4-B4)** for an 808 sample tuned to C in FL's sampler, **Mid (C3-B3)**, or **Synth 808 (C2-B2)** for GhostSynth or other synth 808 patches (they're built to play low).
 
 ?mc You're putting the 808 lane on a GhostSynth 808 preset. Which "808 NOTES FOR" setting?
 * Synth 808

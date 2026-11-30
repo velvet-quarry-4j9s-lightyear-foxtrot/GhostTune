@@ -29,7 +29,7 @@ static Colour calloutColour (const String& k)
     if (k == "WATCH OUT") return red;
     if (k == "EAR") return okGreen;
     if (k == "FL STUDIO") return Colour (0xffff9f43);
-    if (k == "SERUM") return Colour (0xff6b8cff);
+    if (k == "ANY SYNTH") return Colour (0xff6b8cff);
     if (k == "MEMORY TRICK") return Colour (0xffffd166);
     return ui::accent;
 }
@@ -1550,7 +1550,7 @@ private:
         g.drawText (pluginCourse ? "Learn every Ghost plugin, knob by knob" : "Music theory, from your first note to expert", r.removeFromTop (44), Justification::centredLeft);
         r.removeFromTop (8);
         const String text = pluginCourse
-            ? "Pick a plugin on the left. Each guide walks through what the plugin is for, the fastest workflow in FL Studio, and what **every control** does, with exact settings to start from.\n\nThe **Sound Design** units teach synthesis inside a real copy of **GhostSynth** built into this tab: the knobs on those pages are live, the keyboard at the bottom plays the patch, and you can save what you make as a GhostSynth preset. Every step also tells you the matching control in **Serum** (and most synths), so what you learn here works anywhere."
+            ? "Pick a plugin on the left. Each guide walks through what the plugin is for, the fastest workflow in FL Studio, and what **every control** does, with exact settings to start from.\n\nThe **Sound Design** units teach synthesis inside a real copy of **GhostSynth** built into this tab: the knobs on those pages are live, the keyboard at the bottom plays the patch, and you can save what you make as a GhostSynth preset. The lessons teach **how synthesis works**, not just where GhostSynth's knobs are, and **ANY SYNTH** notes give the other names the same controls go by, so you can make your own sounds on any synth."
             : "The course follows the order of a university theory sequence (fundamentals, diatonic harmony, chromatic harmony, form, jazz and pop, rhythm, post-tonal), with producer moves for FL Studio in every lesson.\n\n**How it makes things stick:** short lessons, a question every couple of minutes (testing yourself beats rereading), everything you hear you can play on the keyboard below, and a **Daily Review** that brings questions back right before you'd forget them (1, 3, 7, 16 and 35 days later). Mixing different topics in review is on purpose: it's harder, and it works better.\n\nPress **CONTINUE**, or pick any lesson on the left. Already know the basics? Jump ahead: nothing is locked.";
         for (auto& para : StringArray::fromLines (text))
         {

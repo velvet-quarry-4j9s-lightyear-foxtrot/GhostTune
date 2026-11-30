@@ -59,8 +59,8 @@ Click **TRAIN** on **KICK** and make your kick sound **8 times**; repeat for SNA
 - 20
 = TRAIN, then make the sound 8 times.
 
-?mc You want GhostDub to play Serum live. What do you set?
-* GhostDub's MIDI Output port and Serum's MIDI Input port to the same number
+?mc You want GhostDub to play another synth live. What do you set?
+* GhostDub's MIDI Output port and the synth's MIDI Input port to the same number
 - HEAR IT to Keys
 - Chord Type to Power chords
 - Take Quantize to 1/16

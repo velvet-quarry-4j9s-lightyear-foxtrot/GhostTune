@@ -1,7 +1,7 @@
 #UNIT SD1 | Sound Design 1: How a Synth Works | BEGINNER | Signal flow, waveforms and harmonics, oscillators and wavetables (with live GhostSynth knobs)
 
 #LESSON SD1.1 | The signal flow | 7
-Every subtractive or wavetable synth (GhostSynth, Serum, Vital, Massive, Sylenth...) follows the same path:
+Almost every synth you will ever open (subtractive, wavetable, analog or software) follows the same path:
 
 **Oscillators** (make a raw tone) -> **Filter** (shape the tone) -> **Amp** (shape the volume over time) -> **FX** (space, grit, width)
 
@@ -11,7 +11,7 @@ Learn this path once and every synth makes sense. The knobs on these pages contr
 @synth preset=Init notes="C3 E3 G3" beats=2 :: The Init patch: one saw oscillator, open filter, simple envelope
 @knobs a_pos flt_cutoff flt_res e1_a e1_r rev_mix :: Oscillator shape, filter, envelope, reverb: the whole path in six knobs
 
-> SERUM: The same path in Serum: OSC A/B/C (+ SUB and NOISE) -> FILTER -> ENV 1 (always the volume) -> FX rack. Modulators: ENV 2-4, LFO 1-10, macros, velocity, mod wheel.
+> ANY SYNTH: Open any synth and look for these four areas first: the **oscillators** (often OSC 1/2/3, plus a SUB and NOISE), the **filter**, the **amp envelope** (usually ENV 1 or "AMP"), and the **FX**. Then find the modulators: more envelopes, LFOs, macros. Once you can point to those, you can make sounds on it.
 
 ?mc In what order does sound usually flow through a synth?
 * Oscillators -> filter -> amp -> FX
@@ -29,7 +29,7 @@ Learn this path once and every synth makes sense. The knobs on these pages contr
 
 #TAKEAWAYS
 - **Oscillator -> Filter -> Amp -> FX**, with **modulators** moving knobs.
-- It's the same path in GhostSynth, Serum and almost every synth.
+- It's the same path on almost every synth, so learning it once in GhostSynth works everywhere.
 
 #LESSON SD1.2 | Waveforms and harmonics | 9
 Every pitched sound is a **fundamental** (the note you hear) plus **harmonics** (quieter tones at 2x, 3x, 4x... the frequency). The mix of harmonics is the **timbre**: why a flute and a trumpet playing the same note sound different.
@@ -79,7 +79,7 @@ A **wavetable** is a stack of single-cycle waveforms (**frames**). **Position** 
 @synth preset=Init a_table=Harmonic_Sweep a_pos=0.1 flt_on=0 notes="C3" beats=3 :: Harmonic Sweep: Position adds harmonics one by one
 @knobs a_table a_pos a_level :: Try other tables (Formant Vowels, Growl, Glass...) and sweep Position
 
-GhostSynth has 20 tables plus **IMPORT WAV**: Serum-format tables (2048-sample frames) load frame by frame, and any other sound is sliced into 64 frames.
+GhostSynth has 20 tables plus **IMPORT WAV**: standard wavetable files (2048-sample frames) load frame by frame, and any other sound is sliced into 64 frames. Try importing a vocal or a sample: slicing a real sound into frames is one of the fastest ways to get a tone nobody else has.
 
 ## Pitch controls
 - **Octave** (+/-3): jumps of 12 semitones.
@@ -88,7 +88,7 @@ GhostSynth has 20 tables plus **IMPORT WAV**: Serum-format tables (2048-sample f
 @synth preset=Init b_on=1 b_pos=0.667 b_semi=7 b_level=0.5 notes="C3" beats=2 :: Osc B a 5th above Osc A (+7 semitones)
 @knobs b_on b_oct b_semi b_fine b_level :: Osc B pitch and level
 
-> SERUM: Serum's oscillator has the same controls: **WT POS** (Position), **OCT / SEM / FIN / CRS** (octave, semitone, fine, coarse), **LEVEL**, **PAN**. Serum's factory "Basic Shapes" table goes sine -> triangle -> saw -> square, just like GhostSynth's.
+> ANY SYNTH: Position is also called **WT POS**, **Index**, **Frame** or **Morph**. Pitch is usually **OCT / SEMI / FINE** (sometimes **COARSE** too). On an analog-style synth with no wavetables, the waveform is a switch or knob (sine, triangle, saw, square), and the ideas are identical.
 
 ?mc What does a wavetable oscillator's Position knob do?
 * Chooses (and morphs between) frames of the wavetable
@@ -107,7 +107,7 @@ GhostSynth has 20 tables plus **IMPORT WAV**: Serum-format tables (2048-sample f
 #TAKEAWAYS
 - A **wavetable** = frames; **Position** morphs between them.
 - **Octave / Semi / Fine** tune each oscillator; +7 = 5th, +12 = octave.
-- Serum: WT POS, OCT, SEM, FIN, CRS, LEVEL, PAN.
+- Other names: WT POS / Index / Morph for Position; OCT / SEMI / FINE for pitch.
 
 #LESSON SD1.4 | Unison and warp | 10
 ## Unison: one oscillator, many voices
@@ -146,12 +146,12 @@ GhostSynth has 20 tables plus **IMPORT WAV**: Serum-format tables (2048-sample f
 - It changes the key
 = Low end wants to be focused and mono.
 
-> SERUM: Serum's unison section: **UNISON** (voices), **DETUNE**, **BLEND**, **WIDTH** (plus MODE, STACK, RANGE in Serum 2). Warp modes include **Sync**, **Bend**, **PWM**, **Mirror**, **FM (from another osc)** and many more; Serum 2 lets you use two warps at once.
+> ANY SYNTH: Unison is almost always **UNISON** (or **VOICES**) with **DETUNE**; Blend may be called **MIX** or **SPREAD**, Width may be **STEREO**. Warp goes by many names: **WARP**, **Distortion** (on the oscillator), **Shape** or **Mode**. If a synth has no warp, you can get similar sounds with **hard sync**, **pulse width** or **FM** switches.
 
 #TAKEAWAYS
 - Unison: voices, **Detune**, **Blend**, **Width**. Great for leads and pads; keep bass narrow.
 - Warp: Sync, Bend, PWM, Mirror, FM.
-- Serum: UNISON / DETUNE / BLEND / WIDTH and WARP.
+- Other names: VOICES, SPREAD, STEREO; warp = Distortion / Shape / Mode on some synths.
 
 #UNIT SD2 | Sound Design 2: Filter, Envelopes and Modulation | INTERMEDIATE | Shape the tone, shape it over time, make it move
 
@@ -189,7 +189,7 @@ The **filter** removes frequencies. It's the most important tone control on a sy
 **Key Track** moves the cutoff with the note: at 1.0, the cutoff rises an octave for every octave you play, so high notes aren't duller than low ones.
 @knobs flt_key :: Key Track (0 = fixed cutoff, 1 = follows the keyboard 100%)
 
-> SERUM: Serum's filter: **CUTOFF**, **RES**, **DRIVE**, **FAT** (and type-specific knobs), **PAN**, **MIX**, with routing switches for SUB / A / B / C / NOISE. Types like **Low 12 / Low 24**, **MG Low** (ladder, close to Dirty LP), **High**, **Band**, **Notch**. Key tracking is a mod-matrix route in Serum: **NOTE# -> Cutoff**.
+> ANY SYNTH: Cutoff is also called **FREQ**; Resonance is **RES**, **Q** or **Emphasis**. Filter types are often written **LP / HP / BP** with the slope (**12** or **24**, or "2-pole" / "4-pole"). "Ladder" or "Moog-style" filters sound close to Dirty LP. Key tracking may be a knob (**KEY**, **KBD**, **Track**), or you route **Note** (or Key) to Cutoff in the mod matrix.
 
 ?mc Why turn up Key Track?
 * So the cutoff follows the note and high notes stay bright
@@ -244,7 +244,7 @@ An **envelope** shapes something over the length of a note. The classic is **ADS
 @synth preset=808_Clean_Sub notes="C2" beats=2 :: 808 Clean Sub: Env 3 -> Pitch gives the punch
 @knobs e3_d m1_amt :: Env 3 decay and the pitch-punch amount (mod slot 1)
 
-> SERUM: **ENV 1** is always Serum's amp envelope (**ATK, HOLD, DEC, SUS, REL**). For a filter pluck, drag **ENV 2** onto **CUTOFF**. For an 808 punch, drag **ENV 3** onto the oscillator's **pitch (CRS/SEM)** with a short decay. Serum shows times in ms and sustain in dB (0.4 linear = about -8 dB).
+> ANY SYNTH: The amp envelope is usually **ENV 1** or labeled **AMP**; some add a **HOLD** stage (stays at full before decaying). A filter envelope is either a dedicated **FILTER ENV** with an amount knob, or a spare envelope you route to **Cutoff**. The 808 punch is any fast envelope routed to **pitch**. Many synths show times in **ms** (0.035 s = 35 ms) and sustain in **dB** (0.5 = about -6 dB, 0.4 = about -8 dB).
 
 #TAKEAWAYS
 - **ADSR**: attack, decay, sustain (level), release.
@@ -289,7 +289,7 @@ Vibrato is a sine LFO at 5-6 Hz on pitch with a tiny amount: 0.004-0.006 on A Pi
 ## Macros
 **Macro 1-4** are sources too: map one macro to several destinations (cutoff + reverb + distortion) and you've built a performance knob. That's how the presets' Tone/Shape/Space/Grit knobs work.
 
-> SERUM: Serum has **LFO 1-10** (MODE: FREE, RETRIG, ENVELOPE; RATE or BPM sync; RISE, DELAY, SMOOTH; draw any shape), **8 macros**, and a **MATRIX** (SOURCE, AMOUNT, DESTINATION, AUX SOURCE, curve). Drag-and-drop from a modulator onto any knob does the same thing as a matrix slot.
+> ANY SYNTH: Retrigger is often a mode: **RETRIG** (or Trig / Key) vs **FREE**. Sync may be a **BPM** or **SYNC** button. Many synths let you **drag a modulator onto a knob** instead of using a matrix: it's the same thing, a source, a destination and an amount. Look for **Delay / Fade / Rise** on LFOs to bring vibrato in slowly.
 
 #TAKEAWAYS
 - **LFO**: shape, rate or synced division, retrigger. Wobble = synced LFO -> cutoff.

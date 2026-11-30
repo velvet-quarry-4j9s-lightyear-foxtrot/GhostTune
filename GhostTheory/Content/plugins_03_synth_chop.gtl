@@ -1,7 +1,7 @@
 #UNIT P3 | GhostSynth | BEGINNER | The wavetable synth: presets, macros, and every page and knob
 
 #LESSON P3.1 | GhostSynth tour: presets and macros | 7
-GhostSynth is an **instrument** (Channel Rack > + > GhostSynth): a wavetable synth in the style of Serum, built for rap, trap and hyperpop sounds.
+GhostSynth is an **instrument** (Channel Rack > + > GhostSynth): a wavetable synth built for rap, trap and hyperpop sounds.
 
 ## Five pages
 - **MAIN**: preset browser, the 4 **MACRO** knobs, both oscillators' wavetables, and **QUICK EDIT**.
@@ -56,7 +56,7 @@ The bottom of the MAIN page has the ten knobs you'll touch most: **Cutoff, Reson
 
 #LESSON P3.2 | Every GhostSynth knob | 12
 ## OSC A and OSC B (OSC + FILTER page)
-- **Wavetable**: 20 built-in tables (Basic Shapes, Pulse Width, Analog Stack, Harmonic Sweep, Formant Vowels, Digital Grit, FM Bells, Hollow Square, Organ Drawbars, Sync Sweep, Growl, Soft Pluck, Choir Ah, Wavefold, Spectral Pad, 808 Sub, Glass, Reese, Vocal Talk, Noise Cycle) or **IMPORT WAV** (Serum-style 2048-sample tables load frame by frame).
+- **Wavetable**: 20 built-in tables (Basic Shapes, Pulse Width, Analog Stack, Harmonic Sweep, Formant Vowels, Digital Grit, FM Bells, Hollow Square, Organ Drawbars, Sync Sweep, Growl, Soft Pluck, Choir Ah, Wavefold, Spectral Pad, 808 Sub, Glass, Reese, Vocal Talk, Noise Cycle) or **IMPORT WAV** (standard 2048-sample wavetable files load frame by frame).
 - **Position**: where you are inside the table (0-1). On Basic Shapes: 0 sine, 0.33 triangle, 0.67 saw, 1 square.
 - **Warp** + **Warp Amount**: Off, Sync, Bend, PWM, Mirror, FM (other osc). Bends the waveform for new tones.
 - **Octave** (-3 to +3), **Semi** (-12 to +12), **Fine** (-100 to +100 cents).
@@ -98,9 +98,9 @@ The bottom of the MAIN page has the ten knobs you'll touch most: **Cutoff, Reson
 - A unison chorus
 - A reverb
 - A pitch shifter
-= In GhostSynth, Hyper = multiband squash. (Serum's "Hyper" is a different, chorus-like effect.)
+= In GhostSynth, Hyper = multiband squash. (On some other synths, an effect called "Hyper" is a chorus-like thing instead, so go by what it does, not its name.)
 
-> SERUM: Most of these names match Serum. The Sound Design units in this tab teach each section properly, with live knobs and the exact Serum equivalent.
+> ANY SYNTH: Most wavetable synths use these same names. The Sound Design units in this tab teach each section properly, with live knobs, so you understand what it does on any synth.
 
 #TAKEAWAYS
 - OSC: table, position, warp, pitch, level/pan, unison (voices, detune, blend, width).

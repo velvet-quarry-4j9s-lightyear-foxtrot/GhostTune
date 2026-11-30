@@ -25,7 +25,7 @@
 - 1 s
 = Short glides sound like classic 808 slides.
 
-> SERUM: Serum's voicing: **MONO**, **LEGATO**, **POLY** (voice count), and **PORTA** (glide time) with **CURVE**, **ALWAYS** and **SCALED** options.
+> ANY SYNTH: Glide is also called **Portamento**, **PORTA** or **Glide Time**. Look for a **Mono / Poly** switch (Poly often has a voice count), a **Legato** button, and an **Always / Legato** (or "Auto") glide mode. Some synths add a glide **curve**: try it, it changes how the slide feels.
 
 #TAKEAWAYS
 - **Mono** for 808s/basses/slide leads; **Legato** + overlap = slides.
@@ -56,14 +56,14 @@ GhostSynth's FX run in this order: **Hyper -> Distortion -> Chorus -> Delay -> R
 - A gate
 = Multiband upward/downward compression, OTT-style.
 
-> SERUM: Serum's FX rack (reorderable): **Hyper/Dimension** (Serum's Hyper is a chorus-like unison effect, not OTT!), **Distortion**, **Flanger**, **Phaser**, **Chorus**, **Delay**, **Compressor** (switch **MODE** to **MULTIBAND** for an OTT-style squash), **Reverb**, **EQ**, **Filter**. So: GhostSynth Hyper -> Serum Compressor (Multiband), not Serum's Hyper.
+> ANY SYNTH: Most synths have the same effects, often in an order you can drag around. Order matters: distortion **before** reverb sounds clean and big; reverb before distortion turns into noisy mush. The one name to watch is **Hyper**: in GhostSynth it's OTT-style multiband compression, but on some other synths an effect called "Hyper" is a chorus-like widener. To get GhostSynth's Hyper sound elsewhere, look for a **multiband compressor** (or put FL's free **Multiband Compressor** / an OTT plugin after the synth).
 
 #TAKEAWAYS
 - Order: Hyper -> Distortion -> Chorus -> Delay -> Reverb -> EQ.
 - Distortion makes 808s translate; Hyper adds OTT-style punch and detail.
-- In Serum, OTT-style = **Compressor in MULTIBAND mode** (Serum's "Hyper" is a different effect).
+- On other synths, OTT-style = a **multiband compressor**; go by what an effect does, not its name.
 
-#UNIT SD4 | Sound Design 4: Recipes | ADVANCED | Build the classic sounds from scratch, with exact GhostSynth settings and the Serum version
+#UNIT SD4 | Sound Design 4: Recipes | ADVANCED | Build the classic sounds from scratch, with exact GhostSynth settings and the version for any synth
 
 #LESSON SD4.1 | 808s: clean and distorted | 11
 ## Clean sub 808
@@ -80,7 +80,7 @@ Same patch, then: **Position 0.4** (808 Sub's brighter frames), **Distortion: Ha
 @synth preset=Init a_table=808_Sub a_pos=0.4 flt_on=0 mono=1 glide=0.06 e1_a=0.001 e1_d=2.5 e1_s=0.3 e1_r=0.25 e3_a=0.0005 e3_d=0.035 e3_s=0 m1_src=Env_3 m1_dst=Pitch_(all) m1_amt=0.6 dist_on=1 dist_type=Hard_clip dist_drive=0.45 hyper_on=1 hyper_amt=0.3 notes="C2" beats=3 :: Distorted 808
 @knobs dist_type dist_drive hyper_amt a_pos :: Grit controls
 
-> SERUM: OSC A sine (Basic Shapes, WT POS at the start), **MONO** + **LEGATO**, **PORTA** about 50-60 ms. **ENV 1**: ATK 1 ms, DEC 3000 ms, SUS about -8 dB, REL 300 ms. **ENV 2** (ATK 0, DEC 35 ms, SUS -inf) -> OSC A **CRS** or pitch, amount about +5 semitones. Distortion: **Distortion** FX (Hard Clip or Tube), plus **Compressor** in MULTIBAND mode for the squash.
+> ANY SYNTH: The 808 on any synth: one **sine** oscillator, filter off, **mono + legato**, glide about **50-60 ms**. Amp envelope: attack **1 ms**, decay **about 3 s**, sustain **about -8 dB** (0.4), release **300 ms**. A spare envelope (attack 0, decay **35 ms**, sustain 0) routed to **pitch**, about **+5 semitones**. For the distorted version: a hard-clip or tube **distortion**, then a **multiband compressor**.
 
 ?mc Why is the 808 envelope's Decay so long (2-4 s)?
 * So the note rings like a real 808 boom while held
@@ -99,7 +99,7 @@ Same patch, then: **Position 0.4** (808 Sub's brighter frames), **Distortion: Ha
 #TAKEAWAYS
 - Clean 808: sine, filter off, mono + glide 0.06, Env 1 A 0.001 D 3 S 0.4 R 0.3, Env 3 -> Pitch 0.4.
 - Distorted: brighter Position, Hard clip 0.45, Hyper 0.3.
-- Serum: same idea with ENV 1 (amp) and ENV 2 -> pitch.
+- Any synth: sine + mono glide, long amp decay, a fast envelope -> pitch, then distortion.
 
 #LESSON SD4.2 | Basses: Reese and wobble | 10
 ## Reese bass
@@ -118,7 +118,7 @@ Two detuned saws beating against each other: the moving, growling bass of drum &
 @synth preset=Init a_uni=2 a_detune=0.2 b_on=1 b_table=Growl b_pos=0.5 b_level=0.6 sub_on=1 mono=1 flt_type=Low-pass_24 flt_cutoff=300 flt_res=0.45 l1_sync=1 l1_div=1/8 m1_src=LFO_1 m1_dst=Cutoff m1_amt=0.6 notes="C2" beats=4 :: Wobble bass
 @knobs l1_div l1_shape m1_amt flt_res :: Change the wobble rate and shape
 
-> SERUM: Reese: OSC A and B saws, **UNISON** 4 with **DETUNE** around 0.2-0.3, B down an octave, **Low 24** filter about 1.2 kHz, **LFO 1** (slow, FREE) -> **WT POS** or **FIN**. Wobble: **LFO 1** with **BPM** sync on, **GRID** or rate 1/8, dragged onto **CUTOFF**, RES about 40-50%.
+> ANY SYNTH: Reese: two **saws**, unison about 4 with a moderate detune, the second one **an octave down**, a 24 dB low-pass around **1.2 kHz**, and a slow free-running LFO on the wavetable position or the fine tune. Wobble: an LFO **synced to the tempo** at 1/8 routed to **cutoff**, resonance around **40-50%**. If the synth lets you draw LFO shapes, draw your own: that's how wobbles get personality.
 
 ?mc What makes a Reese bass "move"?
 * Detuned saws beating against each other (plus slow modulation)
@@ -152,7 +152,7 @@ Soft and glidey: OSC A **triangle** (0.33), OSC B **sine +1 octave** at 0.25, **
 @synth preset=Init a_pos=0.333 b_on=1 b_pos=0 b_oct=1 b_level=0.25 mono=1 glide=0.06 flt_cutoff=7000 l1_rate=5 l1_retrig=0 m1_src=LFO_1 m1_dst=A_Pitch m1_amt=0.004 delay_on=1 delay_div=1/4 delay_mix=0.3 rev_on=1 rev_mix=0.35 notes="E4,G4,A4,G4" beats=1 :: Plugg lead
 @knobs glide l1_rate m1_amt delay_mix :: Slide, vibrato and space
 
-> SERUM: Supersaw: OSC A saw **UNISON 7**, **DETUNE** about 0.25-0.35, **BLEND** about 75-80%, OSC B saw **OCT +1**. FX: Distortion, Compressor (MULTIBAND), Delay, Reverb. Plugg lead: OSC A triangle, OSC B sine **OCT +1**, **MONO** + **PORTA** about 60 ms, **LFO** at 5 Hz -> OSC A **FIN** (small amount).
+> ANY SYNTH: Supersaw: a saw with **7 unison voices**, detune somewhere in the middle (every synth's detune scale is different, so go by ear until it shimmers without sounding out of tune), outer voices loud, plus a second saw **an octave up**. Then distortion, multiband compression, delay, reverb. Plugg lead: **triangle** + **sine an octave up**, mono with about **60 ms** glide, and a 5 Hz LFO adding a few cents of vibrato.
 
 ?mc What gives a supersaw its width?
 * Many detuned unison voices spread in stereo
@@ -179,7 +179,7 @@ OSC A **FM Bells** (Position 0.35), OSC B **Glass** +1 octave at 0.3. **Env 1**:
 @synth preset=Init a_table=FM_Bells a_pos=0.35 b_on=1 b_table=Glass b_oct=1 b_level=0.3 e1_a=0.001 e1_d=1.5 e1_s=0 e1_r=1.2 rev_on=1 rev_mix=0.3 notes="C5,G5,E5,C6" beats=1 :: Bell
 @knobs a_pos e1_d e1_r rev_mix :: Shape the bell
 
-> SERUM: Pluck: saw -> **Low 24** cutoff low, **ENV 2** (ATK 0, DEC about 250 ms, SUS -inf) dragged onto **CUTOFF**. Pad: slow **ENV 1** (ATK 1200 ms, REL 2500 ms), a soft wavetable with **UNISON** 4, **LFO** slow on **WT POS**, Chorus + Reverb. Bell: an FM wavetable or **FM (from B)** warp, ENV 1 with no sustain and a long release.
+> ANY SYNTH: Pluck: a **saw** into a low-pass with the cutoff low, and a fast envelope (attack 0, decay about **250 ms**, sustain 0) opening the **cutoff**. Pad: a soft wavetable with **unison 4**, amp attack about **1.2 s** and release about **2.5 s**, a slow LFO on position, chorus and a big reverb. Bell: an **FM** sound (FM wavetable, FM warp, or an FM oscillator) with **no sustain** and a long decay and release.
 
 ?mc What makes a sound "pluck"?
 * Zero sustain plus a fast filter envelope
@@ -200,55 +200,61 @@ OSC A **FM Bells** (Position 0.35), OSC B **Glass** +1 octave at 0.3. **Env 1**:
 - Pad: soft table + unison, slow Env 1 (A 1.2 / R 2.5), slow LFO on Position, chorus + big reverb.
 - Bell: FM/Glass tables, no sustain, long decay and release.
 
-#UNIT SD5 | Sound Design 5: Any Synth, Any Sound | ADVANCED | Translate GhostSynth to Serum (and every other synth), and recreate sounds you hear
+#UNIT SD5 | Sound Design 5: Any Synth, Any Sound | ADVANCED | Use your skills on any synth, recreate sounds you hear, and design your own
 
-#LESSON SD5.1 | GhostSynth to Serum: the full map | 10
-Synth names change, the ideas don't. Here's the map:
-- **OSC A / OSC B** -> Serum **OSC A / B / C** (wavetable mode).
-- **Wavetable** + **Position** -> wavetable menu + **WT POS**. **IMPORT WAV** -> drag a WAV onto the oscillator (2048-sample frames load the same way).
-- **Warp** + **Warp Amount** -> **WARP** menu + knob (Sync, Bend, PWM, Mirror, FM from another osc...).
-- **Octave / Semi / Fine** -> **OCT / SEM / FIN** (plus **CRS**).
-- **Level / Pan** -> **LEVEL / PAN**.
-- **Unison / Detune / Blend / Width** -> **UNISON / DETUNE / BLEND / WIDTH**.
-- **Sub / Noise** -> Serum's **SUB** and **NOISE** oscillators.
-- **Filter** (type, Cutoff, Resonance, Drive) -> **FILTER** (type, **CUTOFF**, **RES**, **DRIVE**, plus **FAT**, **MIX**). Dirty LP is close to Serum's **MG Low** with drive.
-- **Filter Env** -> drag **ENV 2** onto **CUTOFF**.
-- **Key Track** -> matrix: **NOTE#** -> **CUTOFF**.
-- **Env 1 / 2 / 3** -> **ENV 1** (amp) / **ENV 2** / **ENV 3** (Serum adds **HOLD** and ENV 4).
-- **LFO 1 / 2** -> **LFO 1-10** (Retrigger on = **RETRIG** mode; off = **FREE**).
-- **Mod matrix** (Source, Destination, Amount) -> **MATRIX** (SOURCE, DESTINATION, AMOUNT) or drag-and-drop.
-- **Macro 1-4** -> **Macros 1-8**.
-- **Mono / Legato / Glide / Always glide** -> **MONO / LEGATO / PORTA / ALWAYS**.
-- **Hyper** -> **Compressor (MULTIBAND)** (not Serum's Hyper, which is a chorus-style unison effect).
-- **Distortion / Chorus / Delay / Reverb / EQ** -> the same-named Serum FX.
+#LESSON SD5.1 | The universal synth map | 10
+Synth names change, the ideas don't. When you open a synth you've never used, find each GhostSynth control by **what it does**:
+- **OSC A / OSC B**: the oscillators. Usually **OSC 1 / 2 / 3** or **A / B / C**.
+- **Position**: where you are in the wavetable. Also **WT POS**, **Index**, **Frame**, **Morph**. Analog-style synths have a **waveform switch** instead.
+- **Warp**: reshapes the wave. Also **Distortion**, **Shape**, **Mode**; or separate **Sync**, **PW** and **FM** controls.
+- **Octave / Semi / Fine**: **OCT / SEMI / FINE** (sometimes **COARSE**, **TUNE**, **DETUNE**).
+- **Unison / Detune / Blend / Width**: **UNISON** or **VOICES**, **DETUNE**, **MIX** or **SPREAD**, **STEREO**.
+- **Sub / Noise**: a **SUB** oscillator (one or two octaves down) and a **NOISE** source.
+- **Filter**: **CUTOFF** or **FREQ**, **RES** / **Q** / **Emphasis**, **DRIVE**; types written **LP / HP / BP / Notch** with **12 / 24** (or 2-pole / 4-pole).
+- **Filter Env**: a **FILTER ENV** amount knob, or any spare envelope routed to **Cutoff**.
+- **Key Track**: **KEY**, **KBD** or **Track** knob, or **Note -> Cutoff** in the matrix.
+- **Env 1**: the amp envelope, **ENV 1** or **AMP**. Extra envelopes are for modulation.
+- **LFO**: rate or **BPM / SYNC**, shape, and **RETRIG** (on) vs **FREE** (off).
+- **Mod matrix**: **MATRIX** / **MOD** page, or drag a modulator onto a knob. Always source, destination, amount.
+- **Macros**: **MACRO** or **Performance** knobs.
+- **Mono / Legato / Glide / Always glide**: **MONO**, **LEGATO**, **PORTA** / **Portamento**, **Always / Auto**.
+- **Hyper**: a **multiband compressor** / OTT. (Another synth's "Hyper" may be a chorus-like effect.)
+- **Distortion / Chorus / Delay / Reverb / EQ**: almost always the same names.
 
-> REMEMBER: Times: GhostSynth shows seconds, Serum shows milliseconds (0.035 s = 35 ms). Sustain: GhostSynth 0-1, Serum dB (0.5 = about -6 dB, 0.25 = about -12 dB).
+> REMEMBER: Units change too. Many synths show times in **milliseconds** (0.035 s = 35 ms) and sustain in **dB** (0.5 = about -6 dB, 0.25 = about -12 dB, 0 = silent). Detune amounts are on a different scale on every synth: **set them by ear**, not by number.
 
-?mc In Serum, how do you recreate GhostSynth's "Filter Env"?
-* Drag ENV 2 onto the filter CUTOFF
-- Turn up ENV 1's attack
-- Use Serum's Hyper effect
-- Raise the NOISE level
-= GhostSynth's Filter Env is Env 2 -> cutoff, hard-wired.
+?mc A synth has no "Filter Env" knob. How do you get GhostSynth's filter-envelope pluck?
+* Route a spare envelope to the filter Cutoff
+- Turn up the amp envelope's attack
+- Add more unison voices
+- Raise the noise level
+= GhostSynth's Filter Env is just Env 2 -> Cutoff, hard-wired. Any envelope routed to cutoff does the same job.
 
-?mc GhostSynth's Hyper translates to which Serum effect?
-* Compressor in MULTIBAND mode
-- Hyper/Dimension
-- Flanger
-- Reverb
-= OTT-style squash = multiband compressor.
+?mc Another synth has an effect called "Hyper." What should you do before using it as GhostSynth's Hyper?
+* Check what it actually does: GhostSynth's Hyper is multiband compression, and other synths' "Hyper" can be a chorus-like effect
+- Nothing, effects with the same name always do the same thing
+- Turn it all the way up
+- Use reverb instead
+= Go by what an effect does, not its name. For the OTT sound, use a multiband compressor.
 
-?mc A GhostSynth sustain of 0.5 is about how much in Serum's dB?
+?mc A GhostSynth sustain of 0.5 is about how much on a synth that shows sustain in dB?
 * -6 dB
 - -12 dB
 - 0 dB
 - -24 dB
 = 20 x log10(0.5) = about -6 dB.
 
+?mc GhostSynth's Detune is 0.35. What do you set on another synth?
+* Whatever sounds right by ear: every synth's detune scale is different
+- Exactly 0.35
+- 35 semitones
+- 0, then add reverb
+= Numbers like times and pitches carry over; detune and drive amounts don't. Match them by ear.
+
 #TAKEAWAYS
-- Same path, different names: OSC, WT POS, WARP, UNISON, FILTER, ENV 1-4, LFO, MATRIX, MACROS, FX.
-- Filter Env = ENV 2 -> CUTOFF; Key Track = NOTE# -> CUTOFF; Hyper = multiband Compressor.
-- Seconds -> ms; sustain 0-1 -> dB.
+- Find each control by **what it does**: oscillators, position, warp, unison, filter, envelopes, LFOs, matrix, macros, FX.
+- Filter Env = any envelope -> cutoff; Key Track = note -> cutoff; Hyper = multiband compressor.
+- Seconds -> ms; sustain 0-1 -> dB; detune and drive by ear.
 
 #LESSON SD5.2 | Recreating a sound by ear | 10
 When you hear a synth you want, work through the signal path like a checklist:
@@ -282,9 +288,77 @@ When you hear a synth you want, work through the signal path like a checklist:
 - Mono glide
 = Slow LFO on position (or filter) = evolving texture.
 
-> TRY IT: Pick any preset in GhostSynth, write down its settings in the order above, then rebuild it from **Init** without looking. Then do the same in Serum. That exercise is how sound designers get fast.
+> TRY IT: Pick any preset in GhostSynth, write down its settings in the order above, then rebuild it from **Init** without looking. Then try rebuilding it on another synth (FL's stock synths count). That exercise is how sound designers get fast.
 
 #TAKEAWAYS
 - Checklist: role -> **envelope** -> waveform/unison -> filter -> movement -> FX.
 - Compare at matched loudness.
-- Practice by rebuilding presets from Init, in GhostSynth and then Serum.
+- Practice by rebuilding presets from Init, in GhostSynth and then on another synth.
+
+#LESSON SD5.3 | Designing your own sounds | 12
+Recipes are a starting point. Your own sound starts with **words**: describe what you hear in your head, then turn each word into a control. This works on any synth.
+
+## Words to knobs
+- **Dark / warm**: lower the **Cutoff**, softer waveform (sine, triangle).
+- **Bright / sharp**: open the filter, **saw**, a little **Resonance**.
+- **Wide / huge**: **Unison** + **Detune**, **Chorus**, stereo **Width** (keep the low end narrow).
+- **Punchy**: instant **attack**, a fast envelope on **pitch** or **cutoff**.
+- **Soft / smooth**: slower **attack** (20-80 ms), triangle or sine, less resonance.
+- **Plucky**: **sustain 0**, short decay.
+- **Gritty / aggressive**: **Drive**, **Distortion**, **Hyper** (multiband compression).
+- **Hollow / nasal**: **square**, **PWM** warp, or a **band-pass** filter.
+- **Metallic / bell**: **FM** warp or FM tables, no sustain.
+- **Moving / alive**: an **LFO** on cutoff, position or pitch.
+- **Evolving**: a very slow LFO (0.1-0.3 Hz) on wavetable **Position**.
+- **Spacey / far away**: more **reverb** and **delay**, less high end.
+
+@synth preset=Init a_uni=5 a_detune=0.3 a_width=0.9 flt_type=Low-pass_24 flt_cutoff=900 flt_res=0.2 l1_rate=0.25 m1_src=LFO_1 m1_dst=Cutoff m1_amt=0.2 e1_a=0.3 e1_r=1.5 chorus_on=1 chorus_mix=0.3 rev_on=1 rev_mix=0.35 notes="C3 G3 Eb4" beats=4 :: "Dark, wide, moving": low cutoff, unison 5, slow LFO on cutoff, chorus
+@synth preset=Init a_pos=0.667 flt_cutoff=12000 e1_a=0.001 e1_d=0.5 e1_s=0.5 e1_r=0.2 e3_a=0.0005 e3_d=0.02 e3_s=0 m1_src=Env_3 m1_dst=Pitch_(all) m1_amt=0.15 dist_on=1 dist_drive=0.4 hyper_on=1 hyper_amt=0.35 notes="C4,C4,Eb4,G4" beats=0.5 :: "Bright, punchy, gritty": saw, open filter, a fast pitch envelope, distortion and Hyper
+@synth preset=Init a_pos=1 a_warp=FM_(other_osc) a_warpamt=0.25 b_on=1 b_pos=0 b_oct=1 b_level=0.3 flt_cutoff=5000 e1_a=0.001 e1_d=1.2 e1_s=0 e1_r=0.8 delay_on=1 delay_div=1/8_dot delay_mix=0.25 rev_on=1 rev_mix=0.3 notes="C5,G5,Eb5,Bb5" beats=0.5 :: "Hollow, metallic, plucky": square with FM warp, no sustain, a dotted-8th delay
+@knobs a_pos a_warpamt a_detune flt_cutoff e1_a e1_s m1_amt dist_drive rev_mix :: Change one word at a time: turn a knob and listen to what it does to the sound
+
+---
+## The process
+1. **Write 2-3 words** for the sound (and its job: bass, lead, pad, pluck).
+2. Start from **Init**, never a busy preset, so every sound in the patch is one you chose.
+3. Set the **envelope** first (plucky, sustained or swelling), then the **waveform**, then the **filter**.
+4. Add **one** source of movement. Then FX, a little at a time.
+5. **Play it in the beat**, not alone. A sound that's amazing solo can be too big in the mix.
+6. **Save it** (SAVE AS GHOSTSYNTH PRESET on lab pages) with a name that describes it. Your own preset folder becomes your sound.
+
+> TIP: Change **one knob at a time** and listen. If you can't hear what a knob did, put it back. Turning lots of knobs at once is how patches get muddy and you stop learning what each control does.
+
+> TRY IT: Pick three word sets and build each from Init: "dark, soft, evolving" (a pad), "bright, wide, aggressive" (a lead), "deep, punchy, gritty" (an 808). Save all three. Then make a fourth from your own words.
+
+?mc You want a sound to be "darker." What do you reach for first?
+* Lower the filter Cutoff
+- Add unison voices
+- Shorten the release
+- Turn up the LFO rate
+= Dark = fewer high frequencies = lower cutoff (or a softer waveform).
+
+?mc A sound needs to feel "alive," with movement. What do you add?
+* An LFO on cutoff, position or pitch
+- More sustain
+- Mono mode
+- A higher octave
+= Movement = modulation, usually an LFO.
+
+?mc Why start your own sounds from Init instead of a busy preset?
+* So every part of the sound is something you chose and understand
+- Init sounds better
+- Presets can't be edited
+- Init is louder
+= Starting clean means you know what every knob is doing.
+
+?mc You want a pluck to sound "softer" without losing the pluck. Which change fits?
+* A slightly slower attack (20-80 ms) and a softer waveform
+- Sustain all the way up
+- More distortion
+- Resonance at maximum
+= Attack and waveform control softness; sustain 0 keeps it plucky.
+
+#TAKEAWAYS
+- Describe the sound in **words**, then turn each word into a control.
+- Process: Init -> envelope -> waveform -> filter -> one movement -> FX -> test in the beat -> save.
+- Change one knob at a time, and listen.

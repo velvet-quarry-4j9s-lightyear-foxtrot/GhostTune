@@ -8,7 +8,7 @@ An instrument plugin for FL Studio that teaches music theory from the first note
 | **LEARN** | 19 units, 74 lessons, ~13,000 words, 240 interactive examples and 309 questions. The order follows a university theory sequence (Open Music Theory's fundamentals -> diatonic harmony -> chromaticism -> form -> jazz/pop -> post-tonal), with FL Studio producer moves throughout. |
 | **PRACTICE** | Daily Review (spaced repetition: Leitner boxes at 1, 3, 7, 16, 35 days, interleaved across topics) and 18 endless drills with Easy / Medium / Hard pools. |
 | **TOOLS** | Scale + chord explorer for 25 scales (diatonic triads / 7ths with Roman numerals, drag MIDI), circle of fifths, chord finder. |
-| **GHOST PLUGINS** | 14 units / 31 lessons: every Ghost plugin and control, then five Sound Design units on a live embedded GhostSynth (oscillators, unison, warp, filter, envelopes, LFOs, mod matrix, voicing, FX, recipes), each mapped to Serum's controls. |
+| **GHOST PLUGINS** | 14 units / 31 lessons: every Ghost plugin and control, then five Sound Design units on a live embedded GhostSynth (oscillators, unison, warp, filter, envelopes, LFOs, mod matrix, voicing, FX, recipes), taught as general synthesis so it works on any synth. |
 | **PROGRESS** | XP and ranks, daily streak, unit progress, first-try accuracy per skill, settings (FL octave names, volume). |
 
 ## How lessons work

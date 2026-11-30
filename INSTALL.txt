@@ -92,12 +92,12 @@ GHOSTDRUMS QUICK START  (an instrument: Channel Rack > + > GhostDrums)
 3. COMPLEXITY, HAT ROLLS, SWING and 808 SLIDES shape the next GENERATE.
 4. DRAG INTO FL: drag a lane's NAME (KICK, SNARE, HI-HAT...) onto that sample's channel. Drum notes land on C5 so
    your samples play at their own pitch. ALL DRUMS = one file in General MIDI (for FPC / drum kits). 808 = pitched notes.
-   "808 NOTES FOR": FL sampler (an 808 sample tuned to C plays at the right pitch) or Synth 808 (GhostSynth / Serum).
+   "808 NOTES FOR": FL sampler (an 808 sample tuned to C plays at the right pitch) or Synth 808 (GhostSynth or other synth 808 patches).
 
 GHOSTSYNTH QUICK START  (an instrument: Channel Rack > + > GhostSynth)
 1. MAIN page: pick a category and a preset. The 4 MACRO knobs are the main controls for each sound.
 2. QUICK EDIT: cutoff, attack, release, glide, unison and the reverb / delay amounts.
-3. OSC + FILTER: two wavetable oscillators (20 tables + IMPORT WAV for your own; Serum-style tables load frame by frame),
+3. OSC + FILTER: two wavetable oscillators (20 tables + IMPORT WAV for your own; standard 2048-sample tables load frame by frame),
    warp modes, unison up to 8 voices, sub, noise, filter. ENV + LFO: envelopes, LFOs (sync to BPM), mono / glide.
    MOD MATRIX: 8 slots, any source to any destination. FX: Hyper (OTT-style), distortion, chorus, delay, reverb, EQ.
 4. SAVE stores your own sounds (Documents / ptwn.ghst / GhostSynth Presets) and they show up under USER.
@@ -139,7 +139,7 @@ GHOSTDUB QUICK START  (an effect: goes on the mixer track your mic comes into)
 8. RECORD A TAKE: hit REC (press play in FL first to record in time with your beat), perform, hit REC again,
    then drag TAKE (MIDI) onto any instrument's piano roll. QUANTIZE snaps it on export. Timing is latency-compensated.
 9. PLAY ANY FL INSTRUMENT LIVE: on GhostDub's wrapper click the gear (Settings) and set MIDI "Output port" to e.g. 1,
-   then on your instrument (Serum, GhostSynth, FPC...) set MIDI "Input port" to the same number. Turn HEAR IT off.
+   then on your instrument (GhostSynth, FPC, any synth...) set MIDI "Input port" to the same number. Turn HEAR IT off.
    EXPRESSION + MIDI can also send your volume and vowel ("ooh" -> "eee") as CC messages to automate filters.
 
 GHOSTSPLIT QUICK START  (an instrument: load it in the Channel Rack)
@@ -184,6 +184,6 @@ GHOSTTHEORY QUICK START  (an instrument: Channel Rack > + > GhostTheory)
    (hold notes, it names the chord).
 5. GHOST PLUGINS: a guide to every plugin and knob, plus a sound design course on a real GhostSynth built into the
    tab. Lab pages have live knobs; the keyboard plays the lab synth there. SAVE AS GHOSTSYNTH PRESET puts your patch in
-   GhostSynth's USER presets. Every step also names the matching Serum control.
+   GhostSynth's USER presets. The lessons teach synthesis itself, so the skills work on any synth.
 6. PROGRESS: XP, rank, daily streak, per-unit progress, your accuracy per skill. Tick "FL Studio octave names" to
    see middle C as C5 (FL's naming) instead of C4. Progress is saved per computer, not per project.
