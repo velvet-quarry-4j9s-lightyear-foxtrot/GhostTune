@@ -24,13 +24,9 @@ inline const char* runtimeFileName()
     return "libonnxruntime.so";
    #endif
 }
-/** ONNX Runtime release used per platform. Microsoft stopped shipping Intel-Mac builds after 1.22,
-    so Intel Macs get 1.22.0 (GhostSplit only needs API 11, i.e. ORT 1.11+). */
-#if JUCE_MAC && ! (defined (__aarch64__) || defined (__arm64__))
+/** ONNX Runtime release: 1.22.0 has Windows x64, Linux x64, Apple Silicon and Intel Mac builds
+    (later releases dropped Intel Macs). GhostSplit only needs API 11, i.e. ORT 1.11+. */
 constexpr const char* kOrtVersion = "1.22.0";
-#else
-constexpr const char* kOrtVersion = "1.31.1";
-#endif
 /** The official ONNX Runtime release archive for this platform, and the library inside it. */
 inline juce::String runtimeArchiveUrl()
 {
