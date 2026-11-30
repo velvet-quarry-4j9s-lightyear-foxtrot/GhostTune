@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostMix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a late-night studio tool: confident, exact, no fluff; numbers you can trust.
+   IDEA: a mixing console's master section: channel strips on the left, master bus and meters on the right.
+   PICTURE: the master waveform drawn large like a tape lane, with the playhead and A/B switch on it.
+   COLOUR and TYPE: ghost-violet on studio black, cyan for "in spec", warm amber only for warnings; Sora for titles, Manrope for text.
+   LAYOUT: header strip, then session | master-bus columns, then the results band, full width. */
+:root{color-scheme:dark;--bg:#0c0a12;--panel:#15121e;--panel2:#1d1929;--line:#2b2540;--ink:#ece8f5;--dim:#9a92ad;--acc:#a46bff;--acc2:#5ce1e6;--warn:#ffb547;--bad:#ff6b7d;--r:12px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;line-height:1.1}
+h2{font-size:20px}h3{font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.brand h1{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.01em;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:22px 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card>h2{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--dim);font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;background:var(--panel2)}
+.drop.over,.drop:focus-visible{border-color:var(--acc);background:#211a33;outline:none}
+.drop strong{display:block;font-size:18px;margin-bottom:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,.btn{font:600 15px Manrope,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:linear-gradient(90deg,#7d4dff,var(--acc));border:0;color:#fff;font-size:17px;width:100%;min-height:54px}
+select,input[type=number],input[type=text]{font:16px Manrope,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+label.f b{color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:34px;padding:6px 10px;font-size:13px}
+.chips button.on{border-color:var(--acc);background:#2a2142}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid #221d31;vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td .nm{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+td .sub{color:var(--dim);font-size:12px}
+td select{width:100%;min-width:132px;min-height:36px;font-size:14px}
+td input[type=number]{width:72px;min-height:36px;font-size:14px}
+.x{min-height:36px;padding:4px 10px}
+.empty{color:var(--dim);text-align:center;padding:18px 0 4px}
+.prog{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:12px}
+.prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .25s}
+#status{min-height:22px;margin-top:8px;font-size:14px;color:var(--dim)}
+#status.err{color:var(--bad)}
+.results{padding:0 0 40px}
+.results[hidden]{display:none}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.fig{position:relative;height:clamp(150px,22vw,230px);border-radius:10px;background:#0f0c18;cursor:pointer;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:96px}
+.seg button.on{background:var(--acc);color:#fff}
+.time{font-variant-numeric:tabular-nums;color:var(--dim)}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.meter span{display:block;color:var(--dim);font-size:13px}
+.meter b{font:700 clamp(22px,2.6vw,30px) Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter b.ok{color:var(--acc2)}.meter b.warn{color:var(--warn)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.spec{height:220px}
+.macro{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.macro output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.exports button{text-align:left}
+.exports small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+pre.report{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8d2e6;background:#0f0c18;border-radius:10px;padding:14px;max-height:520px;overflow:auto}
+.warnbox{border-left:3px solid var(--warn);padding:8px 12px;background:#221b12;border-radius:6px;margin:8px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.vitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid #221d31}.vitem .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vitem .sub{color:var(--dim);font-size:13px}.vitem .row button{min-height:38px;padding:6px 12px;font-size:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+footer{color:var(--dim);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:600px){td .nm{max-width:130px}.macro{grid-template-columns:84px minmax(0,1fr) 56px}.seg button{min-width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">
+  <h1>GHOSTMIX</h1>
+  <p>Auto mix &amp; master in your browser. Your audio never leaves this page.</p>
+</div></header>
+
+<main class="wrap">
+<div class="grid">
+  <section class="card" aria-labelledby="sess-h">
+    <h2 id="sess-h">Session <span class="row"><button id="demo" type="button">Load demo stems</button><button id="clear" type="button">Clear</button></span></h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add audio files">
+      <strong>Drop stems or a finished mix here</strong>
+      <span class="muted">WAV, AIFF, FLAC, MP3 &middot; or click to choose. Stems must all start at bar 1. One stereo file = master only.</span>
+      <input id="file" type="file" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg,.m4a" multiple hidden>
+    </div>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table id="tracks" aria-label="Tracks" style="min-width:520px">
+        <thead><tr><th>Track</th><th>Role</th><th>Level dB</th><th>Mute</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" class="empty">No tracks yet. Export stems from FL with <em>Split mixer tracks</em>, mute your master chain, and drop them in.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="set-h">
+    <h2 id="set-h">Master bus</h2>
+    <div class="fields">
+      <label class="f"><b>Song title</b><input id="title" type="text" placeholder="e.g. UBERMENSCH"></label>
+      <label class="f"><b>Style</b><select id="style">
+        <option value="ptown">PTOWN GHOST (idowhatever template)</option>
+        <option value="clean">Clean / Neutral</option>
+        <option value="bright">Bright &amp; Modern</option></select></label>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f"><b>Loudness target: <span id="tgtv">-11.0</span> LUFS</b>
+        <input id="target" type="range" min="-16" max="-6" step="0.5" value="-11"></label>
+      <div class="chips" id="tchips" style="margin-top:6px">
+        <button type="button" data-v="-14">-14 Streaming</button><button type="button" data-v="-11">-11 Your template</button>
+        <button type="button" data-v="-9">-9 Loud rap</button><button type="button" data-v="-7.5">-7.5 Max</button></div>
+    </div>
+    <div class="fields" style="margin-top:14px">
+      <label class="f"><b>True-peak ceiling</b><select id="ceiling"><option>-0.3</option><option>-0.5</option><option selected>-1.0</option><option>-1.5</option><option>-2.0</option></select></label>
+      <label class="f"><b>Sample rate</b><select id="rate"><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option></select></label>
+      <label class="f"><b>BPM (0 = detect)</b><input id="bpm" type="number" min="0" max="250" step="0.1" value="0"></label>
+      <label class="f"><b>Reverb &amp; delay: <span id="revv">100</span>%</b><input id="reverb" type="range" min="0" max="200" step="5" value="100"></label>
+      <label class="f"><b>Kick &rarr; 808 duck: <span id="duckv">4.0</span> dB</b><input id="duck" type="range" min="0" max="8" step="0.5" value="4"></label>
+    </div>
+    <details style="margin-top:12px"><summary>Reference track (optional)</summary>
+      <div class="row" style="margin:8px 0"><button id="refbtn" type="button">Choose reference&hellip;</button><span id="refname" class="muted">None</span><button id="refclear" type="button" class="x" hidden>Remove</button></div>
+      <input id="reffile" type="file" accept="audio/*" hidden>
+      <label class="f"><b>Tone match strength: <span id="refamtv">50</span>%</b><input id="refamt" type="range" min="0" max="100" step="5" value="50"></label>
+      <label class="row muted" style="margin-top:6px"><input id="refloud" type="checkbox"> Also match its loudness</label>
+    </details>
+    <div style="margin-top:16px"><button id="go" class="primary" type="button" disabled>Mix &amp; Master</button>
+      <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      <div id="status" role="status" aria-live="polite"></div></div>
+  </section>
+</div>
+
+<section class="card" id="vcard" aria-labelledby="vid-h" style="margin-bottom:20px">
+  <h2 id="vid-h">Video &rarr; audio <span class="muted">MP4, MOV, WebM, MKV, M4V</span></h2>
+  <div class="two" style="gap:16px">
+    <div id="vdrop" class="drop" tabindex="0" role="button" aria-label="Add video files">
+      <strong>Drop videos here</strong>
+      <span class="muted">Pulls the audio out as WAV or MP3: music videos, screen recordings, phone clips. Nothing is uploaded.</span>
+      <input id="vfile" type="file" accept="video/*,audio/*,.mp4,.mov,.webm,.mkv,.m4v,.m4a" multiple hidden>
+    </div>
+    <div class="fields" style="align-content:start">
+      <label class="f"><b>Format</b><select id="vfmt">
+        <option value="wav24">WAV 24-bit (best for FL)</option><option value="wav16">WAV 16-bit</option>
+        <option value="mp3-320" selected>MP3 320 kbps</option><option value="mp3-256">MP3 256 kbps</option>
+        <option value="mp3-192">MP3 192 kbps</option><option value="mp3-128">MP3 128 kbps</option></select></label>
+      <label class="f"><b>Level</b><select id="vnorm">
+        <option value="none">Keep original level</option><option value="peak">Normalize peak to -1 dBFS</option>
+        <option value="lufs">Normalize to -14 LUFS (streaming)</option></select></label>
+      <p class="muted" style="margin:0">Sample rate follows the Master bus setting (<span id="vrate">44.1 kHz</span>).</p>
+    </div>
+  </div>
+  <div id="vlist" style="margin-top:12px"></div>
+  <div class="row" style="margin-top:10px"><button id="vall" type="button" hidden>Download all as one zip</button><button id="vclear" type="button" hidden>Clear videos</button></div>
+</section>
+
+<section id="results" class="results" hidden aria-labelledby="res-h">
+  <div class="player">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 id="res-h">Your master</h2>
+      <div class="row">
+        <button id="play" type="button" aria-label="Play">&#9654; Play</button>
+        <div class="seg" role="group" aria-label="Compare"><button id="abA" type="button">Original</button><button id="abB" type="button" class="on">GhostMix</button></div>
+        <label class="row muted"><input id="match" type="checkbox" checked> Level-matched A/B</label>
+        <span id="time" class="time">0:00 / 0:00</span>
+      </div>
+    </div>
+    <div class="fig" id="wavefig"><canvas id="wave"></canvas></div>
+  </div>
+
+  <div class="meters" id="meters"></div>
+  <div id="warns"></div>
+
+  <div class="two">
+    <div class="card">
+      <h2>Tonal balance <span class="legend"><span><i style="background:#5b5373"></i>Original</span><span><i style="background:var(--acc)"></i>GhostMix</span></span></h2>
+      <div class="fig spec"><canvas id="spec"></canvas></div>
+      <p class="muted" style="margin:8px 0 0">1/3-octave levels, both normalised to the same loudness so you see the shape, not the volume.</p>
+    </div>
+    <div class="card">
+      <h2>Tweak the master <span class="muted" id="busy"></span></h2>
+      <div id="macros"></div>
+      <h3 style="margin:14px 0 6px">Re-balance the mix</h3>
+      <div id="groups"></div>
+      <div class="row" style="margin-top:10px"><button id="remix" type="button">Re-mix with these levels</button><button id="reset" type="button">Reset tweaks</button></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Export</h2>
+    <div class="exports">
+      <button type="button" data-x="master24">Master &middot; 24-bit WAV<small>Release file + report (zip)</small></button>
+      <button type="button" data-x="master16">Master &middot; 16-bit WAV<small>Dithered, for CDs / some distributors</small></button>
+      <button type="button" data-x="mix">Unmastered mix<small>-3 dBFS headroom, to master elsewhere</small></button>
+      <button type="button" data-x="stems" id="xstems">Processed stems<small>Every channel + reverb returns (zip)</small></button>
+      <button type="button" data-x="report">Report<small>Every setting, explained (.txt)</small></button>
+    </div>
+    <p class="muted" id="xnote" style="margin:10px 0 0">WAV files come inside .zip files. Unzip and drop them into FL.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <details><summary>What GhostMix did: every setting, explained</summary><pre class="report" id="report"></pre></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">GhostMix by ptwn.ghst. &middot; Rule-based mixing built from the idowhatever FL template, BS.1770 loudness, 4x true-peak limiting. Check every master on headphones, in the car and on a phone.</div></footer>
+
+<script id="lame-src">/*LAME*/</script>
+<script id="engine-src">/*ENGINE*/</script>
+<script id="worker-src" type="text/plain">/*WORKER*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
